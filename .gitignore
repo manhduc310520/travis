@@ -11,3 +11,6 @@ packages/fabi-ui/*.tgz
 WORKLOG.md
 convert-report.json
 .claude/
+WORKLOG-archive.md
+# Draft pages the user has not approved for publishing (kept local only)
+src/design-tokens/token-naming/
