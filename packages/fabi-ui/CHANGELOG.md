@@ -10,6 +10,7 @@ components or options, a patch fixes things, a major version can break existing 
   on the same line, instead of in the middle of the screen.
 
 ### Changed
+- **PageHeader**: the back button (`onBack`) is a bordered icon button with a chevron (was a text button with an arrow).
 - Geek Blue (the default brand) uses step 7 `#1d39c4` instead of 6: darker primary, white text 8.6:1. The app
   header keeps its gradient (Geek Blue 8 → 7): brands now set its step (`header`) on their own.
 - **StatisticCard**: no data yet (`value` null / undefined) shows 0, so `emptyText` is gone; a clickable card

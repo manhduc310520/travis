@@ -17,21 +17,22 @@ chép thư mục của mẫu (trong `src/template/`) sang ứng dụng rồi tha
 | **Dashboard** | Trang chủ: số liệu, biểu đồ, top 5 | `dashboard/` |
 | **Restaurant list** | Danh sách nhà hàng: tìm kiếm, lọc, chọn cột, bảng, phân trang; trạng thái rỗng và không có kết quả | `restaurant-list/` |
 | **Create restaurant** | Tạo nhà hàng: form chia tab và khối, Lưu lại khi có thay đổi, báo lưu thành công / thất bại | `restaurant-form/` |
-| **Restaurant detail** | Chi tiết nhà hàng: trạng thái, thông tin, lịch sử thay đổi | `detail-page/` |
+| **Restaurant detail** | Chi tiết nhà hàng: dùng lại màn Tạo nhà hàng, thông tin đã điền sẵn, sửa tại chỗ | `detail-page/` |
 | **Login** | Đăng nhập (ngoài khung ứng dụng) | `login/` |
 | **Error 403 / 404 / 500** | Trang lỗi trong khung ứng dụng | `error-page/` |
 
 ## Khung ứng dụng
 
-Mọi mẫu (trừ Login) nằm trong `AppShell` (`shell/AppShell.tsx`): header theo brand (tìm kiếm, ⌘ K / Ctrl K, AI,
-ngôn ngữ, thông báo, tài khoản), menu bên (icon line, mục đang chọn icon solid), locale tiếng Việt. Màn hình dưới
-768px: menu mở bằng nút ☰, ô tìm kiếm thành nút; 768–991px menu thu gọn; từ 992px menu đầy đủ (xem
-**Design Tokens / Thích ứng màn hình**). Trang truyền mã mục menu đang chọn và nội dung:
+Mọi mẫu (trừ Login) nằm trong `AppShell` (`shell/AppShell.tsx`): một khung tối giữ menu bên (logo, ô tìm kiếm
+⌘ K / Ctrl K, menu với icon line và mục đang chọn icon solid, nhóm "Mở rộng", rồi tài khoản và thông báo ở cuối);
+trang nằm trong một tấm bo góc 16px, cuộn bên trong tấm, thanh cuộn nổi và dải mờ ở đáy; locale tiếng Việt. Màn
+hình dưới 768px: header tối với nút ☰ mở menu, nút tìm kiếm; 768–991px menu thu gọn còn icon; từ 992px menu đầy đủ
+(xem **Design Tokens / Thích ứng màn hình**). Trang truyền mã mục menu đang chọn và nội dung:
 
 ```tsx
 <AppShell selected="restaurant-list">
   <PageHeader
-    breadcrumb={[{ title: 'Trang chủ' }, { title: 'Nhà hàng' }, { title: 'Danh sách nhà hàng' }]}
+    breadcrumb={[{ title: <><Building02Line /> Nhà hàng</> }, { title: 'Danh sách nhà hàng' }]}
     extra={<Button type="primary">Tạo nhà hàng</Button>}
     footer={<FilterBar>…</FilterBar>}
   />
@@ -47,6 +48,10 @@ ngôn ngữ, thông báo, tài khoản), menu bên (icon line, mục đang chọ
 - Nhãn bắt buộc có dấu `*` ngay sau chữ; lỗi bắt buộc ghi theo mẫu "Tên điểm không được để trống" (`validateMessages` của Form).
 - Số, tiền, ngày dùng `formatMoney`, `formatNumber`, `formatDate`, `formatDateTime` của `@fabi/ui` (9.615.933 ₫, 02/11/2026).
 - Bảng rộng cuộn ngang trong card (`scroll={{ x: 'max-content' }}`), trang không bao giờ cuộn ngang.
+- Breadcrumb: mục cha có icon của nhóm (16px) và là link quay lại; không có "Trang chủ", không có nút back hay "Trở lại".
+- Độ rộng nội dung: danh sách, bảng, Dashboard dùng hết chiều ngang; trang tạo / sửa / chi tiết rộng tối đa 1200px,
+  căn giữa (dòng breadcrumb và thanh tab vẫn hết chiều ngang).
+- Trang chi tiết dùng lại màn tạo, thông tin đã điền sẵn.
 
 </Vi>
 
@@ -62,21 +67,23 @@ live; copy its folder (in `src/template/`) into the app and replace the demo dat
 | **Dashboard** | Home: figures, charts, top 5 lists | `dashboard/` |
 | **Restaurant list** | Restaurant list: search, filters, column settings, table, pagination; empty and no-match states | `restaurant-list/` |
 | **Create restaurant** | Create a restaurant: form in tabs and sections, Save once something changed, save success / error | `restaurant-form/` |
-| **Restaurant detail** | Restaurant details: status, information, change history | `detail-page/` |
+| **Restaurant detail** | Restaurant details: the create screen reused, its fields filled in, edited in place | `detail-page/` |
 | **Login** | Sign in (outside the app shell) | `login/` |
 | **Error 403 / 404 / 500** | Error pages inside the app shell | `error-page/` |
 
 ## App shell
 
-Every template except Login sits in `AppShell` (`shell/AppShell.tsx`): brand header (search, ⌘ K / Ctrl K, AI,
-language, notifications, account), side menu (line icons, the selected item in solid), Vietnamese locale. Below
-768px the menu opens from a ☰ button and the search field becomes a button; 768–991px the menu is collapsed; from
-992px it is full (see **Design Tokens / Responsive**). A page passes its menu key and its content:
+Every template except Login sits in `AppShell` (`shell/AppShell.tsx`): one dark frame holds the side menu (logo,
+search field with ⌘ K / Ctrl K, the menu with line icons and the selected item in solid, the extensions group, then
+the account and notifications at the bottom); the page sits in a 16px-rounded panel and scrolls inside it, with a
+floating scrollbar and a fade at the bottom; Vietnamese locale. Below 768px a dark header with a ☰ button opens the
+menu and a button opens the search; 768–991px the menu is collapsed to icons; from 992px it is full (see
+**Design Tokens / Responsive**). A page passes its menu key and its content:
 
 ```tsx
 <AppShell selected="restaurant-list">
   <PageHeader
-    breadcrumb={[{ title: 'Trang chủ' }, { title: 'Nhà hàng' }, { title: 'Danh sách nhà hàng' }]}
+    breadcrumb={[{ title: <><Building02Line /> Nhà hàng</> }, { title: 'Danh sách nhà hàng' }]}
     extra={<Button type="primary">Tạo nhà hàng</Button>}
     footer={<FilterBar>…</FilterBar>}
   />
@@ -92,5 +99,9 @@ language, notifications, account), side menu (line icons, the selected item in s
 - Required labels have the `*` right after the text; the required error says, in Vietnamese, that the field cannot be empty (the Form's `validateMessages`).
 - Numbers, money and dates use `formatMoney`, `formatNumber`, `formatDate`, `formatDateTime` from `@fabi/ui` (9.615.933 ₫, 02/11/2026).
 - Wide tables scroll sideways inside their card (`scroll={{ x: 'max-content' }}`); the page never scrolls sideways.
+- Breadcrumb: the parent item has its section's icon (16px) and links back; no home item, no back or "go back" button.
+- Content width: lists, tables and the dashboard use the full width; create / edit / detail pages are at most 1200px
+  wide, centred (the breadcrumb row and the tab bar keep the full width).
+- A detail page reuses the create screen with its fields filled in.
 
 </En>

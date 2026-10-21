@@ -3,6 +3,7 @@
 import type { SVGProps } from 'react'
 import aiMark from './assets/ai-mark.svg'
 import flagVietnam from './assets/flag-vietnam.svg'
+import logoMark from './assets/logo-mark.png'
 
 /** The iPOS.vn wordmark, drawn in currentColor (the header sets it to white) */
 export function LogoWordmark(props: SVGProps<SVGSVGElement>) {
@@ -42,6 +43,10 @@ export function LogoWordmark(props: SVGProps<SVGSVGElement>) {
 }
 
 /** The AI mark and the Vietnam flag: the design's own artwork (16 × 16 SVG files, used as they are) */
-export const AiIcon = () => <img src={aiMark} alt="" width={16} height={16} style={{ display: 'block' }} />;
+// Both take the className a Menu / Dropdown gives its item icons, so they get the same gap as the line icons
+export const AiIcon = ({ className }: { className?: string }) => <img src={aiMark} alt="" width={16} height={16} className={className} style={{ display: 'block' }} />;
 
-export const FlagVietnam = () => <img src={flagVietnam} alt="" width={16} height={16} style={{ display: 'block' }} />;
+export const FlagVietnam = ({ className }: { className?: string }) => <img src={flagVietnam} alt="" width={16} height={16} className={className} style={{ display: 'block' }} />;
+
+/** The FABi CMS mark (the orange egg, the owner's file = the favicon): the logo of the collapsed side menu */
+export const LogoMark = () => <img src={logoMark} alt="FABi CMS" width={32} height={32} style={{ display: 'block' }} />;

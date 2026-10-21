@@ -1,5 +1,7 @@
-// "Tạo nhà hàng" (FABi CMS restaurant form, from the design flow "Nhà hàng"): PageHeader without a title
-// (breadcrumb, "Trở lại", one primary "Lưu lại") → Tabs (Thông tin chi tiết · Thiết bị · Cấu hình nâng cao) →
+// "Tạo nhà hàng" (FABi CMS restaurant form, from the design flow "Nhà hàng"); with `restaurant` the same screen is the
+// restaurant's detail page, its fields filled in (user 2026-10-21: reuse the create screen). PageHeader without a title
+// (breadcrumb: the parent list with its section's icon, a link back to it, then this page; one primary "Lưu lại") →
+// Tabs (content at most 1200px wide, centred) (Thông tin chi tiết · Thiết bị · Cấu hình nâng cao) →
 // two columns of Cards (one column below lg). Learnt from ProForm: "Lưu lại" is disabled until something changes
 // and spins while saving; a failed save scrolls to the first error and shows the error Alert, a good one the
 // success Alert; linked fields (VAT % only with a VAT type, the QR follows the bank account); leaving with
@@ -31,10 +33,11 @@ import {
   theme,
 } from '@fabi/ui';
 import type { UploadFile } from '@fabi/ui';
-import { HelpCircleLine, ImagePlusLine, Trash01Line } from '@fabi/ui/fabi-icons';
+import { Building02Line, HelpCircleLine, ImagePlusLine, Trash01Line } from '@fabi/ui/fabi-icons';
 import AppShell from '../shell/AppShell';
 import FillHeight from '../shell/FillHeight';
 import { BANKS, CITIES } from '../data/restaurants';
+import type { Restaurant } from '../data/restaurants';
 
 /** "?" after a label: the explanation in a Tooltip */
 const Hint: React.FC<{ title: string }> = ({ title }) => (
@@ -74,7 +77,24 @@ const ImageDrop: React.FC<{ label: string; ratio: string; value?: UploadFile[]; 
   );
 };
 
-const RestaurantFormInner: React.FC = () => {
+// widest the content of a form / detail page gets on large screens (user 2026-10-21, Ant Design Pro's fixed content
+// width); list pages and the dashboard keep the full width
+const FORM_MAX_WIDTH = 1200;
+
+/** Detail page: the fields of an existing restaurant (demo values for those the list does not hold) */
+const filled = (r: Restaurant) => ({
+  name: r.name,
+  city: r.city,
+  address: r.address,
+  vatType: 'bill',
+  vat: 8,
+  description: `${r.name}, ${r.address}. Liên hệ ${r.phone}, ${r.email}.`,
+  bank: 'Vietcombank',
+  account: '0071000123456',
+  accountName: 'CONG TY TNHH FABI',
+});
+
+const RestaurantFormInner: React.FC<{ restaurant?: Restaurant }> = ({ restaurant }) => {
   const { token } = theme.useToken();
   const { modal } = App.useApp();
   const [form] = Form.useForm();
@@ -356,13 +376,20 @@ const RestaurantFormInner: React.FC = () => {
   return (
     <AppShell selected="restaurant-list">
       <PageHeader
-        breadcrumb={[{ title: 'Trang chủ' }, { title: 'Danh sách nhà hàng' }, { title: 'Tạo nhà hàng' }]}
-        extra={
-          <>
-            <Button onClick={back}>Trở lại</Button>
-            <Button type="primary" disabled={!dirty} loading={saving} onClick={save}>Lưu lại</Button>
-          </>
-        }
+        // as the reference (user 2026-10-21): the parent list with its section's icon (16px), a link back to it (asks
+        // first when there are unsaved changes), then this page; no "Trang chủ", no back button, no "Trở lại"
+        breadcrumb={[
+          {
+            href: '#',
+            onClick: (e) => {
+              e.preventDefault();
+              back();
+            },
+            title: <Flex component="span" align="center" gap={token.marginXXS}><Building02Line style={{ fontSize: token.fontSizeLG }} />Danh sách nhà hàng</Flex>,
+          },
+          { title: restaurant ? restaurant.name : 'Tạo nhà hàng' },
+        ]}
+        extra={<Button type="primary" disabled={!dirty} loading={saving} onClick={save}>Lưu lại</Button>}
         style={{ borderBottom: 0, paddingBottom: 0 }}
       />
       <Form
@@ -370,14 +397,18 @@ const RestaurantFormInner: React.FC = () => {
         layout="vertical"
         // "<label> không được để trống", the design's wording
         validateMessages={{ required: '${label} không được để trống' }}
-        initialValues={{ vatType: 'none', splitBill: 'manual', einvoice: 'fabi', vat: 0, network: 'lan', active: true, voidMode: 'allow', shiftView: 'show', prepMinutes: 23 }}
+        initialValues={{
+          vatType: 'none', splitBill: 'manual', einvoice: 'fabi', vat: 0, network: 'lan', active: true, voidMode: 'allow', shiftView: 'show', prepMinutes: 23,
+          ...(restaurant && filled(restaurant)),
+        }}
         onValuesChange={() => {
           setDirty(true);
           setResult(null);
         }}
       >
         <Tabs
-          styles={{ body: { padding: token.padding } }}
+          // the content at most 1200px wide, centred; the header row and the tab bar keep the full width
+          styles={{ body: { padding: token.padding, boxSizing: 'border-box', maxWidth: FORM_MAX_WIDTH + token.padding * 2, marginInline: 'auto' } }}
           tabBarStyle={{ margin: 0, paddingInline: token.padding, background: token.colorBgContainer, borderBottom: `${token.lineWidth}px solid ${token.colorBorderSecondary}` }}
           items={[
             { key: 'details', label: 'Thông tin chi tiết', children: details },
@@ -404,9 +435,10 @@ const RestaurantFormInner: React.FC = () => {
   );
 };
 
-const RestaurantForm: React.FC = () => (
+/** `restaurant`: show this restaurant (detail page) instead of an empty form (create page) */
+const RestaurantForm: React.FC<{ restaurant?: Restaurant }> = ({ restaurant }) => (
   <App>
-    <RestaurantFormInner />
+    <RestaurantFormInner restaurant={restaurant} />
   </App>
 );
 

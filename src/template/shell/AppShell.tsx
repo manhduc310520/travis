@@ -1,11 +1,11 @@
-// AppShell: the FABi CMS frame every template page sits in (split out of the Dashboard, user 2026-10-13):
-// sticky brand header (logo, search → SearchModal, ⌘ K / Ctrl K, AI, language, notifications, account), sticky
-// side menu (line icons, the solid twin when selected; collapses to 80px below lg; a Drawer on phones < md) and
-// the Vietnamese locale. Pages pass the selected menu key and their content.
-// Dashboard ("Trang chủ") of FABi CMS: header with search and account, side menu, filter bar and the
-// overview cards. Built only from @fabi/ui components (StatisticCard for the figures, @fabi/ui/charts for the
-// charts); numbers and dates follow the FABi convention (9.615.933 ₫, 23,3M, 02/11/2026).
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+// AppShell: the FABi CMS frame every template page sits in (split out of the Dashboard, user 2026-10-13; reworked
+// 2026-10-21 after the reference app, approved for every page). Desktop and tablet: one dark frame (the underlying
+// library's original dark) holds the side menu: logo and search (⌘ K / Ctrl K → SearchModal, centred) on top, the
+// menu and the "Mở rộng" group, "Thu gọn", then the account (AI and language in its menu) and notifications. The page
+// sits in a 16px-rounded panel 4px inside the frame and scrolls inside it, with a floating scrollbar and a soft fade
+// at the bottom (OverlayScroll). The side menu collapses to icons below lg (992). Phones (< md 768): a dark header
+// (menu button, logo, search, notifications, account) and the menu in a Drawer. Vietnamese locale for the app.
+import React, { useContext, useEffect, useState } from 'react';
 import 'dayjs/locale/vi';
 import {
   Avatar,
@@ -32,6 +32,7 @@ import {
   CheckCircleBrokenLine,
   CheckCircleBrokenSolid,
   ChevronDownLine,
+  Cube01Line,
   ChevronLeftDoubleLine,
   ChevronRightDoubleLine,
   File06Line,
@@ -64,9 +65,10 @@ import {
   Users01Line,
   Users01Solid,
 } from '@fabi/ui/fabi-icons';
-import { AiIcon, FlagVietnam, LogoWordmark } from './artwork';
+import { AiIcon, FlagVietnam, LogoMark, LogoWordmark } from './artwork';
+import OverlayScroll from './OverlayScroll';
 
-const { Header, Sider } = Layout;
+const { Header } = Layout;
 
 /** Search shortcut hint: ⌘ K on a Mac, Ctrl K elsewhere */
 const isMac = typeof navigator !== 'undefined' && /Mac/i.test(navigator.platform);
@@ -106,6 +108,18 @@ const NAV: { key: string; label: string; icon: React.ReactNode; activeIcon: Reac
   { key: 'channels', label: 'Nhận đơn đa kênh', icon: <Monitor03Line />, activeIcon: <Monitor03Solid /> },
   { key: 'support', label: 'Góp ý hỗ trợ', icon: <Mail01Line />, activeIcon: <Mail01Solid /> },
   { key: 'einvoice', label: 'Hoá đơn điện tử', icon: <File06Line />, activeIcon: <File06Solid /> },
+];
+
+// 'inset' side menu: the "Mở rộng" group (user 2026-10-21, as the reference's "Sales channels" / the old app's list):
+// a title that only labels the group (no arrow, not clickable: a Menu item group), then the connected apps. One
+// sample icon for every app until each has its own mark.
+const EXTENSIONS = [
+  'iPOS CRM', 'Heo Vàng', 'iPOS CallCenter', 'MoMo', 'VNPAY-QR', 'GrabExpress', 'Hoá đơn điện tử Misa Me-Invoice',
+  'Hoá đơn điện tử Viettel S-Invoice', 'Ahamove', 'Hoá đơn điện tử M-Invoice', 'iPOS Booking', 'Hoá đơn điện tử iPOS-Invoice',
+  'iPOS HRM', 'iPOS Inventory',
+];
+const EXTENSION_ITEMS: NonNullable<MenuProps['items']> = [
+  { type: 'group', key: 'extensions', label: 'Mở rộng', children: EXTENSIONS.map((label, i) => ({ key: `ext-${i}`, label, icon: <Cube01Line /> })) },
 ];
 
 // what the header search finds: the app's features, grouped by where they live (demo data)
@@ -155,7 +169,8 @@ const SEARCH_HISTORY: SearchModalItem[] = ['account-settings', 'account-profile'
 // phones: the AI assistant and the language sit at the top of the account menu instead of the header
 const COMPACT_ITEMS: NonNullable<MenuProps['items']> = [
   { key: 'ai', icon: <AiIcon />, label: 'Trợ lý AI' },
-  { key: 'language', icon: <FlagVietnam />, label: 'Ngôn ngữ: Tiếng Việt' },
+  // the language's own name only (user 2026-10-21), the flag says what the item is
+  { key: 'language', icon: <FlagVietnam />, label: 'Tiếng Việt' },
   { type: 'divider' },
 ];
 
@@ -166,25 +181,27 @@ const accountItems: NonNullable<MenuProps['items']> = [
   { key: 'logout', icon: <LogOut01Line />, label: 'Đăng xuất' },
 ];
 
-/** Header actions on the brand gradient: the dark theme (FABi's darkAlgorithm keeps the brand). `onSearch`: the
- *  search button that replaces the search field on phones; `compact`: no account name. */
-const HeaderActions: React.FC<{ compact?: boolean; onSearch?: () => void }> = ({ compact, onSearch }) => (
-  <Flex align="center" gap="small" justify="flex-end" style={{ flex: compact ? 'none' : 1 }}>
+/** Phone header actions on the dark frame (the dark theme): search, notifications, account (AI and language in its
+ *  menu, which takes the page's mode) */
+const HeaderActions: React.FC<{ onSearch: () => void; menuAlgorithm: unknown }> = ({ onSearch, menuAlgorithm }) => (
+  <Flex align="center" gap="small" justify="flex-end" style={{ flex: 'none' }}>
     <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
-      {onSearch && <Button type="text" shape="circle" icon={<SearchSmLine />} aria-label="Tìm kiếm" aria-haspopup="dialog" onClick={onSearch} />}
-      {!compact && <Button type="text" shape="circle" icon={<AiIcon />} aria-label="Trợ lý AI" />}
-      {!compact && <Button type="text" shape="circle" icon={<FlagVietnam />} aria-label="Ngôn ngữ: Tiếng Việt" />}
+      <Button type="text" shape="circle" icon={<SearchSmLine />} aria-label="Tìm kiếm" aria-haspopup="dialog" onClick={onSearch} />
       <Badge count={3} size="small">
         <Button type="text" shape="circle" icon={<Bell02Line />} aria-label="Thông báo, 3 mới" />
       </Badge>
     </ConfigProvider>
-    <Dropdown menu={{ items: compact ? [...COMPACT_ITEMS, ...accountItems] : accountItems }} placement="bottomRight" trigger={['click']}>
+    <Dropdown
+      menu={{ items: [...COMPACT_ITEMS, ...accountItems] }}
+      placement="bottomRight"
+      trigger={['click']}
+      popupRender={(menu) => <ConfigProvider theme={{ algorithm: menuAlgorithm as never }}>{menu}</ConfigProvider>}
+    >
       <span>
         <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
           <Button type="text" aria-label="Tài khoản: Chanh dev">
             <Flex align="center" gap="small">
               <Avatar size="small" icon={<User01Line />} />
-              {!compact && <Typography.Text>Chanh dev</Typography.Text>}
               <ChevronDownLine />
             </Flex>
           </Button>
@@ -208,24 +225,30 @@ export interface AppShellProps {
   children: React.ReactNode;
 }
 
+/** The element the page scrolls in (the panel; phones: none, the window), for blocks that measure the visible
+ *  height (FillHeight) */
+export const APP_SCROLL_ATTR = 'data-app-scroll';
+
+// frame colour: the underlying library's original dark (Layout's default siderBg / headerBg), user 2026-10-21:
+// black instead of the brand gradient. The brand stays on actions, links and the selected states inside the page.
+const FRAME_BG = '#001529';
+// the panel's corner (16 = 4 x the 4px grid; larger than the 8px surfaces inside it, on purpose)
+const PANEL_RADIUS = 16;
+// the dark theme's fills (white at low opacity) for the menu on the brand frame: hover and selected
+const DARK = theme.getDesignToken({ algorithm: theme.darkAlgorithm });
+
 const AppShell: React.FC<AppShellProps> = ({ selected: selectedKey = 'home', children }) => {
   const { token } = theme.useToken();
   const [selected, setSelected] = useState(selectedKey);
-  // the sider starts collapsed below lg (992), like its breakpoint does, so the first layout does not jump
+  // the side menu starts collapsed below lg (992), so the first layout does not jump
   const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.matchMedia(`(max-width: ${token.screenLG - 0.02}px)`).matches);
-  // the side menu's scrollbar shows only while the pointer or the focus is in it
-  const [menuActive, setMenuActive] = useState(false);
-  // antd's Layout header height (controlHeight × 2): the sider sticks right under the sticky header
-  const headerHeight = token.controlHeight * 2;
-  // phones (< md 768): no sider, the menu opens in a Drawer; the search field becomes a button
+  // phones (< md 768): no side menu, it opens in a Drawer; the search field becomes a button
   const phone = useIsPhone();
   const [navOpen, setNavOpen] = useState(false);
   useEffect(() => {
     if (!phone) setNavOpen(false);
   }, [phone]);
   const [searchOpen, setSearchOpen] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
-  const getSearchAnchor = useCallback(() => searchRef.current, []);
   const [history, setHistory] = useState<SearchModalItem[]>(SEARCH_HISTORY);
   // ⌘ K / Ctrl K opens the search anywhere on the page
   useEffect(() => {
@@ -252,6 +275,169 @@ const AppShell: React.FC<AppShellProps> = ({ selected: selectedKey = 'home', chi
     { key: 'collapse', label: collapsed ? 'Mở' : 'Thu gọn', icon: collapsed ? <ChevronRightDoubleLine /> : <ChevronLeftDoubleLine /> },
   ];
 
+  const searchModal = (
+    <SearchModal
+      open={searchOpen}
+      onClose={() => setSearchOpen(false)}
+      // centred on the screen (user 2026-10-21)
+      groups={SEARCH_GROUPS}
+      history={history}
+      onClearHistory={() => setHistory([])}
+      onSelect={(item) => setHistory((h) => [item, ...h.filter((x) => x.key !== item.key)].slice(0, 9))}
+    />
+  );
+  // collapsed below lg (992), expanded above, as the window changes
+  const screens = Grid.useBreakpoint();
+  useEffect(() => {
+    if (screens.lg !== undefined) setCollapsed(!screens.lg);
+  }, [screens.lg]);
+  // the page's own mode (FabiProvider's algorithm), for surfaces opened from the dark frame
+  const pageAlgorithm = useContext(ConfigProvider.ConfigContext).theme?.algorithm ?? theme.defaultAlgorithm;
+  const openSearchKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setSearchOpen(true);
+    }
+  };
+
+  if (!phone) {
+    // the panel sits 4px inside the frame on top, right and bottom (user 2026-10-21: 4, not 8)
+    const gap = token.marginXXS;
+    return (
+      <ConfigProvider locale={viVN}>
+        <Flex style={{ height: '100vh', overflow: 'hidden', background: FRAME_BG }}>
+          {/* fixed dark area: the whole frame takes the dark theme (FABi's darkAlgorithm keeps the brand) */}
+          <ConfigProvider
+            theme={{
+              algorithm: theme.darkAlgorithm,
+              components: {
+                Menu: {
+                  darkItemBg: 'transparent',
+                  darkSubMenuItemBg: 'transparent',
+                  darkItemColor: DARK.colorText,
+                  darkItemHoverColor: DARK.colorTextLightSolid,
+                  darkItemHoverBg: DARK.colorFillTertiary,
+                  darkItemSelectedBg: DARK.colorFillSecondary,
+                  darkItemSelectedColor: DARK.colorTextLightSolid,
+                  // items (and their selected background) as wide as the search field above: same 12px inset (the
+                  // scrollbar floats over the list and takes no room, OverlayScroll)
+                  itemMarginInline: token.paddingSM,
+                  // group titles ("Mở rộng"): small secondary text that only labels the group
+                  darkGroupTitleColor: DARK.colorTextSecondary,
+                  groupTitleFontSize: token.fontSizeSM,
+                },
+              },
+            }}
+          >
+            <Flex
+              component="nav"
+              aria-label="Điều hướng chính"
+              vertical
+              style={{ width: collapsed ? 80 : 240, flex: 'none', height: '100%', transition: `width ${token.motionDurationMid}` }}
+            >
+              <Flex vertical gap={token.marginSM} style={{ padding: `${token.padding}px ${token.paddingSM}px ${token.paddingXS}px` }}>
+                <Flex align="center" justify={collapsed ? 'center' : 'flex-start'} style={{ height: token.controlHeight, color: token.colorTextLightSolid, paddingInline: collapsed ? 0 : token.paddingXXS }}>
+                  {/* collapsed: the FABi mark instead of the wordmark (user 2026-10-21) */}
+                  {collapsed ? <LogoMark /> : <LogoWordmark />}
+                </Flex>
+                {collapsed ? (
+                  // centred like the menu icons below it
+                  <Flex justify="center">
+                    <Button type="text" icon={<SearchSmLine />} aria-label="Tìm kiếm" aria-haspopup="dialog" onClick={() => setSearchOpen(true)} />
+                  </Flex>
+                ) : (
+                  <div onClick={() => setSearchOpen(true)}>
+                    <Input
+                      readOnly
+                      variant="filled"
+                      aria-label="Tìm kiếm"
+                      aria-haspopup="dialog"
+                      placeholder="Tìm kiếm"
+                      prefix={<SearchSmLine />}
+                      suffix={<Typography.Text type="secondary" keyboard>{shortcut}</Typography.Text>}
+                      onKeyDown={openSearchKey}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </div>
+                )}
+              </Flex>
+              <OverlayScroll style={{ flex: 1 }} dark={{ thumb: DARK.colorBorder, thumbHover: DARK.colorTextQuaternary }}>
+                <Menu
+                  theme="dark"
+                  mode="inline"
+                  selectedKeys={[selected]}
+                  {...(collapsed ? {} : { openKeys, onOpenChange: setOpenKeys })}
+                  inlineCollapsed={collapsed}
+                  onClick={(e) => setSelected(e.key)}
+                  items={[...(menuItems ?? []), ...EXTENSION_ITEMS]}
+                  className="fabi-app-menu"
+                  style={{ borderInlineEnd: 0, paddingBlock: token.paddingXS }}
+                />
+              </OverlayScroll>
+              <Menu
+                theme="dark"
+                mode="inline"
+                selectable={false}
+                inlineCollapsed={collapsed}
+                items={bottomItems}
+                onClick={() => setCollapsed(!collapsed)}
+                style={{ borderInlineEnd: 0, paddingBlock: token.paddingXXS }}
+              />
+              {/* account and notifications at the bottom of the frame, as in the reference; AI and language in the account menu */}
+              <Flex vertical={collapsed} align="center" gap="small" style={{ padding: `${token.paddingXS}px ${token.paddingSM}px ${token.padding}px` }}>
+                <Dropdown
+                  menu={{ items: [...COMPACT_ITEMS, ...accountItems] }}
+                  placement="topLeft"
+                  trigger={['click']}
+                  // the menu is a surface of the page, not part of the dark frame: it takes the page's mode (light in
+                  // Light, dark in Dark; user 2026-10-21)
+                  popupRender={(menu) => <ConfigProvider theme={{ algorithm: pageAlgorithm }}>{menu}</ConfigProvider>}
+                >
+                  <Button type="text" aria-label="Tài khoản: Chanh dev" style={{ flex: collapsed ? 'none' : 1, minWidth: 0, justifyContent: 'flex-start' }}>
+                    <Flex align="center" gap="small" style={{ minWidth: 0 }}>
+                      <Avatar size="small" icon={<User01Line />} />
+                      {!collapsed && <Typography.Text ellipsis>Chanh dev</Typography.Text>}
+                    </Flex>
+                  </Button>
+                </Dropdown>
+                <Badge count={3} size="small">
+                  <Button type="text" shape="circle" icon={<Bell02Line />} aria-label="Thông báo, 3 mới" />
+                </Badge>
+              </Flex>
+            </Flex>
+          </ConfigProvider>
+          {searchModal}
+          <style>{`
+            /* "Mở rộng" group title: starts where the item icons do (item margin + the inline indent 24), with 16px more
+               room above it than between items, so the two lists read as separate (user 2026-10-21) */
+            .fabi-app-menu .fabi-menu-item-group-title { margin-top: ${token.margin}px; padding-inline-start: ${token.paddingSM + token.paddingLG}px; }
+            /* collapsed (icons only): no room for the text, the title becomes a thin divider line */
+            .fabi-app-menu.fabi-menu-inline-collapsed .fabi-menu-item-group-title { height: 1px; margin: ${token.marginXS}px ${token.paddingSM}px; padding: 0; overflow: hidden; font-size: 0; background: ${DARK.colorSplit}; }
+          `}</style>
+          {/* the page: a rounded panel inset in the frame; it scrolls, the frame does not. The panel clips its corners;
+              the scrollbar floats over the page 4px inside the edge and takes no room (OverlayScroll), so the page's
+              padding never changes when it shows (user 2026-10-21, as the reference). No sideways scroll: wide tables
+              scroll in their own box. */}
+          <div
+            style={{
+              flex: 1,
+              minWidth: 0,
+              margin: `${gap}px ${gap}px ${gap}px 0`,
+              borderRadius: PANEL_RADIUS,
+              overflow: 'hidden',
+              background: token.colorBgLayout,
+            }}
+          >
+            <OverlayScroll style={{ height: '100%' }} fadeBottom={token.colorBgLayout} scrollProps={{ [APP_SCROLL_ATTR]: '' }}>
+              <Layout style={{ minHeight: '100%', background: token.colorBgLayout }}>{children}</Layout>
+            </OverlayScroll>
+          </div>
+        </Flex>
+      </ConfigProvider>
+    );
+  }
+
+  // phones: the dark header and the menu in a Drawer; the page scrolls in the window
   return (
     // the app's UI is Vietnamese (pickers, empty states, pagination…): set it once at the app root
     <ConfigProvider locale={viVN}>
@@ -263,115 +449,41 @@ const AppShell: React.FC<AppShellProps> = ({ selected: selectedKey = 'home', chi
             zIndex: 10,
             display: 'flex',
             alignItems: 'center',
-            gap: phone ? token.marginXS : token.margin,
-            paddingInline: phone ? token.padding : token.paddingLG,
+            gap: token.marginXS,
+            paddingInline: token.padding,
+            background: FRAME_BG,
           }}
         >
-          {phone && (
-            <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
-              <Button type="text" shape="circle" icon={<Menu01Line />} aria-label="Mở menu" aria-expanded={navOpen} onClick={() => setNavOpen(true)} />
-            </ConfigProvider>
-          )}
+          <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
+            <Button type="text" shape="circle" icon={<Menu01Line />} aria-label="Mở menu" aria-expanded={navOpen} onClick={() => setNavOpen(true)} />
+          </ConfigProvider>
           <Flex align="center" style={{ flex: '1 0 auto', color: token.colorTextLightSolid }}>
             <LogoWordmark />
           </Flex>
-          {!phone && (
-            // the wrapper takes clicks on the icon, the hint and the padding too
-            <div ref={searchRef} style={{ maxWidth: 480, flex: 2, minWidth: 0 }} onClick={() => setSearchOpen(true)}>
-              <Input
-                readOnly
-                aria-label="Tìm kiếm"
-                aria-haspopup="dialog"
-                placeholder="Tìm kiếm"
-                prefix={<SearchSmLine />}
-                suffix={<Typography.Text type="secondary" keyboard>{shortcut}</Typography.Text>}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSearchOpen(true);
-                  }
-                }}
-                style={{ cursor: 'pointer' }}
-              />
-            </div>
-          )}
-          <HeaderActions compact={phone} onSearch={phone ? () => setSearchOpen(true) : undefined} />
+          <HeaderActions onSearch={() => setSearchOpen(true)} menuAlgorithm={pageAlgorithm} />
         </Header>
-        <SearchModal
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-          // opens over the header search (phones: no field there, so centred)
-          getAnchor={getSearchAnchor}
-          groups={SEARCH_GROUPS}
-          history={history}
-          onClearHistory={() => setHistory([])}
-          onSelect={(item) => setHistory((h) => [item, ...h.filter((x) => x.key !== item.key)].slice(0, 9))}
-        />
-        <Layout>
-          {phone ? (
-            <Drawer
-              title="Menu"
-              placement="left"
-              open={navOpen}
-              onClose={() => setNavOpen(false)}
-              size={256}
-              styles={{ body: { padding: 0 } }}
-            >
-              <Menu
-                mode="inline"
-                selectedKeys={[selected]}
-                defaultOpenKeys={parentOfSelected ? [parentOfSelected] : []}
-                onClick={(e) => {
-                  setSelected(e.key);
-                  setNavOpen(false);
-                }}
-                items={menuItems}
-                style={{ borderInlineEnd: 0, paddingBlock: token.paddingXS }}
-              />
-            </Drawer>
-          ) : (
-            <Sider
-              width={256}
-              collapsedWidth={80}
-              collapsed={collapsed}
-              breakpoint="lg"
-              onBreakpoint={setCollapsed}
-              // sticky under the header, one screen tall: the menu scrolls inside, "Thu gọn" stays at the bottom
-              style={{ position: 'sticky', top: headerHeight, height: `calc(100vh - ${headerHeight}px)`, background: token.colorBgContainer }}
-            >
-              <Flex vertical style={{ height: '100%' }}>
-                <Menu
-                  mode="inline"
-                  selectedKeys={[selected]}
-                  {...(collapsed ? {} : { openKeys, onOpenChange: setOpenKeys })}
-                  onClick={(e) => setSelected(e.key)}
-                  items={menuItems}
-                  onMouseEnter={() => setMenuActive(true)}
-                  onMouseLeave={() => setMenuActive(false)}
-                  onFocus={() => setMenuActive(true)}
-                  onBlur={() => setMenuActive(false)}
-                  style={{
-                    flex: 1,
-                    minHeight: 0,
-                    overflowY: 'auto',
-                    scrollbarWidth: 'thin',
-                    scrollbarColor: `${menuActive ? token.colorFill : 'transparent'} transparent`,
-                    borderInlineEnd: 0,
-                    paddingBlock: token.paddingXS,
-                  }}
-                />
-                <Menu
-                  mode="inline"
-                  selectable={false}
-                  items={bottomItems}
-                  onClick={() => setCollapsed(!collapsed)}
-                  style={{ borderInlineEnd: 0, borderTop: `1px solid ${token.colorBorderSecondary}`, paddingBlock: token.paddingXS }}
-                />
-              </Flex>
-            </Sider>
-          )}
-          <Layout>{children}</Layout>
-        </Layout>
+        {searchModal}
+        <Drawer
+          title="Menu"
+          placement="left"
+          open={navOpen}
+          onClose={() => setNavOpen(false)}
+          size={256}
+          styles={{ body: { padding: 0 } }}
+        >
+          <Menu
+            mode="inline"
+            selectedKeys={[selected]}
+            defaultOpenKeys={parentOfSelected ? [parentOfSelected] : []}
+            onClick={(e) => {
+              setSelected(e.key);
+              setNavOpen(false);
+            }}
+            items={[...(menuItems ?? []), ...EXTENSION_ITEMS]}
+            style={{ borderInlineEnd: 0, paddingBlock: token.paddingXS }}
+          />
+        </Drawer>
+        <Layout>{children}</Layout>
       </Layout>
     </ConfigProvider>
   );

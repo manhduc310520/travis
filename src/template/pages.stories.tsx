@@ -22,7 +22,7 @@ export const ListEmpty: Story = { name: 'Restaurant list: empty', render: () => 
 export const ListNoMatch: Story = { name: 'Restaurant list: no match', render: () => <RestaurantList initialQuery="23332d" /> }
 /** Tạo nhà hàng: Thông tin chi tiết / Thiết bị / Cấu hình nâng cao; Lưu lại sau khi có thay đổi */
 export const Form: Story = { name: 'Create restaurant', render: () => <RestaurantForm /> }
-/** Chi tiết nhà hàng: trạng thái, thông tin, lịch sử thay đổi */
+/** Chi tiết nhà hàng: màn Tạo nhà hàng với thông tin đã điền sẵn */
 export const Detail: Story = { name: 'Restaurant detail', render: () => <DetailPage /> }
 /** Đăng nhập */
 export const SignIn: Story = { name: 'Login', render: () => <Login /> }

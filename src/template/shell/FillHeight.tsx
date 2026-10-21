@@ -4,6 +4,7 @@
 // bottom, minus `gap`) after layout and on resize; the block never shrinks below its own height.
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Flex, theme } from '@fabi/ui';
+import { APP_SCROLL_ATTR } from './AppShell';
 
 const FillHeight: React.FC<{ children: React.ReactNode; fill?: string }> = ({ children, fill = '.fabi-card' }) => {
   const { token } = theme.useToken();
@@ -16,8 +17,11 @@ const FillHeight: React.FC<{ children: React.ReactNode; fill?: string }> = ({ ch
       if (!el || !box) return;
       setExtra((prev) => {
         // the box's bottom without the extra already added; the page's bottom gap = the content padding
-        const natural = box.getBoundingClientRect().bottom + window.scrollY - prev;
-        return Math.max(0, Math.round(window.innerHeight - token.padding - natural));
+        // the page scrolls in the app panel ('inset' AppShell) or in the window
+        const scroller = el.closest<HTMLElement>(`[${APP_SCROLL_ATTR}]`);
+        const natural = box.getBoundingClientRect().bottom + (scroller ? scroller.scrollTop : window.scrollY) - prev;
+        const bottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+        return Math.max(0, Math.round(bottom - token.padding - natural));
       });
     };
     measure();

@@ -90,6 +90,15 @@ Meaningful, Growing).
 - Flat-first: phân cấp bằng viền và tương phản; shadow chỉ cho bề mặt thật sự nổi (modal, dropdown, popover, drawer,
   thông báo). Card bấm được: bóng nhẹ `boxShadowTertiary` khi rê chuột.
 
+**Khung ứng dụng và trang** (từ 2026-10-21, theo app tham chiếu)
+- Khung tối (màu tối gốc của thư viện) giữ menu bên: logo, ô tìm kiếm, menu, nhóm "Mở rộng", tài khoản và thông báo ở
+  cuối. Trang nằm trong tấm bo 16px, cách khung 4px, cuộn bên trong tấm; thanh cuộn nổi 6px, chỉ hiện khi cần; dải mờ ở
+  đáy khi còn nội dung. Điện thoại: header tối + menu Drawer.
+- Breadcrumb: mục cha có icon của nhóm (16px) và là link quay lại; không "Trang chủ", không nút back / "Trở lại".
+- Độ rộng nội dung: danh sách, bảng, Dashboard hết chiều ngang; trang tạo / sửa / chi tiết tối đa 1200px, căn giữa.
+- Trang chi tiết dùng lại màn tạo, thông tin điền sẵn.
+- Menu / popup mở từ khung tối theo chế độ của trang (sáng ở Light), không theo màu khung.
+
 **Component**
 - Dùng lại component có sẵn và đúng các trạng thái (default / hover / active / focus / disabled). Thiếu component:
   ghép từ cái có sẵn; buộc phải tạo mới thì hỏi trước, rồi thêm vào `@fabi/ui` đúng chuẩn.

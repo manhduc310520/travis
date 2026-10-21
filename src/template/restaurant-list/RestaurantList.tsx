@@ -28,7 +28,7 @@ import {
   theme,
 } from '@fabi/ui';
 import type { TableProps, UploadFile } from '@fabi/ui';
-import { ChevronDownLine, Columns03Line, HelpCircleLine, ImagePlusLine, PlusLine, SearchSmLine } from '@fabi/ui/fabi-icons';
+import { Building02Line, ChevronDownLine, Columns03Line, HelpCircleLine, ImagePlusLine, PlusLine, SearchSmLine } from '@fabi/ui/fabi-icons';
 import AppShell from '../shell/AppShell';
 import FillHeight from '../shell/FillHeight';
 import { CITIES, LICENSE_STATUS, RESTAURANTS } from '../data/restaurants';
@@ -177,7 +177,11 @@ const RestaurantListInner: React.FC<RestaurantListProps> = ({ data = RESTAURANTS
   return (
     <AppShell selected="restaurant-list">
       <PageHeader
-        breadcrumb={[{ title: 'Trang chủ' }, { title: 'Nhà hàng' }, { title: 'Danh sách nhà hàng' }]}
+        // the section with its icon (16px), then this page; no "Trang chủ" (user 2026-10-21, as the reference)
+        breadcrumb={[
+          { title: <Flex component="span" align="center" gap={token.marginXXS}><Building02Line style={{ fontSize: token.fontSizeLG }} />Nhà hàng</Flex> },
+          { title: 'Danh sách nhà hàng' },
+        ]}
         extra={
           <>
             <Dropdown

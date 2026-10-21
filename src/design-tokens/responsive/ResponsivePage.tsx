@@ -1,7 +1,8 @@
 // Design Tokens / Responsive. Written by hand, not by scripts/convert-pages.mjs (that script writes only the pages in
 // its PAGES list and never deletes other folders). The breakpoint values, the Viewport toolbar sizes and the spacing
 // are read live from the theme tokens and .storybook/viewports.ts, so the page follows them. The app-shell rules are
-// those of src/template/dashboard/Dashboard.tsx and packages/fabi-ui/src/SearchModal.tsx: update this page with them.
+// those of src/template/shell/AppShell.tsx (+ OverlayScroll.tsx) and packages/fabi-ui/src/SearchModal.tsx: update this
+// page with them.
 import { useEffect, useState } from 'react'
 import { Source, Unstyled as DocUnstyled } from '@storybook/addon-docs/blocks'
 import { Descriptions, Grid, Typography, theme } from '@fabi/ui'
@@ -15,11 +16,12 @@ const BREAKPOINTS = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl'] as const
 type Breakpoint = (typeof BREAKPOINTS)[number]
 type Shell = 'phone' | 'tablet' | 'desktop'
 
-// Props of the app shell in Dashboard.tsx (component props, not tokens)
-const SIDER_WIDTH = 256
+// Values of the app shell in src/template/shell/AppShell.tsx (component props, not tokens)
+const SIDER_WIDTH = 240
 const SIDER_COLLAPSED = 80
 const DRAWER_WIDTH = 256
-const SEARCH_MAX = 480
+const PANEL_RADIUS = 16
+const CONTENT_MAX = 1200
 const SELECT_MIN = 320
 // SearchModal defaults (packages/fabi-ui/src/SearchModal.tsx)
 const SEARCH_MODAL_WIDTH = 650
@@ -51,8 +53,8 @@ const SHELL_TEXT: Record<Shell, { vi: string; en: string }> = {
     vi: 'Bố cục điện thoại: menu trong Drawer, tìm kiếm là nút icon, bộ lọc rộng hết màn hình',
     en: 'Phone layout: menu in a Drawer, search as an icon button, filters full width',
   },
-  tablet: { vi: `Sider thu gọn còn ${SIDER_COLLAPSED}px`, en: `Sider collapsed to ${SIDER_COLLAPSED}px` },
-  desktop: { vi: `Sider rộng ${SIDER_WIDTH}px`, en: `Sider ${SIDER_WIDTH}px wide` },
+  tablet: { vi: `Menu bên thu gọn còn ${SIDER_COLLAPSED}px`, en: `Side menu collapsed to ${SIDER_COLLAPSED}px` },
+  desktop: { vi: `Menu bên rộng ${SIDER_WIDTH}px`, en: `Side menu ${SIDER_WIDTH}px wide` },
 }
 
 const TYPICAL: Record<Breakpoint, { vi: string; en: string }> = {
@@ -99,19 +101,23 @@ const CODE_COLUMNS = `<Row gutter={[token.margin, token.margin]}>
   </Col>
 </Row>`
 
-const CODE_SIDER = `// collapsed below lg from the first render, as the Sider's own breakpoint does later
+const CODE_SIDER = `// collapsed below lg from the first render, then following the lg breakpoint as the window changes
 const [collapsed, setCollapsed] = useState(
   () => typeof window !== 'undefined' && window.matchMedia(\`(max-width: \${token.screenLG - 0.02}px)\`).matches,
 )
+const screens = Grid.useBreakpoint()
+useEffect(() => {
+  if (screens.lg !== undefined) setCollapsed(!screens.lg)
+}, [screens.lg])
 
 {phone ? (
   <Drawer title="Menu" placement="left" size={256} open={navOpen} onClose={() => setNavOpen(false)}>
     <Menu mode="inline" items={menuItems} />
   </Drawer>
 ) : (
-  <Layout.Sider width={256} collapsedWidth={80} collapsed={collapsed} breakpoint="lg" onBreakpoint={setCollapsed}>
-    <Menu mode="inline" items={menuItems} />
-  </Layout.Sider>
+  <nav style={{ width: collapsed ? 80 : 240 }}>
+    <Menu theme="dark" mode="inline" inlineCollapsed={collapsed} items={menuItems} />
+  </nav>
 )}`
 
 const CODE_QUERIES = `const { token } = theme.useToken()
@@ -297,40 +303,53 @@ export default function ResponsivePage() {
         </thead>
         <tbody>
           <tr>
+            <th scope="row">{L('Khung', 'Frame')}</th>
+            <td>{L(
+              'Header tối (màu tối gốc của thư viện) dính trên cùng: nút menu, logo, nút tìm kiếm, thông báo, tài khoản. Trang cuộn theo cửa sổ.',
+              'A dark header (the underlying library\'s original dark) sticky at the top: menu button, logo, search button, notifications, account. The page scrolls with the window.',
+            )}</td>
+            <td colSpan={2}>{L(
+              `Một khung tối giữ menu bên; trang nằm trong một tấm bo góc ${PANEL_RADIUS}px, cách khung ${token.marginXXS}px ở trên, phải và dưới. Chỉ tấm nội dung cuộn, khung đứng yên.`,
+              `One dark frame holds the side menu; the page sits in a ${PANEL_RADIUS}px-rounded panel ${token.marginXXS}px inside the frame at the top, right and bottom. Only the panel scrolls; the frame stays.`,
+            )}</td>
+          </tr>
+          <tr>
             <th scope="row">{L('Menu bên', 'Side menu')}</th>
             <td>{L(
-              `Không có Sider. Nút menu trên header mở menu trong Drawer bên trái, rộng ${DRAWER_WIDTH}px.`,
-              `No Sider. The menu button in the header opens the menu in a Drawer from the left, ${DRAWER_WIDTH}px wide.`,
+              `Không có menu bên. Nút menu trên header mở menu trong Drawer bên trái, rộng ${DRAWER_WIDTH}px.`,
+              `No side menu. The menu button in the header opens the menu in a Drawer from the left, ${DRAWER_WIDTH}px wide.`,
             )}</td>
             <td>{L(
-              `Sider thu gọn còn ${SIDER_COLLAPSED}px (chỉ có icon). Nút “Mở” ở cuối menu để mở rộng.`,
-              `Sider collapsed to ${SIDER_COLLAPSED}px (icons only). The expand button at the bottom opens it.`,
+              `Thu gọn còn ${SIDER_COLLAPSED}px (chỉ có icon; logo thành biểu tượng FABi, tiêu đề nhóm thành đường kẻ). Nút “Mở” ở cuối menu để mở rộng.`,
+              `Collapsed to ${SIDER_COLLAPSED}px (icons only; the logo becomes the FABi mark, group titles become lines). The expand button at the bottom opens it.`,
             )}</td>
             <td>{L(
-              `Sider rộng ${SIDER_WIDTH}px. Nút “Thu gọn” ở cuối menu thu về ${SIDER_COLLAPSED}px.`,
-              `Sider ${SIDER_WIDTH}px wide. The collapse button at the bottom shrinks it to ${SIDER_COLLAPSED}px.`,
+              `Rộng ${SIDER_WIDTH}px: logo, ô tìm kiếm, menu, nhóm “Mở rộng”, “Thu gọn”, rồi tài khoản và thông báo ở cuối.`,
+              `${SIDER_WIDTH}px wide: logo, search field, menu, the extensions group, collapse, then the account and notifications at the bottom.`,
             )}</td>
           </tr>
           <tr>
             <th scope="row">{L('Tìm kiếm', 'Search')}</th>
             <td>{L('Nút icon trên header mở SearchModal.', 'An icon button in the header opens SearchModal.')}</td>
-            <td colSpan={2}>{L(
-              `Ô tìm kiếm trên header, rộng tối đa ${SEARCH_MAX}px, kèm gợi ý phím Ctrl K (⌘ K trên Mac), mở SearchModal.`,
-              `A search field in the header, up to ${SEARCH_MAX}px wide with the Ctrl K hint (⌘ K on a Mac), opens SearchModal.`,
-            )}</td>
-          </tr>
-          <tr>
-            <th scope="row">{L('Nút trên header', 'Header actions')}</th>
+            <td>{L('Nút icon đầu menu bên mở SearchModal.', 'An icon button at the top of the side menu opens SearchModal.')}</td>
             <td>{L(
-              'Chỉ có avatar, ẩn tên tài khoản. Trợ lý AI và ngôn ngữ chuyển lên đầu menu tài khoản; nút thông báo giữ nguyên.',
-              'Avatar without the account name. The AI assistant and the language move to the top of the account menu; notifications stay.',
+              'Ô tìm kiếm đầu menu bên, kèm gợi ý phím Ctrl K (⌘ K trên Mac).',
+              'A search field at the top of the side menu with the Ctrl K hint (⌘ K on a Mac).',
             )}</td>
-            <td colSpan={2}>{L('Trợ lý AI, ngôn ngữ, thông báo và tài khoản kèm tên.', 'AI assistant, language, notifications, and the account with its name.')}</td>
           </tr>
           <tr>
-            <th scope="row">{L('Khoảng cách header', 'Header spacing')}</th>
-            <td>{L(`Lề hai bên ${token.padding}, khoảng cách ${token.marginXS}.`, `Side padding ${token.padding}, gap ${token.marginXS}.`)}</td>
-            <td colSpan={2}>{L(`Lề hai bên ${token.paddingLG}, khoảng cách ${token.margin}.`, `Side padding ${token.paddingLG}, gap ${token.margin}.`)}</td>
+            <th scope="row">{L('Tài khoản', 'Account')}</th>
+            <td colSpan={3}>{L(
+              'Menu tài khoản: Trợ lý AI, ngôn ngữ (tên ngôn ngữ kèm cờ), rồi Tài khoản, Cài đặt, Đăng xuất. Menu theo chế độ của trang (sáng ở Light), không theo màu tối của khung.',
+              'The account menu: AI assistant, language (its name with the flag), then account, settings, sign out. The menu follows the page\'s mode (light in Light), not the dark frame.',
+            )}</td>
+          </tr>
+          <tr>
+            <th scope="row">{L('Độ rộng nội dung', 'Content width')}</th>
+            <td colSpan={3}>{L(
+              `Danh sách, bảng, Dashboard: hết chiều ngang. Trang tạo / sửa / chi tiết: nội dung rộng tối đa ${CONTENT_MAX}px, căn giữa; dòng breadcrumb và thanh tab vẫn hết chiều ngang.`,
+              `Lists, tables, the dashboard: the full width. Create / edit / detail pages: content at most ${CONTENT_MAX}px wide, centred; the breadcrumb row and the tab bar keep the full width.`,
+            )}</td>
           </tr>
           <tr>
             <th scope="row">{L('Thanh bộ lọc', 'Filter bar')}</th>
@@ -350,12 +369,17 @@ export default function ResponsivePage() {
       {vi ? (
         <ul>
           <li>
-            Header dính trên cùng. Sider dính ngay bên dưới (cách đỉnh {headerHeight}px, bằng chiều cao header) và cao đúng một
-            màn hình: menu cuộn bên trong, thanh cuộn chỉ hiện khi con trỏ hoặc focus ở trong menu, nút “Thu gọn” luôn nằm ở cuối.
+            Thanh cuộn của tấm nội dung và của menu bên nổi trên nội dung (rộng 6px, cách mép {token.marginXXS}px), không chiếm
+            chỗ nên nội dung không bị thụt vào. Chỉ hiện khi con trỏ ở trong vùng đó, khi đang cuộn hoặc khi focus bằng bàn phím.
           </li>
           <li>
-            Khi chiều rộng vượt qua mốc {lg}, Sider tự thu gọn hoặc mở rộng (<code>breakpoint="lg"</code>); người dùng vẫn bấm để
-            đổi được.
+            Đáy tấm nội dung có một dải mờ chuyển sang màu nền khi còn nội dung bên dưới; cuộn tới đáy thì dải này ẩn đi.
+          </li>
+          <li>
+            Breadcrumb: mục cha có icon của nhóm (16px) và là link quay lại; không có “Trang chủ”, không có nút back.
+          </li>
+          <li>
+            Khi chiều rộng vượt qua mốc {lg}, menu bên tự thu gọn hoặc mở rộng; người dùng vẫn bấm để đổi được.
           </li>
           <li>
             Thanh bộ lọc có padding {token.paddingSM} × {token.padding}, vùng nội dung có padding {token.padding} và các card cách
@@ -365,12 +389,18 @@ export default function ResponsivePage() {
       ) : (
         <ul>
           <li>
-            The header is sticky at the top. The Sider is sticky right under it ({headerHeight}px from the top, the header height)
-            and one screen tall: its menu scrolls inside, the scrollbar shows only while the pointer or the focus is in the menu,
-            and the collapse button stays at the bottom.
+            The scrollbars of the panel and the side menu float over the content (6px wide, {token.marginXXS}px from the edge) and
+            take no room, so the content never moves in. They show only while the pointer is in the area, while it scrolls, or
+            with keyboard focus in it.
           </li>
           <li>
-            Crossing {lg} collapses or expands the Sider by itself (<code>breakpoint="lg"</code>); the user can still toggle it.
+            The bottom of the panel fades into the background while there is more content below; it goes away at the end.
+          </li>
+          <li>
+            Breadcrumb: the parent item has its section's icon (16px) and links back; no home item, no back button.
+          </li>
+          <li>
+            Crossing {lg} collapses or expands the side menu by itself; the user can still toggle it.
           </li>
           <li>
             The filter bar has a padding of {token.paddingSM} × {token.padding}, the content a padding of {token.padding}, with{' '}
@@ -458,7 +488,7 @@ export default function ResponsivePage() {
           <p>
             <code>Grid.useBreakpoint()</code> trả về <code>{'{ xs, sm, md, lg, xl, xxl, xxxl }'}</code>. Mỗi khoá là{' '}
             <code>true</code> từ mốc của nó trở lên, riêng <code>xs</code> chỉ <code>true</code> khi dưới {sm}. Dùng hook này cho
-            phần đổi hình dạng (Sider hay Drawer, ô tìm kiếm hay nút icon); còn độ rộng cột thì dùng prop của Col, vốn chỉ là CSS.
+            phần đổi hình dạng (menu bên hay Drawer, ô tìm kiếm hay nút icon); còn độ rộng cột thì dùng prop của Col, vốn chỉ là CSS.
           </p>
           <p>
             <strong>Lưu ý:</strong> <code>useBreakpoint()</code> trả về <code>{'{}'}</code> ở lần render đầu rồi mới có giá trị
@@ -473,7 +503,7 @@ export default function ResponsivePage() {
           <p>
             <code>Grid.useBreakpoint()</code> returns <code>{'{ xs, sm, md, lg, xl, xxl, xxxl }'}</code>. Each key is{' '}
             <code>true</code> from its width up, except <code>xs</code>, which is <code>true</code> only below {sm}. Use it for
-            parts that change shape (Sider or Drawer, search field or icon button); for column widths use Col props, which are
+            parts that change shape (side menu or Drawer, search field or icon button); for column widths use Col props, which are
             plain CSS.
           </p>
           <p>
@@ -514,17 +544,15 @@ export default function ResponsivePage() {
       <p>
         {vi ? (
           <>
-            <code>breakpoint="lg"</code> khiến Sider gọi <code>onBreakpoint(true)</code> khi dưới {lg} và{' '}
-            <code>onBreakpoint(false)</code> từ {lg}, nên Sider tự thu gọn và mở rộng. Khởi tạo <code>collapsed</code> từ cùng
-            media query, nếu không máy tính bảng sẽ hiện Sider {SIDER_WIDTH}px trước rồi mới co lại. Dưới md, dùng Drawer thay cho
-            Sider.
+            Menu bên theo mốc lg: thu gọn dưới {lg}, mở rộng từ {lg} (đọc <code>screens.lg</code> của{' '}
+            <code>Grid.useBreakpoint()</code>). Khởi tạo <code>collapsed</code> từ cùng media query, nếu không máy tính bảng sẽ
+            hiện menu {SIDER_WIDTH}px trước rồi mới co lại. Dưới md, dùng Drawer thay cho menu bên.
           </>
         ) : (
           <>
-            <code>breakpoint="lg"</code> makes the Sider call <code>onBreakpoint(true)</code> below {lg} and{' '}
-            <code>onBreakpoint(false)</code> from {lg}, so it collapses and expands by itself. Start <code>collapsed</code> from
-            the same media query, or a tablet first shows the {SIDER_WIDTH}px Sider and then jumps. Below md, render a Drawer
-            instead of the Sider.
+            The side menu follows the lg breakpoint: collapsed below {lg}, expanded from {lg} (read <code>screens.lg</code> of{' '}
+            <code>Grid.useBreakpoint()</code>). Start <code>collapsed</code> from the same media query, or a tablet first shows
+            the {SIDER_WIDTH}px menu and then jumps. Below md, render a Drawer instead of the side menu.
           </>
         )}
       </p>

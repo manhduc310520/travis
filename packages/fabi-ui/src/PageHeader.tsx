@@ -6,7 +6,7 @@
 import { Breadcrumb, Button, Flex, Typography, theme as antdTheme } from 'antd'
 import type { BreadcrumbProps } from 'antd'
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowLeftLine } from './fabi-icons-provider.js'
+import { ChevronLeftLine } from './fabi-icons-provider.js'
 import { useFabiLang } from './useFabiLang.js'
 
 export interface PageHeaderProps {
@@ -14,7 +14,8 @@ export interface PageHeaderProps {
   title?: ReactNode
   /** Where the page sits, e.g. [{ title: 'Home' }, { title: 'Restaurants' }, { title: 'Restaurant list' }] */
   breadcrumb?: BreadcrumbProps['items']
-  /** Shows a back button before the title (detail pages) */
+  /** Shows a back button before the title or the breadcrumb: back to the page the user came from (the parent list),
+   *  not to the home page */
   onBack?: () => void
   /** Next to the title, e.g. a status Tag */
   tags?: ReactNode
@@ -33,7 +34,8 @@ export function PageHeader({ title, breadcrumb, onBack, tags, description, extra
   const en = useFabiLang() === 'en'
   const crumbs = breadcrumb && breadcrumb.length > 0 ? <Breadcrumb items={breadcrumb} /> : null
   const last = breadcrumb?.[breadcrumb.length - 1]?.title
-  const back = onBack && <Button type="text" icon={<ArrowLeftLine />} aria-label={en ? 'Back' : 'Quay lại'} onClick={onBack} />
+  // a bordered icon button with a chevron, as in the reference app (user 2026-10-21)
+  const back = onBack && <Button icon={<ChevronLeftLine />} aria-label={en ? 'Back' : 'Quay lại'} onClick={onBack} />
   const actions = extra ? <Flex gap="small" wrap>{extra}</Flex> : null
   return (
     // a div, not <header>: the app header is the page banner landmark
