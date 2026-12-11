@@ -5,7 +5,13 @@ components or options, a patch fixes things, a major version can break existing 
 
 ## Unreleased
 
+## 0.3.0 (2026-12-11)
+
 ### Added
+- **GitHub Packages**: the package is published to GitHub Packages as `@<repository owner>/fabi-ui` (GitHub only
+  takes packages scoped to the repository owner). Apps install it under its usual name with an npm alias,
+  `npm install @fabi/ui@npm:@manhduc310520/fabi-ui`, so every import stays `@fabi/ui`. A GitHub Release tagged
+  `ui-v<version>` publishes that version.
 - **`fabi-migrate`** command (`npx fabi-migrate src [--write]`): moves an app from antd and the other Ant packages to
   `@fabi/ui`. It rewrites import paths and the `.ant-*` / `.anticon` / `--ant-*` names in CSS and CSS-in-JS, and lists
   what needs a hand fix (paths `@fabi/ui` does not have, class names inside strings). Without `--write` it only

@@ -1,0 +1,59 @@
+name: Publish @fabi/ui to GitHub Packages
+
+# A GitHub Release with the tag ui-v<version> (e.g. ui-v0.3.0) publishes that version; "Run workflow" on the
+# Actions tab publishes the version in packages/fabi-ui/package.json.
+# GitHub Packages only takes packages scoped to the repository owner, so the package is published as
+# @<owner>/fabi-ui. Apps install it under its usual name with an npm alias, so every import stays @fabi/ui:
+#   npm install @fabi/ui@npm:@<owner>/fabi-ui   (see Getting Started › Installation)
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-ui
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'ui-v')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/fabi-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/fabi-ui/package-lock.json
+          # scope defaults to the repository owner: @<owner>:registry=https://npm.pkg.github.com
+          registry-url: https://npm.pkg.github.com
+      - name: Release tag matches the package version
+        if: github.event_name == 'release'
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "ui-v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match packages/fabi-ui/package.json version $VERSION (expected ui-v$VERSION)"
+            exit 1
+          fi
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: npm ci
+      - name: Name it under the owner's scope and link it to this repository
+        run: |
+          npm pkg set name="@${OWNER,,}/fabi-ui" \
+            repository.type=git repository.url="https://github.com/${GITHUB_REPOSITORY}.git" \
+            repository.directory=packages/fabi-ui
+          node -p "require('./package.json').name + '@' + require('./package.json').version"
+        env:
+          OWNER: ${{ github.repository_owner }}
+      # prepack builds dist (tsc + subpath stubs) before the tarball is made
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

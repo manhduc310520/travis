@@ -6,11 +6,20 @@ Every antd component and API is re-exported unchanged, so the antd documentation
 
 ## Install
 
+`@fabi/ui` is published to GitHub Packages as `@manhduc310520/fabi-ui` (GitHub only takes packages scoped to the
+repository owner). Install it under its usual name with an npm alias, so every import stays `@fabi/ui`. Once per
+machine, put a GitHub token (classic) with `read:packages` in `GITHUB_PACKAGES_TOKEN` and add this `.npmrc` at the
+app root (it holds only the variable's name, so it can be committed):
+
+```ini
+@manhduc310520:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+```
+
 ```bash
-# now: from the packed file
-npm install ./fabi-ui-0.2.0.tgz
-# later: from the internal registry
-npm install @fabi/ui
+npm install @fabi/ui@npm:@manhduc310520/fabi-ui
+# or from a packed file (npm pack in packages/fabi-ui)
+npm install ./fabi-ui-0.3.0.tgz
 ```
 
 Peer dependencies: `react` and `react-dom` 18 or newer. antd, the icons and the other Ant packages

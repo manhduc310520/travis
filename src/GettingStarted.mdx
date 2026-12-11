@@ -28,11 +28,44 @@ the `@fabi/ui` package: the code of each example runs as is when copied into an 
 
 </En>
 
+<Vi>
+
+Gói nằm trên GitHub Packages. Mỗi máy làm một lần: tạo token GitHub (loại classic) có quyền `read:packages`, lưu vào
+biến môi trường `GITHUB_PACKAGES_TOKEN`, rồi thêm file `.npmrc` ở thư mục gốc của ứng dụng. CI của ứng dụng cũng cần
+biến này. File `.npmrc` chỉ chứa tên biến nên commit được; đừng dán token thật vào đó.
+
+</Vi>
+
+<En>
+
+The package is on GitHub Packages. Once per machine: create a GitHub token (classic) with the `read:packages` scope,
+put it in the `GITHUB_PACKAGES_TOKEN` environment variable, then add an `.npmrc` file at the app's root. The app's CI
+needs the variable too. The `.npmrc` file only holds the variable's name, so it can be committed; never paste the
+token itself into it.
+
+</En>
+
+```ini
+@manhduc310520:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+```
+
+<Vi>
+
+Rồi cài gói. Trên GitHub Packages gói tên `@manhduc310520/fabi-ui` (GitHub bắt tên gói theo chủ repo); lệnh dưới cài
+nó dưới tên `@fabi/ui`, nên mọi import trong tài liệu này dùng được nguyên văn:
+
+</Vi>
+
+<En>
+
+Then install the package. On GitHub Packages it is named `@manhduc310520/fabi-ui` (GitHub requires the repository
+owner's scope); the command below installs it as `@fabi/ui`, so every import in these docs works as written:
+
+</En>
+
 ```bash
-# now: from the packed file
-npm install ./fabi-ui-0.2.0.tgz
-# once the dev team hosts it on the internal registry
-npm install @fabi/ui
+npm install @fabi/ui@npm:@manhduc310520/fabi-ui
 ```
 
 <Vi>

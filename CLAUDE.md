@@ -9,6 +9,9 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
   `FabiProvider` (5 brand × Light / Dark, compact, tiền tố class `fabi`, biến CSS `--fabi-*`, bản vá a11y), component
   riêng (StatisticCard, SearchModal, PageHeader, FilterBar), hàm định dạng vi-VN, `@fabi/ui/fabi-icons`.
 - Push lên `main` chạy `.github/workflows/storybook.yml`: build gói, test a11y nghiêm Light + Dark, build Storybook, deploy.
+- GitHub Release tag `ui-v<phiên bản>` chạy `.github/workflows/publish-ui.yml`: đăng gói lên GitHub Packages tên
+  `@<chủ repo>/fabi-ui`; app cài bằng alias `npm install @fabi/ui@npm:@manhduc310520/fabi-ui` (import vẫn `@fabi/ui`).
+  Không viết `npm install @fabi/ui` trần trong docs. Quy trình phát hành: `CONTRIBUTING.md`.
 - `WORKLOG.md` (không commit): việc đang mở. Nhật ký cũ: `WORKLOG-archive.md`.
 
 ## Làm việc gì thì đọc gì
