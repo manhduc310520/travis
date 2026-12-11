@@ -137,6 +137,10 @@ Every antd locale is available as `@fabi/ui/locale/<name>` (`en_US`, `vi_VN`, `j
 `modal/confirm`, `notification/interface`, `select`, `table/interface`, `transfer/interface`.
 Need another one? Add it to `ES_PATHS` in `scripts/gen-stubs.mjs` and rebuild.
 
+`npx fabi-migrate src` previews these import changes and the `.ant-*` → `.fabi-*`, `.anticon` → `.fabi-icon`,
+`--ant-*` → `--fabi-*` renames across an app's JS / TS and CSS / Less / Sass files, and lists what needs a hand fix;
+`npx fabi-migrate src --write` applies them.
+
 ## Icons (`@fabi/ui/fabi-icons`)
 
 The FABi CMS icon set from the design: 1,174 line and 1,187 solid icons on a 24 × 24 grid. Every name has

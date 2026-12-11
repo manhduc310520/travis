@@ -9,6 +9,7 @@
     "*.css"
   ],
   "files": [
+    "bin",
     "dist",
     "README.md",
     "NOTICE.md",
@@ -17,6 +18,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "fabi-migrate": "./bin/fabi-migrate.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

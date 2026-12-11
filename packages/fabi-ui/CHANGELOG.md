@@ -6,6 +6,10 @@ components or options, a patch fixes things, a major version can break existing 
 ## Unreleased
 
 ### Added
+- **`fabi-migrate`** command (`npx fabi-migrate src [--write]`): moves an app from antd and the other Ant packages to
+  `@fabi/ui`. It rewrites import paths and the `.ant-*` / `.anticon` / `--ant-*` names in CSS and CSS-in-JS, and lists
+  what needs a hand fix (paths `@fabi/ui` does not have, class names inside strings). Without `--write` it only
+  previews.
 - **SearchModal** `getAnchor`: the dialog opens over the field that opened it (e.g. the header search), its field
   on the same line, instead of in the middle of the screen.
 

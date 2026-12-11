@@ -42,7 +42,35 @@ npm uninstall antd @ant-design/icons @ant-design/colors @ant-design/cssinjs @ant
 
 <Vi>
 
-## 2. Đổi import
+## 2. Đổi tự động bằng `fabi-migrate`
+
+`@fabi/ui` có sẵn lệnh `fabi-migrate` làm bước 3 và 4 thay bạn. Chạy lần đầu không có `--write` để xem trước các dòng
+sẽ đổi; thấy đúng thì chạy lại với `--write`.
+
+</Vi>
+
+<En>
+
+## 2. Change the code with `fabi-migrate`
+
+`@fabi/ui` comes with a `fabi-migrate` command that does steps 3 and 4 for you. Run it first without `--write` to see
+the lines it would change; when they look right, run it again with `--write`.
+
+</En>
+
+```bash
+npx fabi-migrate src          # preview: lists every line it would change
+npx fabi-migrate src --write  # apply
+```
+
+<Vi>
+
+Lệnh đổi đường dẫn import trong file JS / TS theo bảng ở bước 3, và đổi class, biến CSS trong file CSS / Less / Sass
+và trong chuỗi CSS-in-JS theo bảng ở bước 4. Những chỗ không tự đổi được, lệnh liệt kê kèm số dòng để sửa tay:
+đường dẫn `@fabi/ui` không có (ví dụ `antd/dist/reset.css`, đường dẫn icon sâu, gói `@ant-design/*` khác) và tên
+class nằm trong chuỗi (`className="ant-card"`). Chạy lại lần nữa không đổi gì thêm.
+
+## 3. Đổi import
 
 Tên component và API giữ nguyên.
 
@@ -68,7 +96,7 @@ Cần đường dẫn khác thì thêm vào `ES_PATHS` trong `packages/fabi-ui/s
 Icon import theo tên: `import { SearchOutlined } from '@fabi/ui/icons'`. Màn hình mới nên dùng bộ icon FABi
 `@fabi/ui/fabi-icons` (xem **Bắt đầu › Icon**).
 
-## 3. Đổi class và biến CSS
+## 4. Đổi class và biến CSS
 
 | Trước | Sau |
 | --- | --- |
@@ -82,7 +110,7 @@ CSS cũ nhắm vào `.ant-*`, `.anticon` hay `--ant-*` phải đổi tên. Ưu t
 Riêng class `ant-wave-target` trên ô Checkbox / Radio vẫn giữ tiền tố `ant-`: thư viện gốc gắn cố định làm mốc cho
 hiệu ứng sóng khi bấm, không kèm CSS. Đừng viết CSS nhắm vào class này.
 
-## 4. Bọc ứng dụng bằng `FabiProvider`
+## 5. Bọc ứng dụng bằng `FabiProvider`
 
 Thay `ConfigProvider` ngoài cùng bằng `FabiProvider`. `FabiProvider` nhận mọi prop của `ConfigProvider`, nên
 `locale`, `componentSize`… giữ nguyên; `theme` truyền vào được gộp lên theme FABi. Các prop thêm: xem **Bắt đầu**.
@@ -91,7 +119,13 @@ Thay `ConfigProvider` ngoài cùng bằng `FabiProvider`. `FabiProvider` nhận 
 
 <En>
 
-## 2. Change the imports
+The command changes the import paths in JS / TS files following the table in step 3, and the class names and CSS
+variables in CSS / Less / Sass files and in CSS-in-JS strings following the table in step 4. What it cannot change by
+itself, it lists with line numbers to fix by hand: paths `@fabi/ui` does not have (for example `antd/dist/reset.css`,
+deep icon paths, other `@ant-design/*` packages) and class names inside strings (`className="ant-card"`). Running it
+again changes nothing more.
+
+## 3. Change the imports
 
 Component names and APIs stay the same.
 
@@ -117,7 +151,7 @@ Need another one? Add it to `ES_PATHS` in `packages/fabi-ui/scripts/gen-stubs.mj
 Icons are imported by name: `import { SearchOutlined } from '@fabi/ui/icons'`. New screens should use the FABi icon
 set `@fabi/ui/fabi-icons` (see **Getting Started › Icons**).
 
-## 3. Change the class names and CSS variables
+## 4. Change the class names and CSS variables
 
 | Before | After |
 | --- | --- |
@@ -131,7 +165,7 @@ Existing CSS that targets `.ant-*`, `.anticon` or `--ant-*` must be renamed. Pre
 Only the `ant-wave-target` class on Checkbox / Radio inputs keeps the `ant-` prefix: the underlying library sets it as
 a fixed hook for the click wave effect, with no CSS. Do not write CSS that targets this class.
 
-## 4. Wrap the app in `FabiProvider`
+## 5. Wrap the app in `FabiProvider`
 
 Replace the outermost `ConfigProvider` with `FabiProvider`. `FabiProvider` takes every prop of `ConfigProvider`, so
 `locale`, `componentSize`… stay as they are; a `theme` you pass is merged over the FABi theme. Its extra props: see
@@ -153,7 +187,7 @@ import '@fabi/ui/styles.css'
 
 <Vi>
 
-## 5. Kiểm tra còn sót
+## 6. Kiểm tra và chặn import cũ
 
 Hai lệnh sau không in gì nghĩa là đã đổi hết:
 
@@ -161,7 +195,7 @@ Hai lệnh sau không in gì nghĩa là đã đổi hết:
 
 <En>
 
-## 5. Check for leftovers
+## 6. Check and block old imports
 
 When these two commands print nothing, everything has been changed:
 
@@ -172,4 +206,34 @@ When these two commands print nothing, everything has been changed:
 grep -rnE "['\"](antd(['\"/]|-)|@ant-design/)" src
 # old class names and CSS variables
 grep -rnE "\.ant-|\.anticon|--ant-" src
+```
+
+<Vi>
+
+Để code mới không import thẳng từ thư viện gốc nữa, thêm luật `no-restricted-imports` vào cấu hình ESLint của ứng
+dụng:
+
+</Vi>
+
+<En>
+
+So that new code does not import from the underlying library again, add the `no-restricted-imports` rule to the app's
+ESLint config:
+
+</En>
+
+```js
+// eslint.config.js
+const message = 'Import from @fabi/ui instead (see Migration).'
+
+export default [
+  {
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: ['antd', 'antd-style', 'antd-img-crop'].map((name) => ({ name, message })),
+        patterns: [{ group: ['antd/**', 'antd-style/**', 'antd-img-crop/**', '@ant-design/**'], message }],
+      }],
+    },
+  },
+]
 ```
