@@ -22,7 +22,7 @@ function DocsPage() {
       {css && <style>{css}</style>}
       <DocTitle />
       <DocMarkdown>{vi ? "Đồ hoạ vector có ngữ nghĩa." : "Semantic vector graphics."}</DocMarkdown>
-      <DocMarkdown>{[vi ? "## Cách dùng\n\nIcon có sẵn trong `@fabi/ui` (import từ `@fabi/ui/icons`), chỉ cần cài một gói:\n\n" : "## How to use\n\nIcons ship with `@fabi/ui` (import them from `@fabi/ui/icons`), so there is one package to install:\n\n", "```bash\nnpm install @fabi/ui\n```", vi ? "\n\n## Danh sách icon" : "\n\n## List of icons"].join('')}</DocMarkdown>
+      <DocMarkdown>{[vi ? "## Cách dùng\n\nIcon có sẵn trong `@fabi/ui` (import từ `@fabi/ui/icons`), chỉ cần cài một gói (cấu hình `.npmrc` một lần: xem **Bắt đầu › Cài đặt**):\n\n" : "## How to use\n\nIcons ship with `@fabi/ui` (import them from `@fabi/ui/icons`), so there is one package to install (set up `.npmrc` once: see **Getting Started › Installation**):\n\n", "```bash\nnpm install @fabi/ui@npm:@manhduc310520/fabi-ui\n```", vi ? "\n\n## Danh sách icon" : "\n\n## List of icons"].join('')}</DocMarkdown>
       <DocUnstyled><div className="fabi-sb-block"><IconSearch /></div></DocUnstyled>
       <DocMarkdown>{vi ? "## Ví dụ" : "## Examples"}</DocMarkdown>
       <DemoBox id="icon-demo-basic" title="Basic" of={Basic} code={Demo0Source}>

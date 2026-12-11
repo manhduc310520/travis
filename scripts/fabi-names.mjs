@@ -51,9 +51,13 @@ export function fabiPrefix(s) {
 export const fabiCode = (code) => fabiPrefix(fabiImports(code))
 
 const ICON_INSTALL = {
-  vi: 'Icon có sẵn trong `@fabi/ui` (import từ `@fabi/ui/icons`), chỉ cần cài một gói:',
-  en: 'Icons ship with `@fabi/ui` (import them from `@fabi/ui/icons`), so there is one package to install:',
+  vi: 'Icon có sẵn trong `@fabi/ui` (import từ `@fabi/ui/icons`), chỉ cần cài một gói (cấu hình `.npmrc` một lần: xem **Bắt đầu › Cài đặt**):',
+  en: 'Icons ship with `@fabi/ui` (import them from `@fabi/ui/icons`), so there is one package to install (set up `.npmrc` once: see **Getting Started › Installation**):',
 }
+// GitHub Packages names the package after the repository owner; the alias keeps every import @fabi/ui
+// (Getting Started › Installation, .github/workflows/publish-ui.yml). A bare `npm install @fabi/ui` would ask the
+// public npm registry, where that name is not ours.
+const INSTALL = 'npm install @fabi/ui@npm:@manhduc310520/fabi-ui'
 
 /**
  * Docs text (after translation and debrand): install commands, package names in code and prose,
@@ -67,7 +71,7 @@ export function fabiDocs(md, lang = 'vi') {
     .replace(/^> \*\*[^*\n]+\*\*\n>\n> [^\n]*`@ant-design\/icons@6\.x`[^\n]*\n?/gm, '')
     // a titled note left empty once its Ant-only sentence is gone
     .replace(/^> \*\*[^*\n]+\*\*\n>[ \t]*\n(?!>)/gm, '')
-    .replace(/^(\s*)(?:\$\s*)?(?:npm (?:install|i)|yarn add|pnpm (?:add|install)|bun add)\s+(?:antd|@ant-design\/[\w-]+|antd-[\w-]+)(?:@\S+)?(?:\s+--save)?[ \t]*$/gm, '$1npm install @fabi/ui')
+    .replace(/^(\s*)(?:\$\s*)?(?:npm (?:install|i)|yarn add|pnpm (?:add|install)|bun add)\s+(?:antd|@ant-design\/[\w-]+|antd-[\w-]+)(?:@\S+)?(?:\s+--save)?[ \t]*$/gm, `$1${INSTALL}`)
     .replace(/@ant-design\/(icons|colors|cssinjs|happy-work-theme|static-style-extract)\b(?!-)/g, '@fabi/ui/$1')
     .replace(/(?<![\w@/-])antd-style\b/g, '@fabi/ui/style')
     .replace(/(?<![\w@/-])antd-img-crop\b/g, '@fabi/ui/img-crop')

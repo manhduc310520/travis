@@ -30,10 +30,18 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
 
 - Đánh số theo semver: **minor** khi thêm component hay tùy chọn, **patch** khi sửa lỗi, **major** khi có thể làm hỏng
   code đang dùng.
-- Đổi mục **Unreleased** trong `CHANGELOG.md` thành số phiên bản và ngày, tăng `version` trong
-  `packages/fabi-ui/package.json`, rồi `cd packages/fabi-ui && npm pack` để có `fabi-ui-<phiên bản>.tgz`.
-- Cập nhật tên file `.tgz` trong mục **Cài đặt** của `src/GettingStarted.mdx` và trong `packages/fabi-ui/README.md`.
-  Khi gói lên registry nội bộ, đổi các chỗ đó sang `npm install @fabi/ui`.
+- Trong PR: đổi mục **Unreleased** trong `packages/fabi-ui/CHANGELOG.md` thành số phiên bản và ngày, tăng `version`
+  trong `packages/fabi-ui/package.json` và `package-lock.json` cạnh nó, sửa số phiên bản trong lệnh `.tgz` của
+  `packages/fabi-ui/README.md`.
+- Merge PR vào `main`, rồi tạo **GitHub Release** từ `main` với tag `ui-v<phiên bản>` (ví dụ `ui-v0.3.0`). Workflow
+  `.github/workflows/publish-ui.yml` build gói và đăng lên GitHub Packages. Tag không khớp số phiên bản thì workflow
+  dừng và báo lỗi. Một số phiên bản chỉ đăng được một lần.
+- Gói được đăng dưới tên `@<chủ repo>/fabi-ui`, vì GitHub Packages bắt tên gói theo chủ repo (tên `fabi` trên GitHub
+  thuộc một tài khoản khác). Ứng dụng cài bằng alias `npm install @fabi/ui@npm:@manhduc310520/fabi-ui` nên import vẫn
+  là `@fabi/ui`. Nếu repo chuyển sang một tổ chức GitHub, gói sẽ đăng dưới tên tổ chức đó: đổi tên trong `.npmrc` và
+  lệnh cài ở `src/GettingStarted.mdx`, `packages/fabi-ui/README.md` và hằng `INSTALL` trong `scripts/fabi-names.mjs`
+  (trang Icon).
+- Không hướng dẫn `npm install @fabi/ui` trần: lệnh đó hỏi npm công khai, nơi tên này không phải của FABi.
 
 ## Nâng cấp thư viện gốc (antd)
 
