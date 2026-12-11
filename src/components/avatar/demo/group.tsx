@@ -5,7 +5,7 @@ import { Avatar, Divider, Tooltip } from '@fabi/ui';
 const App: React.FC = () => (
   <>
     <Avatar.Group>
-      <Avatar alt="Avatar" src="/mock-assets/avatar-2.svg" />
+      <Avatar alt="Avatar" src="mock-assets/avatar-2.svg" />
       <a href="https://example.com">
         <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
       </a>
@@ -21,7 +21,7 @@ const App: React.FC = () => (
         style: { color: '#873800', backgroundColor: '#fde3cf' },
       }}
     >
-      <Avatar alt="Avatar" src="/mock-assets/avatar-3.svg" />
+      <Avatar alt="Avatar" src="mock-assets/avatar-3.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
       <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
@@ -36,7 +36,7 @@ const App: React.FC = () => (
         style: { color: '#873800', backgroundColor: '#fde3cf' },
       }}
     >
-      <Avatar alt="Avatar" src="/mock-assets/avatar-4.svg" />
+      <Avatar alt="Avatar" src="mock-assets/avatar-4.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
       <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
@@ -52,7 +52,7 @@ const App: React.FC = () => (
         popover: { trigger: 'click' },
       }}
     >
-      <Avatar alt="Avatar" src="/mock-assets/photo-2.svg" />
+      <Avatar alt="Avatar" src="mock-assets/photo-2.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
       <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />

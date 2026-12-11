@@ -3,7 +3,7 @@ import { Button, Empty, Typography } from '@fabi/ui';
 
 const App: React.FC = () => (
   <Empty
-    image="/mock-assets/illustration.svg"
+    image="mock-assets/illustration.svg"
     styles={{ image: { height: 60 } }}
     description={
       <Typography.Text>

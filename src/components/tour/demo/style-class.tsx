@@ -76,7 +76,7 @@ const App: React.FC = () => {
       cover: (
         <img
           alt="tour.png"
-          src="/mock-assets/photo-12.svg"
+          src="mock-assets/photo-12.svg"
         />
       ),
       target: () => ref1.current || document.body,

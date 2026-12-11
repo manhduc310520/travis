@@ -64,6 +64,9 @@ export const HEADING_GLOSSARY = {
   'Design Guide': 'Hướng dẫn thiết kế',
   'Programmatic Usage': 'Dùng bằng code',
   'Custom Font Icon': 'Icon font tuỳ chỉnh',
+  // the Anchor demos link to these sections by id (#anchor-props, #link-props): keep the English heading
+  'Anchor Props': 'Anchor Props',
+  'Link Props': 'Link Props',
 }
 // "<Component> props / Methods / ref / Hooks" headings
 const HEADING_PATTERNS = [

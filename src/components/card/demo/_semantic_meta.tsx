@@ -23,7 +23,7 @@ const BlockCard: React.FC<React.PropsWithChildren> = (props) => {
       <Card style={{ width: 300 }}>
         <Meta
           {...props}
-          avatar={<Avatar alt="Avatar" src="/mock-assets/avatar-9.svg" />}
+          avatar={<Avatar alt="Avatar" src="mock-assets/avatar-9.svg" />}
           title="Card Meta title"
           description="This is the description"
         />

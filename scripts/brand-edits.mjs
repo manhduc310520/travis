@@ -35,6 +35,8 @@ export const BRAND_EDITS = [
   ['button từ antd 4.0', 'button từ phiên bản 4.0'],
   // Icon FAQ: the CSS layer is named after the library
   ['làm giảm ưu tiên của `@layer antd`', 'làm giảm ưu tiên của `@layer` chứa style component'],
+  // Table Ajax demo: mocky.io is gone; the demo answers from a mock inside the page (.storybook/mockApi.ts)
+  ["**Lưu ý, ví dụ này dùng [Mock API](https://mocky.io), bạn có thể xem trong Network Console.**", "**Lưu ý: ví dụ này dùng API giả lập chạy ngay trong trang, không gọi máy chủ ngoài.**"],
 
   // ---- C: Colors
   ['Ant Design chia hệ thống màu thành hai cấp:', 'Hệ thống màu được chia thành hai cấp:'],
@@ -128,6 +130,8 @@ export const BRAND_EDITS_EN = [
   ['buttons after antd 4.0', 'buttons since version 4.0'],
   // Icon FAQ: the CSS layer is named after the library
   ['may deprioritize `@layer antd`', "may deprioritize the components' `@layer`"],
+  // Table Ajax demo: mocky.io is gone; the demo answers from a mock inside the page (.storybook/mockApi.ts)
+  ["**Note, this example use [Mock API](https://mocky.io) that you can look up in Network Console.**", "**Note: this example uses a mock API that runs inside the page, with no outside server.**"],
   ['Can be any antd Component name', 'Can be any component name of the library'],
   ['use antd `label`', "use the library's `label`"],
   [/\bantd (components?|component)\b/g, "the library's $1"],

@@ -10,12 +10,12 @@ const App: React.FC = () => (
     <Image
       alt="svg image"
       width={200}
-      src="/mock-assets/illustration.svg"
+      src="mock-assets/illustration.svg"
     />
     <Image
       width={200}
       alt="svg image"
-      src="/mock-assets/illustration.svg"
+      src="mock-assets/illustration.svg"
     />
   </Image.PreviewGroup>
 );

@@ -49,7 +49,7 @@ const Block: React.FC<Readonly<ImagePropsBlock>> = ({ classNames, ...restProps }
       <Flex style={{ padding: token.padding, flex: 'none' }} justify="center">
         <Image alt="Image"
           width={200}
-          src="/mock-assets/photo-6.svg"
+          src="mock-assets/photo-6.svg"
           classNames={{ ...classNames, cover: clsx(classNames?.cover, styles.cover) }}
           {...restProps}
         />
@@ -57,8 +57,8 @@ const Block: React.FC<Readonly<ImagePropsBlock>> = ({ classNames, ...restProps }
       <div style={{ flex: 1, position: 'relative', minHeight: 360, width: '100%' }} ref={holderRef}>
         <Image.PreviewGroup
           items={[
-            '/mock-assets/illustration.svg',
-            '/mock-assets/illustration.svg',
+            'mock-assets/illustration.svg',
+            'mock-assets/illustration.svg',
           ]}
           classNames={classNames}
           styles={{ popup: { root: { position: 'absolute' } } }}

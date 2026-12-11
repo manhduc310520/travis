@@ -25,11 +25,11 @@ const App: React.FC = () => {
         width={200}
         style={{ display: 'none' }}
         alt="basic image"
-        src="/mock-assets/photo-3.svg"
+        src="mock-assets/photo-3.svg"
         preview={{
           open,
           scaleStep,
-          src: '/mock-assets/photo-6.svg',
+          src: 'mock-assets/photo-6.svg',
           onOpenChange: (nextOpen) => {
             setOpen(nextOpen);
           },

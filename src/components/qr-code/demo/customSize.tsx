@@ -43,7 +43,7 @@ const App: React.FC = () => {
         size={size}
         iconSize={size / 4}
         value="https://example.com"
-        icon="/mock-assets/illustration.svg"
+        icon="mock-assets/illustration.svg"
       />
     </>
   );

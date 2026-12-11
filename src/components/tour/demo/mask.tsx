@@ -18,7 +18,7 @@ const App: React.FC = () => {
         <img
           draggable={false}
           alt="tour.png"
-          src="/mock-assets/photo-12.svg"
+          src="mock-assets/photo-12.svg"
         />
       ),
       target: () => ref1.current,

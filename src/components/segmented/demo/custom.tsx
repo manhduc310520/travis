@@ -9,7 +9,7 @@ const App: React.FC = () => (
         {
           label: (
             <div style={{ padding: 4 }}>
-              <Avatar src="/mock-assets/avatar-9.svg" alt="User 1" />
+              <Avatar src="mock-assets/avatar-9.svg" alt="User 1" />
               <div>User 1</div>
             </div>
           ),

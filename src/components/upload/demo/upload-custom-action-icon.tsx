@@ -17,14 +17,14 @@ const props: UploadProps = {
       size: 1234567,
       status: 'done',
       response: 'Server Error 500', // custom error message to show
-      url: '/mock-assets/photo-12.svg',
+      url: 'mock-assets/photo-12.svg',
     },
     {
       uid: '2',
       name: 'yyy.png',
       size: 1234567,
       status: 'done',
-      url: '/mock-assets/photo-3.svg',
+      url: 'mock-assets/photo-3.svg',
     },
     {
       uid: '3',
@@ -32,7 +32,7 @@ const props: UploadProps = {
       size: 1234567,
       status: 'error',
       response: 'Server Error 500', // custom error message to show
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
   ],
   showUploadList: {

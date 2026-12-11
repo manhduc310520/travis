@@ -63,18 +63,20 @@ const IMAGE_HOSTS = /https?:\/\/(?:(?:gw|zos|os|mdn)\.alipayobjects\.com|images\
 function globalPatch(code) {
   return sampleText(code
     .replace(/^[ \t]*\/\/ https:\/\/github\.com\/mockapi-io\/[^\n]*\n/gm, '')
+    // the docs' API section is #api (heading ids are lower case); Form's "Need Help?" link said #API
+    .replace(/href="#API"/g, 'href="#api"')
     .replace(/https:\/\/660d2bd96ddfa2943b33731c\.mockapi\.io\/api\//g, '/mock-api/')
     .replace(/https:\/\/api\.github\.com\/search\/users/g, '/mock-api/github/search/users')
     .replace(/https:\/\/next\.json-generator\.com\/api\/json\/get\/[A-Za-z0-9]+/g, '/mock-api/preview')
     .replace(/https:\/\/api\.dicebear\.com\/[^'"`\s)]*?seed=(\$\{[^}]+\}|\d+)/g, (_, seed) =>
-      seed.startsWith('${') ? `/mock-assets/avatar-\${(Math.abs(Number(${seed.slice(2, -1)})) % 12) + 1}.svg` : `/mock-assets/avatar-${(Number(seed) % 12) + 1}.svg`)
-    .replace(IMAGE_HOSTS, (url) => (/\.svg(\?|$)/i.test(url) ? '/mock-assets/illustration.svg' : /avatar/i.test(url) ? `/mock-assets/avatar-${pick(url, 12)}.svg` : `/mock-assets/photo-${pick(url, 12)}.svg`))
+      seed.startsWith('${') ? `mock-assets/avatar-\${(Math.abs(Number(${seed.slice(2, -1)})) % 12) + 1}.svg` : `mock-assets/avatar-${(Number(seed) % 12) + 1}.svg`)
+    .replace(IMAGE_HOSTS, (url) => (/\.svg(\?|$)/i.test(url) ? 'mock-assets/illustration.svg' : /avatar/i.test(url) ? `mock-assets/avatar-${pick(url, 12)}.svg` : `mock-assets/photo-${pick(url, 12)}.svg`))
     .replace(ANT_SITE, 'https://example.com')
     .replace(/https?:\/\/github\.com\/(?:ant-design|react-component|antvis|umijs)[^'"`\s)<>]*/g, 'https://example.com')
     // placeholder file URLs of the Upload demos → local samples; the "broken image" demos keep
     // a missing file, but a local one (no outside request)
-    .replace(/https?:\/\/www\.baidu\.com\/[a-z0-9_-]+\.png/gi, (url) => `/mock-assets/photo-${pick(url, 12)}.svg`)
-    .replace(/https?:\/\/abc\.com\/not-exist\.jpg/g, '/mock-assets/not-exist.jpg')
+    .replace(/https?:\/\/www\.baidu\.com\/[a-z0-9_-]+\.png/gi, (url) => `mock-assets/photo-${pick(url, 12)}.svg`)
+    .replace(/https?:\/\/abc\.com\/not-exist\.jpg/g, 'mock-assets/not-exist.jpg')
     // the Ant Design logo icon → a neutral icon (the FABi CMS logo is a wordmark, not an icon)
     .replace(/\bAntDesignOutlined\b/g, 'AppstoreOutlined')
     // sample text naming Ant's team / company
@@ -677,7 +679,7 @@ function debrand(md, lang = 'vi') {
     .replace(/(?:<|&lt;)Badge[^>]*>([^<&]*)(?:<|&lt;)\/Badge>/g, '**$1**')
     .replace(/(?:<|&lt;)Antd component="Alert" title="([^"]*)"[^>]*>\s*(?:<|&lt;)\/Antd>/g, '> $1')
   // Ant-hosted media URLs left inside example code → local illustration
-  md = md.replace(/(?:https?:)?\/\/(?:[a-z0-9-]+\.)*(?:alipayobjects\.com|alicdn\.com)[^\s)"'`]*|https?:\/\/user-images\.githubusercontent\.com[^\s)"'`]*/gi, '/mock-assets/illustration.svg')
+  md = md.replace(/(?:https?:)?\/\/(?:[a-z0-9-]+\.)*(?:alipayobjects\.com|alicdn\.com)[^\s)"'`]*|https?:\/\/user-images\.githubusercontent\.com[^\s)"'`]*/gi, 'mock-assets/illustration.svg')
   // dumi's <InstallDependencies npm='…'> (escaped to &lt; by fixMarkdown) → a normal code block
   md = md.replace(/(?:<|&lt;)InstallDependencies npm='([^']+)'[^>]*>\s*(?:<|&lt;)\/InstallDependencies>/g, (_, npm) => '```bash\n' + npm + '\n```')
   // text that only pointed at an upstream page; then [text](ant link) → text, and every remaining bare Ant
@@ -932,7 +934,7 @@ function convert(name) {
   // a11y: the ghost-button demo backdrop rgb(190,200,200) leaves white text at 1.7:1 → neutral-8
   const css = parsed.css.replace(/rgb\(190,\s*200,\s*200\)/g, '#595959')
     // Ant-hosted background images in page CSS (e.g. Empty) → local illustration
-    .replace(new RegExp(ANT_MEDIA.source, 'gi'), '/mock-assets/illustration.svg')
+    .replace(new RegExp(ANT_MEDIA.source, 'gi'), 'mock-assets/illustration.svg')
   const cat = createCatalog(`components/${name}`)
   // every text in Vietnamese (translation) and English (source); see bilingual() above
   const description = debrand(cat.t(fixMarkdown(meta.description ?? '')), 'vi')

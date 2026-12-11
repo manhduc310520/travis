@@ -15,21 +15,21 @@ const props: UploadProps = {
       uid: '1',
       name: 'xxx.png',
       status: 'uploading',
-      url: '/mock-assets/photo-12.svg',
+      url: 'mock-assets/photo-12.svg',
       percent: 33,
     },
     {
       uid: '2',
       name: 'yyy.png',
       status: 'done',
-      url: '/mock-assets/photo-3.svg',
+      url: 'mock-assets/photo-3.svg',
     },
     {
       uid: '3',
       name: 'zzz.png',
       status: 'error',
       response: 'Server Error 500', // custom error message to show
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
   ],
 };

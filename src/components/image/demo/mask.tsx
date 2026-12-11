@@ -7,7 +7,7 @@ const App: React.FC = () => {
       <Image
         width={100}
         alt="blur preview"
-        src="/mock-assets/photo-6.svg"
+        src="mock-assets/photo-6.svg"
         preview={{
           mask: { blur: true },
           cover: (
@@ -20,7 +20,7 @@ const App: React.FC = () => {
       <Image
         alt="Dimmed mask preview"
         width={100}
-        src="/mock-assets/illustration.svg"
+        src="mock-assets/illustration.svg"
         preview={{
           cover: (
             <Space vertical align="center">
@@ -32,7 +32,7 @@ const App: React.FC = () => {
       <Image
         width={100}
         alt="No mask preview"
-        src="/mock-assets/illustration.svg"
+        src="mock-assets/illustration.svg"
         preview={{
           mask: false,
           cover: (

@@ -1,3 +1,17 @@
+<!-- Pages that were removed: an old link (bookmark, portfolio) opens a page that exists instead of Storybook's
+     "Couldn't find story" error. Runs before the manager reads the URL. -->
+<script>
+  (function () {
+    var moved = { 'migration--docs': 'getting-started--docs' }
+    var search = decodeURIComponent(location.search)
+    for (var from in moved) {
+      if (search.indexOf('path=/docs/' + from) !== -1) {
+        location.replace(location.pathname + search.replace('path=/docs/' + from, 'path=/docs/' + moved[from]) + location.hash)
+        return
+      }
+    }
+  })()
+</script>
 <!-- Favicon: the FABi CMS icon (public/favicon.png, the owner's file). Storybook adds no favicon of its own when this link exists. -->
 <link rel="icon" type="image/png" href="./favicon.png" />
 <!-- Brand font for the Storybook sidebar (see brand.ts) -->

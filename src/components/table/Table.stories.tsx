@@ -145,7 +145,7 @@ function DocsPage() {
         <p className="fabi-sb-deps">{vi ? "Cần cài thêm:" : "Also install:"} <code>react-highlight-words</code></p>
       </DemoBox>
       <DemoBox id="table-demo-ajax" title="Ajax" of={Ajax} code={Demo11Source}>
-        <DocMarkdown>{vi ? "Ví dụ này cho thấy cách lấy và hiển thị dữ liệu từ server từ xa, và cách triển khai lọc và sắp xếp ở phía server bằng cách gửi các tham số liên quan lên server.\n\nĐặt `rowSelection.preserveSelectedRowKeys` để giữ `key` khi bật chọn hàng.\n\n**Lưu ý, ví dụ này dùng [Mock API](https://mocky.io), bạn có thể xem trong Network Console.**" : "This example shows how to fetch and present data from a remote server, and how to implement filtering and sorting in server side by sending related parameters to server.\n\nSetting `rowSelection.preserveSelectedRowKeys` to keep the `key` when enable selection.\n\n**Note, this example use [Mock API](https://mocky.io) that you can look up in Network Console.**"}</DocMarkdown>
+        <DocMarkdown>{vi ? "Ví dụ này cho thấy cách lấy và hiển thị dữ liệu từ server từ xa, và cách triển khai lọc và sắp xếp ở phía server bằng cách gửi các tham số liên quan lên server.\n\nĐặt `rowSelection.preserveSelectedRowKeys` để giữ `key` khi bật chọn hàng.\n\n**Lưu ý: ví dụ này dùng API giả lập chạy ngay trong trang, không gọi máy chủ ngoài.**" : "This example shows how to fetch and present data from a remote server, and how to implement filtering and sorting in server side by sending related parameters to server.\n\nSetting `rowSelection.preserveSelectedRowKeys` to keep the `key` when enable selection.\n\n**Note: this example uses a mock API that runs inside the page, with no outside server.**"}</DocMarkdown>
       </DemoBox>
       <DemoBox id="table-demo-size" title="size" of={Size} code={Demo12Source}>
         <DocMarkdown>{vi ? "Có hai kích thước bảng gọn: `medium` và `small`. Kích thước `small` chỉ dùng trong Modal." : "There are two compacted table sizes: `medium` and `small`. The `small` size is used in Modals only."}</DocMarkdown>
@@ -417,7 +417,7 @@ export const Ajax: Story = {
   render: () => <Demo11 />,
   parameters: {
     docs: {
-      description: { story: "Ví dụ này cho thấy cách lấy và hiển thị dữ liệu từ server từ xa, và cách triển khai lọc và sắp xếp ở phía server bằng cách gửi các tham số liên quan lên server.\n\nĐặt `rowSelection.preserveSelectedRowKeys` để giữ `key` khi bật chọn hàng.\n\n**Lưu ý, ví dụ này dùng [Mock API](https://mocky.io), bạn có thể xem trong Network Console.**" },
+      description: { story: "Ví dụ này cho thấy cách lấy và hiển thị dữ liệu từ server từ xa, và cách triển khai lọc và sắp xếp ở phía server bằng cách gửi các tham số liên quan lên server.\n\nĐặt `rowSelection.preserveSelectedRowKeys` để giữ `key` khi bật chọn hàng.\n\n**Lưu ý: ví dụ này dùng API giả lập chạy ngay trong trang, không gọi máy chủ ngoài.**" },
       source: { code: Demo11Source, language: 'tsx' },
     },
   },

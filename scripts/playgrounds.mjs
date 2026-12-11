@@ -42,7 +42,7 @@ export const PLAYGROUNDS = {
   breadcrumb: { component: 'Breadcrumb', args: { items: [{ title: 'Home' }, { title: 'Menu' }, { title: 'Dishes' }] } },
   descriptions: { component: 'Descriptions', args: { title: 'Restaurant', items: [{ key: '1', label: 'Name', children: 'FABi Kitchen' }, { key: '2', label: 'Phone', children: '1810000000' }, { key: '3', label: 'Address', children: 'Hanoi, Vietnam' }] } },
   'qr-code': { component: 'QRCode', args: { value: 'https://example.com' } },
-  image: { component: 'Image', args: { width: 200, src: '/mock-assets/photo-1.svg' } },
+  image: { component: 'Image', args: { width: 200, src: 'mock-assets/photo-1.svg' } },
   calendar: { component: 'Calendar', args: { fullscreen: false } },
   table: { component: 'Table', args: { bordered: true, pagination: false, columns: [{ title: 'Dish', dataIndex: 'dish', key: 'dish' }, { title: 'Price', dataIndex: 'price', key: 'price' }], dataSource: [{ key: '1', dish: 'Pho', price: '45.000 ₫' }, { key: '2', dish: 'Banh mi', price: '25.000 ₫' }] } },
 }

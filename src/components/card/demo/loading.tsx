@@ -19,7 +19,7 @@ const App: React.FC = () => {
       />
       <Card loading={loading} actions={actions} style={{ minWidth: 300 }}>
         <Card.Meta
-          avatar={<Avatar alt="Avatar" src="/mock-assets/avatar-2.svg" />}
+          avatar={<Avatar alt="Avatar" src="mock-assets/avatar-2.svg" />}
           title="Card title"
           description={
             <>
@@ -31,7 +31,7 @@ const App: React.FC = () => {
       </Card>
       <Card loading={loading} actions={actions} style={{ minWidth: 300 }}>
         <Card.Meta
-          avatar={<Avatar alt="Avatar" src="/mock-assets/avatar-3.svg" />}
+          avatar={<Avatar alt="Avatar" src="mock-assets/avatar-3.svg" />}
           title="Card title"
           description={
             <>

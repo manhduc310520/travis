@@ -38,8 +38,8 @@ const useStyles = createStyles((props) => {
 });
 
 const imageList = [
-  '/mock-assets/illustration.svg',
-  '/mock-assets/illustration.svg',
+  'mock-assets/illustration.svg',
+  'mock-assets/illustration.svg',
 ];
 
 // you can download flipped and rotated image

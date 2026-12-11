@@ -11,12 +11,12 @@ const App: React.FC = () => (
           muted
           width="100%"
           controls
-          src="/mock-assets/photo-9.svg"
+          src="mock-assets/photo-9.svg"
         />
       ),
       actionsRender: () => null,
     }}
-    src="/mock-assets/photo-6.svg"
+    src="mock-assets/photo-6.svg"
   />
 );
 

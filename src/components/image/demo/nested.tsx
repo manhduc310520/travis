@@ -61,7 +61,7 @@ const App: React.FC = () => {
             <Image
               width={200}
               alt="svg image"
-              src="/mock-assets/illustration.svg"
+              src="mock-assets/illustration.svg"
             />
             <Divider />
             <Image.PreviewGroup
@@ -73,11 +73,11 @@ const App: React.FC = () => {
               <Image
                 width={200}
                 alt="svg image"
-                src="/mock-assets/illustration.svg"
+                src="mock-assets/illustration.svg"
               />
               <Image alt="Image"
                 width={200}
-                src="/mock-assets/illustration.svg"
+                src="mock-assets/illustration.svg"
               />
             </Image.PreviewGroup>
           </Modal>

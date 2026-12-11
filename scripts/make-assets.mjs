@@ -1,5 +1,5 @@
 // Generate the local sample images that replace the remote images of the antd demos
-// (Alipay CDN, Unsplash, DiceBear, …). Output: public/mock-assets/*.svg (served at /mock-assets/).
+// (Alipay CDN, Unsplash, DiceBear, …). Output: public/mock-assets/*.svg (served at mock-assets/, relative to the site, so the GitHub Pages subpath works).
 // Usage: node scripts/make-assets.mjs
 //   avatar-1 … avatar-12  initials on a coloured circle (people / user avatars)
 //   photo-1 … photo-12    abstract landscape "photos" (covers, gallery, carousel, cards)
