@@ -64,6 +64,9 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
 
 ## Quy tắc design
 
+Trang docs `src/DesignPrinciples.mdx` (Nguyên tắc thiết kế) viết lại các quy tắc này cho dev và designer: sửa ở đây
+thì sửa cả trang đó.
+
 Áp dụng cho code (token antd qua `theme.useToken()` / biến `--fabi-*`) và cho thiết kế. Đặt tên token: xem trang
 Design Tokens. Tie-breaker khi phân vân: chọn phương án tạo trạng thái rõ ràng, dễ đọc hơn (Natural, Certain,
 Meaningful, Growing).
