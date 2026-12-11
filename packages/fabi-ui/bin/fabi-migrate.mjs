@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 
-/** Packages that move as a whole (the Migration page's import map). */
+/** Packages that move as a whole (the import map in the package README). */
 const PACKAGES = {
   antd: '@fabi/ui',
   '@ant-design/icons': '@fabi/ui/icons',

@@ -28,6 +28,8 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             packages/fabi-ui/package-lock.json
+      # No Ant name anywhere the docs site shows, text or code (scripts/check-no-ant.mjs)
+      - run: node scripts/check-no-ant.mjs
       - run: npm ci --legacy-peer-deps
       # @fabi/ui: Storybook reads its subpath stubs (@fabi/ui/icons, /charts, /locale/…) from dist/
       - run: npm ci

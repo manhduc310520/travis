@@ -25,7 +25,7 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
 | Giao diện docs (khung ví dụ, bảng, mục lục) | `.storybook/docs.css`, `.storybook/DemoBox.tsx`, `.storybook/FabiDocsPage.tsx` |
 | Khung Storybook (sidebar, toolbar, Dark) | `.storybook/manager.ts`, `manager-head.html`, `labels.ts` (cần khởi động lại server) |
 | Trang mẫu (Dashboard, danh sách, form…) | `src/template/Overview.mdx`, `src/template/**` |
-| Hướng dẫn cho dev | `src/GettingStarted.mdx`; đổi code cũ từ antd: `src/Migration.mdx` (trang docs duy nhất nêu tên gói antd) |
+| Hướng dẫn cho dev | `src/GettingStarted.mdx` |
 
 ## Quy tắc code
 
@@ -36,6 +36,9 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
 - `packages/fabi-ui/src/index.ts` chỉ được re-export (Rolldown strictExecutionOrder).
 - Không có chữ Trung ở đâu cả; docs EN không có chữ Việt; mẫu trang (template) bằng tiếng Việt.
 - Docs: giữ văn phong antd; không lịch sử phiên bản, không mục deprecated.
+- **Trang docs là của riêng FABi** (user 2026-12-11): không một chữ Ant nào ở chỗ người đọc thấy, kể cả code ví dụ
+  và code mẫu (`antd`, `@ant-design/*`, `ant-`, "Ant", "thư viện gốc"…); không trang chuyển code từ antd.
+  `npm run check:no-ant` chạy trong CI. File tự sinh: sửa `scripts/fabi-names.mjs` / `scripts/brand-edits.mjs`.
 - npm cần `--legacy-peer-deps`. Giữ kiểu xuống dòng của từng file (vài file CRLF): xem `git diff --stat` trước khi commit.
 
 ## Bẫy thường gặp
@@ -62,7 +65,7 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
 - `VITE_A11Y_STRICT=1 VITE_MODE=light npx vitest run --project storybook` và `VITE_MODE=dark` (toàn bộ ~900 story).
   Thêm `VITE_LOCALE=vi` để chạy bản tiếng Việt; thêm đường dẫn để chạy một phần. Test Gallery của FABi Icons có thể
   quá giờ khi máy bận: chạy lại riêng trước khi kết luận lỗi.
-- `npm run i18n:check`, `npm run check:brand`.
+- `npm run check:no-ant`, `npm run i18n:check`, `npm run check:brand`.
 - Xem trên trình duyệt ở 375 / 768 / 1366, Light và Dark.
 
 ## Quy tắc design

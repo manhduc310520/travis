@@ -305,8 +305,8 @@ export default function ResponsivePage() {
           <tr>
             <th scope="row">{L('Khung', 'Frame')}</th>
             <td>{L(
-              'Header tối (màu tối gốc của thư viện) dính trên cùng: nút menu, logo, nút tìm kiếm, thông báo, tài khoản. Trang cuộn theo cửa sổ.',
-              'A dark header (the underlying library\'s original dark) sticky at the top: menu button, logo, search button, notifications, account. The page scrolls with the window.',
+              'Header tối dính trên cùng: nút menu, logo, nút tìm kiếm, thông báo, tài khoản. Trang cuộn theo cửa sổ.',
+              'A dark header sticky at the top: menu button, logo, search button, notifications, account. The page scrolls with the window.',
             )}</td>
             <td colSpan={2}>{L(
               `Một khung tối giữ menu bên; trang nằm trong một tấm bo góc ${PANEL_RADIUS}px, cách khung ${token.marginXXS}px ở trên, phải và dưới. Chỉ tấm nội dung cuộn, khung đứng yên.`,

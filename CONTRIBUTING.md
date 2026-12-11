@@ -14,7 +14,7 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
 4. **Build gói:** `cd packages/fabi-ui && npm run build` (Storybook đọc một số đường dẫn từ `dist`).
 5. **Kiểm tra** trước khi mở PR:
    - `npm run test:a11y -- all` và `npm run test:a11y -- all dark`: cả 5 brand, Light và Dark, phải đạt.
-   - `npm run check:brand` và `npm run i18n:check`.
+   - `npm run check:no-ant`, `npm run check:brand` và `npm run i18n:check`.
    - Xem trên trình duyệt ở 375 / 768 / 1366px, Light và Dark.
 6. **Mở PR vào `main`.** CI build gói, chạy test a11y Light + Dark và build Storybook. Merge xong, GitHub Pages tự cập
    nhật.
@@ -24,7 +24,7 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
 - File `src/<Tên>.mdx`, có cả hai khối `<Vi>` và `<En>` (bản tiếng Anh không có chữ Việt).
 - Tên tiếng Việt trên sidebar: `.storybook/labels.ts`. Thứ tự: `storySort` trong `.storybook/preview.tsx`.
 - Thêm file vào danh sách `MDX_PAGES` của `scripts/check-brand.mjs`.
-- Chỉ trang **Chuyển code cũ** (`src/Migration.mdx`) được nêu tên các gói của thư viện gốc.
+- Trang docs là của riêng FABi: không nêu tên Ant ở đâu cả, kể cả trong code ví dụ (`npm run check:no-ant`).
 
 ## Phát hành phiên bản
 
@@ -54,6 +54,6 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
    (`npm install --legacy-peer-deps` ở gốc, `npm install` trong `packages/fabi-ui`).
 3. Sinh lại tài liệu: `npm run convert` và `npm run convert:pages`, rồi đọc diff.
 4. Build gói và chạy đủ phần **Kiểm tra** ở trên.
-5. Đối chiếu ba nơi giữ bảng đổi import: `ES_PATHS` trong `packages/fabi-ui/scripts/gen-stubs.mjs`, bảng trong
-   `src/Migration.mdx` và `packages/fabi-ui/README.md`, và `PACKAGES` trong `packages/fabi-ui/bin/fabi-migrate.mjs`.
+5. Đối chiếu các nơi giữ bảng đổi import: `ES_PATHS` trong `packages/fabi-ui/scripts/gen-stubs.mjs`, bảng trong
+   `packages/fabi-ui/README.md` và `PACKAGES` trong `packages/fabi-ui/bin/fabi-migrate.mjs`.
 6. Ghi vào `CHANGELOG.md`; nếu antd đổi API, ghi rõ code nào phải sửa.

@@ -71,7 +71,7 @@ npm install @fabi/ui@npm:@manhduc310520/fabi-ui
 <Vi>
 
 Cần `react` và `react-dom` từ bản 18. Bộ component, icon và các gói đi kèm đã nằm trong `@fabi/ui`, không
-cần cài thêm. Ứng dụng đang có code cũ: gỡ các gói cũ trước khi cài, xem **Chuyển code cũ**.
+cần cài thêm.
 
 Một số ví dụ dùng thêm thư viện ngoài (`dayjs`, `@dnd-kit/core`, …): dòng **Cần cài thêm** dưới ví dụ
 liệt kê các gói đó.
@@ -83,7 +83,7 @@ liệt kê các gói đó.
 <En>
 
 Requires `react` and `react-dom` 18 or later. The components, icons and bundled packages are all inside `@fabi/ui`;
-there is nothing else to install. Apps with existing code: remove the old packages first, see **Migration**.
+there is nothing else to install.
 
 Some examples use other libraries (`dayjs`, `@dnd-kit/core`, …): the **Also install** line under the example lists
 those packages.
@@ -113,9 +113,9 @@ export function App() {
 | Prop | Mặc định | Mô tả |
 | --- | --- | --- |
 | `brand` | `'geekblue'` | màu chính: `'geekblue'` · `'cyan'` · `'volcano'` · `'purple'` · `'magenta'` |
-| `mode` | `'light'` | chế độ màu: `'light'` · `'dark'` (thuật toán dark của thư viện gốc với màu brand; xem Chế độ tối bên dưới) |
+| `mode` | `'light'` | chế độ màu: `'light'` · `'dark'` (thuật toán dark với màu brand; xem Chế độ tối bên dưới) |
 | `a11yFixes` | `true` | bật các bản vá trợ năng (xem bên dưới) |
-| `componentIcons` | `true` | icon FABi bên trong component (mũi tên Select, icon ngày giờ, nút đóng, icon trạng thái Alert / Modal…); `false` giữ icon của thư viện gốc |
+| `componentIcons` | `true` | icon FABi bên trong component (mũi tên Select, icon ngày giờ, nút đóng, icon trạng thái Alert / Modal…); `false` dùng icon mặc định của component |
 | `theme` | | gộp sâu lên theme FABi (`token` và từng mục `components`) |
 
 ### Chế độ tối
@@ -129,9 +129,9 @@ export function App() {
 | Prop | Default | Description |
 | --- | --- | --- |
 | `brand` | `'geekblue'` | primary color: `'geekblue'` · `'cyan'` · `'volcano'` · `'purple'` · `'magenta'` |
-| `mode` | `'light'` | color mode: `'light'` · `'dark'` (the underlying library's dark algorithm with the brand color; see Dark mode below) |
+| `mode` | `'light'` | color mode: `'light'` · `'dark'` (the dark algorithm with the brand color; see Dark mode below) |
 | `a11yFixes` | `true` | turns on the accessibility patches (see below) |
-| `componentIcons` | `true` | FABi icons inside the components (Select arrow, date and time icons, close buttons, Alert / Modal status icons…); `false` keeps the underlying library's icons |
+| `componentIcons` | `true` | FABi icons inside the components (Select arrow, date and time icons, close buttons, Alert / Modal status icons…); `false` uses the components' default icons |
 | `theme` | | deep-merged over the FABi theme (`token` and each `components` entry) |
 
 ### Dark mode
@@ -144,8 +144,8 @@ export function App() {
 
 <Vi>
 
-Dark dùng thuật toán dark của thư viện gốc (`theme.darkAlgorithm`) với cùng màu brand. Ứng dụng tự đặt nền trang bằng token `colorBgLayout` / `colorBgContainer` (`theme.useToken()`); thiếu nền, axe đo chữ trên nền trắng và báo lỗi tương phản giả.
-Nền màu (nút primary, Checkbox, Switch…) giữ màu tối của thư viện gốc; chữ màu brand dùng bậc 8 palette tối của brand (bậc 9 trên nền hover) để đạt WCAG AA. Link là một sắc nhạt riêng do thư viện gốc tính từ seed. Chỉ `FabiProvider` ngoài cùng đặt `data-fabi-mode` trên `<html>` và cấu hình API tĩnh (`message`, `notification`, `Modal.confirm`); vùng khác chế độ bên trong cần tự đặt `data-fabi-mode` và dùng `getPopupContainer`.
+Dark dùng thuật toán dark (`theme.darkAlgorithm`) với cùng màu brand. Ứng dụng tự đặt nền trang bằng token `colorBgLayout` / `colorBgContainer` (`theme.useToken()`); thiếu nền, axe đo chữ trên nền trắng và báo lỗi tương phản giả.
+Nền màu (nút primary, Checkbox, Switch…) giữ màu tối mặc định; chữ màu brand dùng bậc 8 palette tối của brand (bậc 9 trên nền hover) để đạt WCAG AA. Link là một sắc nhạt riêng, tính từ màu seed. Chỉ `FabiProvider` ngoài cùng đặt `data-fabi-mode` trên `<html>` và cấu hình API tĩnh (`message`, `notification`, `Modal.confirm`); vùng khác chế độ bên trong cần tự đặt `data-fabi-mode` và dùng `getPopupContainer`.
 Kiểm tra: `npm run test:a11y -- all dark` (axe chỉ đo trạng thái tĩnh).
 
 Các hàm tĩnh (`message.success()`, `notification.open()`, `Modal.confirm()`) cũng nhận đúng theme, tiền tố
@@ -159,8 +159,8 @@ Ngôn ngữ mặc định là tiếng Anh. Truyền `locale` và đặt ngôn ng
 
 <En>
 
-Dark uses the underlying library's dark algorithm (`theme.darkAlgorithm`) with the same brand color. The app sets the page background itself with the `colorBgLayout` / `colorBgContainer` tokens (`theme.useToken()`); without a background, axe measures text on white and reports false contrast errors.
-Color fills (primary button, Checkbox, Switch…) keep the underlying library's dark colors; brand-colored text uses step 8 of the brand's dark palette (step 9 on hover backgrounds) to meet WCAG AA. Links are a separate light tint that the underlying library derives from the seed. Only the outermost `FabiProvider` sets `data-fabi-mode` on `<html>` and configures the static APIs (`message`, `notification`, `Modal.confirm`); a region in another mode inside it sets its own `data-fabi-mode` and uses `getPopupContainer`.
+Dark uses the dark algorithm (`theme.darkAlgorithm`) with the same brand color. The app sets the page background itself with the `colorBgLayout` / `colorBgContainer` tokens (`theme.useToken()`); without a background, axe measures text on white and reports false contrast errors.
+Color fills (primary button, Checkbox, Switch…) keep the default dark colors; brand-colored text uses step 8 of the brand's dark palette (step 9 on hover backgrounds) to meet WCAG AA. Links are a separate light tint derived from the seed color. Only the outermost `FabiProvider` sets `data-fabi-mode` on `<html>` and configures the static APIs (`message`, `notification`, `Modal.confirm`); a region in another mode inside it sets its own `data-fabi-mode` and uses `getPopupContainer`.
 Check: `npm run test:a11y -- all dark` (axe measures the static state only).
 
 The static functions (`message.success()`, `notification.open()`, `Modal.confirm()`) also get the right theme, prefix
@@ -194,8 +194,8 @@ export function App() {
 
 FABi có bộ icon riêng `@fabi/ui/fabi-icons` (2.361 icon trên lưới 24 × 24). Mỗi icon có bản nét `…Line` và bản đặc
 `…Solid`: dùng bản nét mặc định, bản đặc cho trạng thái đang chọn (ví dụ mục menu đang chọn). Xem toàn bộ ở
-**Component › Chung › FABi Icons**. `@fabi/ui/icons` là bộ icon của thư viện gốc, chỉ giữ cho code cũ (xem
-**Chuyển code cũ**).
+**Component › Chung › FABi Icons**. `@fabi/ui/icons` có thêm bộ icon dạng
+outlined / filled / two-tone (**Component › Chung › Icon**), dùng khi FABi Icons chưa có icon cần.
 
 ## Định dạng số, tiền và ngày
 
@@ -212,7 +212,7 @@ Không tự gọi `Intl` hay tự ghép chuỗi: dùng các hàm có sẵn, theo
 
 ## Component riêng của FABi
 
-Ngoài component của thư viện gốc, `@fabi/ui` có thêm: `StatisticCard` (số liệu dashboard), `SearchModal` (tìm
+Ngoài các component chung, `@fabi/ui` có các component riêng cho FABi CMS: `StatisticCard` (số liệu dashboard), `SearchModal` (tìm
 kiếm tính năng), `PageHeader` (đầu trang: breadcrumb, tiêu đề, thao tác) và `FilterBar` (hàng bộ lọc). Bố cục các
 trang hoàn chỉnh ở mục **Mẫu trang**.
 
@@ -224,8 +224,8 @@ trang hoàn chỉnh ở mục **Mẫu trang**.
 
 FABi has its own icon set, `@fabi/ui/fabi-icons` (2,361 icons on a 24 × 24 grid). Every icon has a line version
 `…Line` and a solid one `…Solid`: use the line one by default and the solid one for the selected state (for example
-the selected menu item). Browse them all in **Components › General › FABi Icons**. `@fabi/ui/icons` is the
-underlying library's icon set, kept for existing code only (see **Migration**).
+the selected menu item). Browse them all in **Components › General › FABi Icons**. `@fabi/ui/icons` adds an
+outlined / filled / two-tone set (**Components › General › Icon**), for an icon FABi Icons does not have yet.
 
 ## Number, money and date formats
 
@@ -242,7 +242,7 @@ Don't call `Intl` or build the strings yourself: use these helpers, which follow
 
 ## FABi's own components
 
-Besides the underlying library's components, `@fabi/ui` adds `StatisticCard` (dashboard figures), `SearchModal`
+Besides the general components, `@fabi/ui` has components made for FABi CMS: `StatisticCard` (dashboard figures), `SearchModal`
 (feature search), `PageHeader` (page top: breadcrumb, title, actions) and `FilterBar` (the filter row). Complete
 page layouts are under **Template**.
 
@@ -266,7 +266,7 @@ formatDate('2026-11-02') // "02/11/2026"
 
 Class của component có tiền tố `fabi-` (`.fabi-btn`, `.fabi-table`, icon `.fabi-icon`), biến CSS có tiền tố
 `--fabi-` (`--fabi-color-primary`). Ưu tiên chỉnh qua token của theme (`theme.token`, `theme.components`) thay vì
-ghi đè CSS. Đổi import và class của code cũ: xem **Chuyển code cũ**.
+ghi đè CSS.
 
 ## Trợ năng có sẵn
 
@@ -292,7 +292,7 @@ ngày hôm nay của Calendar, Tag, nút `filled`). Cả 5 brand qua kiểm tra 
 
 Component classes use the `fabi-` prefix (`.fabi-btn`, `.fabi-table`, icons `.fabi-icon`), CSS variables the
 `--fabi-` prefix (`--fabi-color-primary`). Prefer adjusting the theme tokens (`theme.token`, `theme.components`) over
-CSS overrides. To change the imports and classes of existing code, see **Migration**.
+CSS overrides.
 
 ## Built-in accessibility
 

@@ -9,7 +9,7 @@ const App: React.FC = () => (
       <a href="https://example.com">
         <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
       </a>
-      <Tooltip title="Ant User" placement="top">
+      <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
       </Tooltip>
       <Avatar style={{ backgroundColor: '#0958d9' }} icon={<AppstoreOutlined />} />
@@ -23,7 +23,7 @@ const App: React.FC = () => (
     >
       <Avatar alt="Avatar" src="/mock-assets/avatar-3.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
-      <Tooltip title="Ant User" placement="top">
+      <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
       </Tooltip>
       <Avatar style={{ backgroundColor: '#0958d9' }} icon={<AppstoreOutlined />} />
@@ -38,7 +38,7 @@ const App: React.FC = () => (
     >
       <Avatar alt="Avatar" src="/mock-assets/avatar-4.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
-      <Tooltip title="Ant User" placement="top">
+      <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
       </Tooltip>
       <Avatar style={{ backgroundColor: '#0958d9' }} icon={<AppstoreOutlined />} />
@@ -54,7 +54,7 @@ const App: React.FC = () => (
     >
       <Avatar alt="Avatar" src="/mock-assets/photo-2.svg" />
       <Avatar style={{ backgroundColor: '#873800' }}>K</Avatar>
-      <Tooltip title="Ant User" placement="top">
+      <Tooltip title="FABi User" placement="top">
         <Avatar style={{ backgroundColor: '#237804' }} icon={<UserOutlined />} />
       </Tooltip>
       <Avatar style={{ backgroundColor: '#0958d9' }} icon={<AppstoreOutlined />} />
