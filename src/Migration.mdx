@@ -1,0 +1,175 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { En, Vi } from '../.storybook/locale'
+
+<Meta title="Migration" />
+
+{/* Two languages (Language toolbar, .storybook/locale.tsx): only the active one renders. Code blocks sit
+    outside <Vi> / <En>: they are the same in both. The only docs page that names the underlying library's
+    packages: Getting Started and the other pages point here instead. */}
+
+<Vi>
+
+# Chuyển code cũ
+
+Dành cho ứng dụng đang import thẳng từ `antd` và các gói `@ant-design/*`. `@fabi/ui` xuất lại mọi component với
+tên và API như cũ, nên chỉ cần đổi đường dẫn import và tên class CSS. Dự án mới không cần trang này: xem **Bắt đầu**.
+
+## 1. Thay gói
+
+Gỡ các gói cũ trước, rồi cài `@fabi/ui` như ở **Bắt đầu › Cài đặt**. Hai bản cùng lúc sẽ không dùng chung theme.
+
+</Vi>
+
+<En>
+
+# Migration
+
+For apps that import from `antd` and the `@ant-design/*` packages directly. `@fabi/ui` re-exports every component
+with the same names and APIs, so only the import paths and CSS class names change. New projects do not need this
+page: see **Getting Started**.
+
+## 1. Replace the packages
+
+Uninstall the old packages first, then install `@fabi/ui` as in **Getting Started › Installation**. Two copies at
+once do not share the theme.
+
+</En>
+
+```bash
+npm uninstall antd @ant-design/icons @ant-design/colors @ant-design/cssinjs @ant-design/plots antd-style \
+  @ant-design/happy-work-theme antd-img-crop @ant-design/static-style-extract
+```
+
+<Vi>
+
+## 2. Đổi import
+
+Tên component và API giữ nguyên.
+
+| Trước | Sau |
+| --- | --- |
+| `antd` | `@fabi/ui` |
+| `antd/locale/<name>` | `@fabi/ui/locale/<name>` |
+| `antd/es/<path>` (danh sách bên dưới) | `@fabi/ui/es/<path>` |
+| `@ant-design/icons` | `@fabi/ui/icons` |
+| `@ant-design/colors` | `@fabi/ui/colors` |
+| `@ant-design/cssinjs` | `@fabi/ui/cssinjs` |
+| `@ant-design/plots` | `@fabi/ui/charts` |
+| `antd-style` | `@fabi/ui/style` |
+| `@ant-design/happy-work-theme` | `@fabi/ui/happy-work-theme` |
+| `antd-img-crop` | `@fabi/ui/img-crop` |
+| `@ant-design/static-style-extract` | `@fabi/ui/static-style-extract` |
+
+`@fabi/ui/es/<path>` chỉ có các đường dẫn: `_util/aria-data-attrs`, `badge/Ribbon`, `checkbox`,
+`date-picker/locale/en_US`, `input/TextArea`, `locale/en_US`, `masonry/MasonryItem`, `menu/interface`,
+`message/interface`, `modal/confirm`, `notification/interface`, `select`, `table/interface`, `transfer/interface`.
+Cần đường dẫn khác thì thêm vào `ES_PATHS` trong `packages/fabi-ui/scripts/gen-stubs.mjs` rồi build lại gói.
+
+Icon import theo tên: `import { SearchOutlined } from '@fabi/ui/icons'`. Màn hình mới nên dùng bộ icon FABi
+`@fabi/ui/fabi-icons` (xem **Bắt đầu › Icon**).
+
+## 3. Đổi class và biến CSS
+
+| Trước | Sau |
+| --- | --- |
+| `.ant-btn`, `.ant-table`, … | `.fabi-btn`, `.fabi-table`, … |
+| `.anticon`, `.anticon-search` | `.fabi-icon`, `.fabi-icon-search` |
+| `--ant-color-primary`, … | `--fabi-color-primary`, … |
+
+CSS cũ nhắm vào `.ant-*`, `.anticon` hay `--ant-*` phải đổi tên. Ưu tiên chỉnh qua token của theme
+(`theme.token`, `theme.components`) thay vì ghi đè CSS.
+
+Riêng class `ant-wave-target` trên ô Checkbox / Radio vẫn giữ tiền tố `ant-`: thư viện gốc gắn cố định làm mốc cho
+hiệu ứng sóng khi bấm, không kèm CSS. Đừng viết CSS nhắm vào class này.
+
+## 4. Bọc ứng dụng bằng `FabiProvider`
+
+Thay `ConfigProvider` ngoài cùng bằng `FabiProvider`. `FabiProvider` nhận mọi prop của `ConfigProvider`, nên
+`locale`, `componentSize`… giữ nguyên; `theme` truyền vào được gộp lên theme FABi. Các prop thêm: xem **Bắt đầu**.
+
+</Vi>
+
+<En>
+
+## 2. Change the imports
+
+Component names and APIs stay the same.
+
+| Before | After |
+| --- | --- |
+| `antd` | `@fabi/ui` |
+| `antd/locale/<name>` | `@fabi/ui/locale/<name>` |
+| `antd/es/<path>` (list below) | `@fabi/ui/es/<path>` |
+| `@ant-design/icons` | `@fabi/ui/icons` |
+| `@ant-design/colors` | `@fabi/ui/colors` |
+| `@ant-design/cssinjs` | `@fabi/ui/cssinjs` |
+| `@ant-design/plots` | `@fabi/ui/charts` |
+| `antd-style` | `@fabi/ui/style` |
+| `@ant-design/happy-work-theme` | `@fabi/ui/happy-work-theme` |
+| `antd-img-crop` | `@fabi/ui/img-crop` |
+| `@ant-design/static-style-extract` | `@fabi/ui/static-style-extract` |
+
+`@fabi/ui/es/<path>` has these paths only: `_util/aria-data-attrs`, `badge/Ribbon`, `checkbox`,
+`date-picker/locale/en_US`, `input/TextArea`, `locale/en_US`, `masonry/MasonryItem`, `menu/interface`,
+`message/interface`, `modal/confirm`, `notification/interface`, `select`, `table/interface`, `transfer/interface`.
+Need another one? Add it to `ES_PATHS` in `packages/fabi-ui/scripts/gen-stubs.mjs` and rebuild the package.
+
+Icons are imported by name: `import { SearchOutlined } from '@fabi/ui/icons'`. New screens should use the FABi icon
+set `@fabi/ui/fabi-icons` (see **Getting Started › Icons**).
+
+## 3. Change the class names and CSS variables
+
+| Before | After |
+| --- | --- |
+| `.ant-btn`, `.ant-table`, … | `.fabi-btn`, `.fabi-table`, … |
+| `.anticon`, `.anticon-search` | `.fabi-icon`, `.fabi-icon-search` |
+| `--ant-color-primary`, … | `--fabi-color-primary`, … |
+
+Existing CSS that targets `.ant-*`, `.anticon` or `--ant-*` must be renamed. Prefer adjusting the theme tokens
+(`theme.token`, `theme.components`) over CSS overrides.
+
+Only the `ant-wave-target` class on Checkbox / Radio inputs keeps the `ant-` prefix: the underlying library sets it as
+a fixed hook for the click wave effect, with no CSS. Do not write CSS that targets this class.
+
+## 4. Wrap the app in `FabiProvider`
+
+Replace the outermost `ConfigProvider` with `FabiProvider`. `FabiProvider` takes every prop of `ConfigProvider`, so
+`locale`, `componentSize`… stay as they are; a `theme` you pass is merged over the FABi theme. Its extra props: see
+**Getting Started**.
+
+</En>
+
+```tsx
+import { FabiProvider } from '@fabi/ui'
+import viVN from '@fabi/ui/locale/vi_VN'
+import '@fabi/ui/font.css'
+import '@fabi/ui/styles.css'
+
+// was: <ConfigProvider locale={viVN}>
+<FabiProvider brand="geekblue" locale={viVN}>
+  <App />
+</FabiProvider>
+```
+
+<Vi>
+
+## 5. Kiểm tra còn sót
+
+Hai lệnh sau không in gì nghĩa là đã đổi hết:
+
+</Vi>
+
+<En>
+
+## 5. Check for leftovers
+
+When these two commands print nothing, everything has been changed:
+
+</En>
+
+```bash
+# old imports
+grep -rnE "['\"](antd(['\"/]|-)|@ant-design/)" src
+# old class names and CSS variables
+grep -rnE "\.ant-|\.anticon|--ant-" src
+```

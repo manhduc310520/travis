@@ -50,7 +50,8 @@ for (const scope of ['components', 'pages']) {
   }
 }
 // hand-written pages (both languages live in the file)
-for (const f of ['src/Introduction.mdx', 'src/GettingStarted.mdx', 'src/template/Overview.mdx']) {
+const MDX_PAGES = ['src/Introduction.mdx', 'src/GettingStarted.mdx', 'src/Migration.mdx', 'src/template/Overview.mdx']
+for (const f of MDX_PAGES) {
   scanText(f, fs.readFileSync(path.join(ROOT, f), 'utf8'), docHits)
 }
 
@@ -126,7 +127,7 @@ const list = (title, rows) => {
   if (rows.length > 50) console.log(`  … ${rows.length - 50} more`)
 }
 
-console.log(`Docs text checked: ${docCount.vi} Vietnamese + ${docCount.en} English blocks, 3 MDX pages, widget labels and token descriptions (both languages)`)
+console.log(`Docs text checked: ${docCount.vi} Vietnamese + ${docCount.en} English blocks, ${MDX_PAGES.length} MDX pages, widget labels and token descriptions (both languages)`)
 list('Ant brand names / Ant links in docs text (vi / en)', docHits)
 list(`Ant names / Ant links / "antd" in the generated pages (${genFiles} files)`, genHits)
 list('Ant brand names in example text', demoHits)

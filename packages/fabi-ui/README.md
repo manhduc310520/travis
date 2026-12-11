@@ -126,6 +126,7 @@ Every antd locale is available as `@fabi/ui/locale/<name>` (`en_US`, `vi_VN`, `j
 | `@ant-design/icons` | `@fabi/ui/icons` |
 | `@ant-design/colors` | `@fabi/ui/colors` |
 | `@ant-design/cssinjs` | `@fabi/ui/cssinjs` |
+| `@ant-design/plots` | `@fabi/ui/charts` |
 | `antd-style` | `@fabi/ui/style` |
 | `@ant-design/happy-work-theme` | `@fabi/ui/happy-work-theme` |
 | `antd-img-crop` | `@fabi/ui/img-crop` |
