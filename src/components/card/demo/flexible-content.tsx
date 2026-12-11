@@ -12,7 +12,7 @@ const App: React.FC = () => (
       <img
         draggable={false}
         alt="example"
-        src="/mock-assets/photo-7.svg"
+        src="mock-assets/photo-7.svg"
       />
     }
   >

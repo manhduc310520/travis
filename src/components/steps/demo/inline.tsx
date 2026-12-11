@@ -44,7 +44,7 @@ const App: React.FC = () => (
     renderItem={(item, index) => (
       <List.Item>
         <List.Item.Meta
-          avatar={<Avatar alt="Avatar" src={`/mock-assets/avatar-${(Math.abs(Number(index)) % 12) + 1}.svg`} />}
+          avatar={<Avatar alt="Avatar" src={`mock-assets/avatar-${(Math.abs(Number(index)) % 12) + 1}.svg`} />}
           title={<a href="https://example.com">{item.title}</a>}
           description="FABi CMS, a back office for restaurants, keeps menus, orders and staff in one place"
         />

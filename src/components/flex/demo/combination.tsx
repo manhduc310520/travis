@@ -16,7 +16,7 @@ const App: React.FC = () => (
       <img
         draggable={false}
         alt="avatar"
-        src="/mock-assets/photo-6.svg"
+        src="mock-assets/photo-6.svg"
         style={imgStyle}
       />
       <Flex vertical align="flex-end" justify="space-between" style={{ padding: 32 }}>

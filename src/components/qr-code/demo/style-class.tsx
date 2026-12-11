@@ -46,7 +46,7 @@ const App: React.FC = () => {
       <QRCode aria-label="QR code"
         {...sharedProps}
         type="canvas"
-        icon="/mock-assets/illustration.svg"
+        icon="mock-assets/illustration.svg"
         styles={stylesFunction}
       />
     </Flex>

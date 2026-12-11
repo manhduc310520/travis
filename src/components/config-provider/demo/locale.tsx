@@ -107,14 +107,14 @@ const Page: React.FC = () => {
       uid: '-1',
       name: 'image.png',
       status: 'done',
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
     {
       uid: '-2',
       percent: 50,
       name: 'image.png',
       status: 'uploading',
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
     {
       uid: '-3',
@@ -197,7 +197,7 @@ const Page: React.FC = () => {
         />
         <Image alt="Image"
           width={160}
-          src="/mock-assets/photo-6.svg"
+          src="mock-assets/photo-6.svg"
         />
       </Space>
       <Upload listType="picture-card" fileList={fileList} />

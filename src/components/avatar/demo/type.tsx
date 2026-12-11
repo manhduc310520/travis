@@ -2,7 +2,7 @@ import React from 'react';
 import { UserOutlined } from '@fabi/ui/icons';
 import { Avatar, Space } from '@fabi/ui';
 
-const url = '/mock-assets/illustration.svg';
+const url = 'mock-assets/illustration.svg';
 
 const App: React.FC = () => (
   <Space size={16} wrap>

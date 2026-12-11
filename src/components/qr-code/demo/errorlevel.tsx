@@ -9,7 +9,7 @@ const App: React.FC = () => {
       <QRCode aria-label="QR code"
         style={{ marginBottom: 16 }}
         errorLevel={level}
-        value="/mock-assets/illustration.svg"
+        value="mock-assets/illustration.svg"
       />
       <Segmented options={['L', 'M', 'Q', 'H']} value={level} onChange={setLevel} />
     </>

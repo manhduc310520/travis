@@ -39,7 +39,7 @@ const App: React.FC = () => {
           value="https://example.com"
           bgColor="rgba(255,255,255,0.5)"
           style={{ marginBottom: 16 }}
-          icon="/mock-assets/illustration.svg"
+          icon="mock-assets/illustration.svg"
         />
         <Button
           type="primary"

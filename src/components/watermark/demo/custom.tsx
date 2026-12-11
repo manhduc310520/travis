@@ -69,7 +69,7 @@ const App: React.FC = () => {
         <img
           draggable={false}
           style={{ zIndex: 10, width: '100%', maxWidth: 800, position: 'relative' }}
-          src="/mock-assets/photo-12.svg"
+          src="mock-assets/photo-12.svg"
           alt="img"
         />
       </Watermark>

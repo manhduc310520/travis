@@ -14,8 +14,8 @@ const fileList: UploadFile[] = [
     uid: '-1',
     name: 'yyy.png',
     status: 'done',
-    url: '/mock-assets/photo-6.svg',
-    thumbUrl: '/mock-assets/photo-6.svg',
+    url: 'mock-assets/photo-6.svg',
+    thumbUrl: 'mock-assets/photo-6.svg',
   },
   {
     uid: '-2',

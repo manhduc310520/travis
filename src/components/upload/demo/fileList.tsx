@@ -9,7 +9,7 @@ const App: React.FC = () => {
       uid: '-1',
       name: 'xxx.png',
       status: 'done',
-      url: '/mock-assets/photo-12.svg',
+      url: 'mock-assets/photo-12.svg',
     },
   ]);
 

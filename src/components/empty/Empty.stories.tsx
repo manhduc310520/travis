@@ -20,7 +20,7 @@ import Demo5 from "./demo/description"
 import Demo5Source from "./demo/description.tsx?raw"
 import Demo6 from "./demo/_semantic"
 
-const css = "  .site-empty-buildIn-img {\n    background-repeat: no-repeat;\n    background-size: contain;\n  }\n  .site-empty-buildIn-simple {\n    width: 55px;\n    height: 35px;\n    background-image: url(\"/mock-assets/illustration.svg\");\n  }\n  .site-empty-buildIn-default {\n    width: 121px;\n    height: 116px;\n    background-image: url(\"/mock-assets/illustration.svg\");\n  }"
+const css = "  .site-empty-buildIn-img {\n    background-repeat: no-repeat;\n    background-size: contain;\n  }\n  .site-empty-buildIn-simple {\n    width: 55px;\n    height: 35px;\n    background-image: url(\"mock-assets/illustration.svg\");\n  }\n  .site-empty-buildIn-default {\n    width: 121px;\n    height: 116px;\n    background-image: url(\"mock-assets/illustration.svg\");\n  }"
 
 // Controls table cells of the Vietnamese API table (Language toolbar VN)
 const argDocsVi: Record<string, ArgDocs> = {"classNames":{"description":"Tuỳ chỉnh class cho từng cấu trúc semantic bên trong component. Hỗ trợ object hoặc function."},"description":{"description":"Tuỳ chỉnh mô tả"},"image":{"description":"Tuỳ chỉnh hình ảnh. Nếu truyền string thì được coi là URL hình ảnh"},"styles":{"description":"Tuỳ chỉnh inline style cho từng cấu trúc semantic bên trong component. Hỗ trợ object hoặc function."}}

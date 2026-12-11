@@ -21,14 +21,14 @@ const App: React.FC = () => {
       uid: '-1',
       name: 'image.png',
       status: 'done',
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
     {
       uid: '-xxx',
       percent: 50,
       name: 'image.png',
       status: 'uploading',
-      url: '/mock-assets/photo-6.svg',
+      url: 'mock-assets/photo-6.svg',
     },
     {
       uid: '-5',

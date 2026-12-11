@@ -78,7 +78,7 @@ const App: React.FC = () => {
   };
 
   const sharedCardMetaProps: CardMetaProps = {
-    avatar: <Avatar alt="Avatar" src="/mock-assets/avatar-2.svg" />,
+    avatar: <Avatar alt="Avatar" src="mock-assets/avatar-2.svg" />,
     description: 'This is the description',
   };
 

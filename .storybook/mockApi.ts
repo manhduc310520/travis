@@ -19,7 +19,7 @@ const USERS = Array.from({ length: 100 }, (_, i) => {
     name: `${first} ${last}`,
     email: `${first.toLowerCase()}.${last.toLowerCase()}@example.com`,
     gender: i % 2 ? 'female' : 'male',
-    avatar: `/mock-assets/avatar-${(i % 12) + 1}.svg`,
+    avatar: `mock-assets/avatar-${(i % 12) + 1}.svg`,
   }
 })
 
@@ -47,8 +47,8 @@ function answer(method: string, rawUrl: string): { status: number; body: unknown
       .map((u) => ({ login: u.name.toLowerCase().replace(' ', '-'), avatar_url: u.avatar }))
     return { status: 200, body: { items } }
   }
-  if (route === 'upload' && method === 'POST') return { status: 200, body: { status: 'done', url: '/mock-assets/photo-1.svg' } }
-  if (route === 'preview' && method === 'POST') return { status: 200, body: { thumbnail: '/mock-assets/photo-2.svg' } }
+  if (route === 'upload' && method === 'POST') return { status: 200, body: { status: 'done', url: 'mock-assets/photo-1.svg' } }
+  if (route === 'preview' && method === 'POST') return { status: 200, body: { thumbnail: 'mock-assets/photo-2.svg' } }
   return { status: 404, body: { message: 'not mocked' } }
 }
 

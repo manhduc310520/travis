@@ -36,7 +36,7 @@ const GeneratingProgress: React.FC = () => {
         width={200}
         height={200}
         styles={imageStyles}
-        src="/mock-assets/photo-6.svg"
+        src="mock-assets/photo-6.svg"
       />
     ) : (
       <Image
@@ -124,7 +124,7 @@ const App: React.FC = () => {
             height={200}
             alt="basic image"
             styles={imageStyles}
-            src={`/mock-assets/photo-10.svg`}
+            src={`mock-assets/photo-10.svg`}
             placeholder={
               <div
                 style={{

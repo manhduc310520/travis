@@ -73,7 +73,7 @@ const App: React.FC = () => {
           >
             <List.Item.Meta
               avatar={
-                <Avatar alt="Avatar" src="/mock-assets/photo-10.svg" />
+                <Avatar alt="Avatar" src="mock-assets/photo-10.svg" />
               }
               title={<a href="https://example.com">{item.name}</a>}
               description="Progresser XTech"

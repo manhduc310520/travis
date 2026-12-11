@@ -37,7 +37,7 @@ const stylesFn: ImageProps['styles'] = (info): GetProp<ImageProps, 'styles', 'Re
 
 const App: React.FC = () => {
   const sharedProps: ImageProps = {
-    src: '/mock-assets/photo-6.svg',
+    src: 'mock-assets/photo-6.svg',
     width: 160,
     alt: 'Example image',
     classNames,

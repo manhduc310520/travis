@@ -23,7 +23,7 @@ const App: React.FC = () => (
           <Input id="username" style={{ width: 160 }} placeholder="Please input" />
         </Form.Item>
         <Tooltip title="Useful information">
-          <Typography.Link href="#API">Need Help?</Typography.Link>
+          <Typography.Link href="#api">Need Help?</Typography.Link>
         </Tooltip>
       </Space>
     </Form.Item>

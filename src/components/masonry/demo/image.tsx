@@ -2,22 +2,22 @@ import React from 'react';
 import { Masonry } from '@fabi/ui';
 
 const imageList = [
-  '/mock-assets/photo-8.svg',
-  '/mock-assets/photo-4.svg',
-  '/mock-assets/photo-6.svg',
-  '/mock-assets/photo-6.svg',
-  '/mock-assets/photo-12.svg',
-  '/mock-assets/photo-7.svg',
-  '/mock-assets/photo-12.svg',
-  '/mock-assets/photo-5.svg',
-  '/mock-assets/photo-10.svg',
-  '/mock-assets/photo-5.svg',
-  '/mock-assets/photo-5.svg',
-  '/mock-assets/photo-1.svg',
-  '/mock-assets/photo-7.svg',
-  '/mock-assets/photo-9.svg',
-  '/mock-assets/photo-11.svg',
-  '/mock-assets/photo-11.svg',
+  'mock-assets/photo-8.svg',
+  'mock-assets/photo-4.svg',
+  'mock-assets/photo-6.svg',
+  'mock-assets/photo-6.svg',
+  'mock-assets/photo-12.svg',
+  'mock-assets/photo-7.svg',
+  'mock-assets/photo-12.svg',
+  'mock-assets/photo-5.svg',
+  'mock-assets/photo-10.svg',
+  'mock-assets/photo-5.svg',
+  'mock-assets/photo-5.svg',
+  'mock-assets/photo-1.svg',
+  'mock-assets/photo-7.svg',
+  'mock-assets/photo-9.svg',
+  'mock-assets/photo-11.svg',
+  'mock-assets/photo-11.svg',
 ];
 
 const App = () => (

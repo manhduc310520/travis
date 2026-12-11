@@ -11,7 +11,7 @@ interface IconTextProps {
 const listData = Array.from({ length: 3 }).map((_, i) => ({
   href: 'https://example.com',
   title: `FABi CMS part ${i + 1}`,
-  avatar: `/mock-assets/avatar-${(Math.abs(Number(i)) % 12) + 1}.svg`,
+  avatar: `mock-assets/avatar-${(Math.abs(Number(i)) % 12) + 1}.svg`,
   description:
     'FABi CMS, a back office for restaurants, keeps menus, orders and staff in one place.',
   content:
@@ -57,7 +57,7 @@ const App: React.FC = () => {
                   draggable={false}
                   width={272}
                   alt="logo"
-                  src="/mock-assets/photo-2.svg"
+                  src="mock-assets/photo-2.svg"
                 />
               )
             }
