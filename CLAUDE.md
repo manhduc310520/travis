@@ -22,7 +22,7 @@ Repo PUBLIC (`main` → GitHub Pages). Không đưa key / tên file / link thi�
 | Giao diện docs (khung ví dụ, bảng, mục lục) | `.storybook/docs.css`, `.storybook/DemoBox.tsx`, `.storybook/FabiDocsPage.tsx` |
 | Khung Storybook (sidebar, toolbar, Dark) | `.storybook/manager.ts`, `manager-head.html`, `labels.ts` (cần khởi động lại server) |
 | Trang mẫu (Dashboard, danh sách, form…) | `src/template/Overview.mdx`, `src/template/**` |
-| Hướng dẫn cho dev | `src/GettingStarted.mdx` |
+| Hướng dẫn cho dev | `src/GettingStarted.mdx`; đổi code cũ từ antd: `src/Migration.mdx` (trang docs duy nhất nêu tên gói antd) |
 
 ## Quy tắc code
 

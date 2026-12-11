@@ -37,8 +37,8 @@ npm install @fabi/ui
 
 <Vi>
 
-Cần `react` và `react-dom` từ bản 18. Bộ component, icon và các gói đi kèm đã nằm trong `@fabi/ui`:
-không cài thêm `antd` hay `@ant-design/icons` (hai bản cùng lúc sẽ không dùng chung theme).
+Cần `react` và `react-dom` từ bản 18. Bộ component, icon và các gói đi kèm đã nằm trong `@fabi/ui`, không
+cần cài thêm. Ứng dụng đang có code cũ: gỡ các gói cũ trước khi cài, xem **Chuyển code cũ**.
 
 Một số ví dụ dùng thêm thư viện ngoài (`dayjs`, `@dnd-kit/core`, …): dòng **Cần cài thêm** dưới ví dụ
 liệt kê các gói đó.
@@ -49,8 +49,8 @@ liệt kê các gói đó.
 
 <En>
 
-Requires `react` and `react-dom` 18 or later. The components, icons and bundled packages are all inside `@fabi/ui`:
-do not install `antd` or `@ant-design/icons` as well (two copies at once do not share the theme).
+Requires `react` and `react-dom` 18 or later. The components, icons and bundled packages are all inside `@fabi/ui`;
+there is nothing else to install. Apps with existing code: remove the old packages first, see **Migration**.
 
 Some examples use other libraries (`dayjs`, `@dnd-kit/core`, …): the **Also install** line under the example lists
 those packages.
@@ -161,7 +161,8 @@ export function App() {
 
 FABi có bộ icon riêng `@fabi/ui/fabi-icons` (2.361 icon trên lưới 24 × 24). Mỗi icon có bản nét `…Line` và bản đặc
 `…Solid`: dùng bản nét mặc định, bản đặc cho trạng thái đang chọn (ví dụ mục menu đang chọn). Xem toàn bộ ở
-**Component › Chung › FABi Icons**. `@fabi/ui/icons` là bộ icon của thư viện gốc, chỉ giữ cho code cũ.
+**Component › Chung › FABi Icons**. `@fabi/ui/icons` là bộ icon của thư viện gốc, chỉ giữ cho code cũ (xem
+**Chuyển code cũ**).
 
 ## Định dạng số, tiền và ngày
 
@@ -191,7 +192,7 @@ trang hoàn chỉnh ở mục **Mẫu trang**.
 FABi has its own icon set, `@fabi/ui/fabi-icons` (2,361 icons on a 24 × 24 grid). Every icon has a line version
 `…Line` and a solid one `…Solid`: use the line one by default and the solid one for the selected state (for example
 the selected menu item). Browse them all in **Components › General › FABi Icons**. `@fabi/ui/icons` is the
-underlying library's icon set, kept for existing code only.
+underlying library's icon set, kept for existing code only (see **Migration**).
 
 ## Number, money and date formats
 
@@ -228,38 +229,11 @@ formatDate('2026-11-02') // "02/11/2026"
 
 <Vi>
 
-## Bảng đổi import
+## Class và biến CSS
 
-Code cũ (import từ `antd`, `@ant-design/icons`…) đổi sang các đường dẫn sau; tên component và API giữ nguyên.
-
-| Trước | Sau |
-| --- | --- |
-| `antd` | `@fabi/ui` |
-| `antd/locale/<name>` | `@fabi/ui/locale/<name>` |
-| `antd/es/<path>` | `@fabi/ui/es/<path>` |
-| `@ant-design/icons` | `@fabi/ui/icons` |
-| `@ant-design/colors` | `@fabi/ui/colors` |
-| `@ant-design/cssinjs` | `@fabi/ui/cssinjs` |
-| `antd-style` | `@fabi/ui/style` |
-| `@ant-design/happy-work-theme` | `@fabi/ui/happy-work-theme` |
-| `antd-img-crop` | `@fabi/ui/img-crop` |
-| `@ant-design/static-style-extract` | `@fabi/ui/static-style-extract` |
-
-Icon import theo tên: `import { SearchOutlined } from '@fabi/ui/icons'`.
-
-## Tiền tố class và biến CSS
-
-| Trước | Sau |
-| --- | --- |
-| `.ant-btn`, `.ant-table`, … | `.fabi-btn`, `.fabi-table`, … |
-| `.anticon`, `.anticon-search` | `.fabi-icon`, `.fabi-icon-search` |
-| `--ant-color-primary`, … | `--fabi-color-primary`, … |
-
-CSS cũ nhắm vào `.ant-*`, `.anticon` hay `--ant-*` phải đổi tên. Ưu tiên chỉnh qua token của theme
-(`theme.token`, `theme.components`) thay vì ghi đè CSS.
-
-Riêng class `ant-wave-target` trên ô Checkbox / Radio vẫn giữ tiền tố `ant-`: thư viện gốc gắn cố định làm mốc cho
-hiệu ứng sóng khi bấm, không kèm CSS. Đừng viết CSS nhắm vào class này.
+Class của component có tiền tố `fabi-` (`.fabi-btn`, `.fabi-table`, icon `.fabi-icon`), biến CSS có tiền tố
+`--fabi-` (`--fabi-color-primary`). Ưu tiên chỉnh qua token của theme (`theme.token`, `theme.components`) thay vì
+ghi đè CSS. Đổi import và class của code cũ: xem **Chuyển code cũ**.
 
 ## Trợ năng có sẵn
 
@@ -281,39 +255,11 @@ ngày hôm nay của Calendar, Tag, nút `filled`). Cả 5 brand qua kiểm tra 
 
 <En>
 
-## Import map
+## Class names and CSS variables
 
-Existing code (imports from `antd`, `@ant-design/icons`…) changes to the paths below; component names and APIs stay
-the same.
-
-| Before | After |
-| --- | --- |
-| `antd` | `@fabi/ui` |
-| `antd/locale/<name>` | `@fabi/ui/locale/<name>` |
-| `antd/es/<path>` | `@fabi/ui/es/<path>` |
-| `@ant-design/icons` | `@fabi/ui/icons` |
-| `@ant-design/colors` | `@fabi/ui/colors` |
-| `@ant-design/cssinjs` | `@fabi/ui/cssinjs` |
-| `antd-style` | `@fabi/ui/style` |
-| `@ant-design/happy-work-theme` | `@fabi/ui/happy-work-theme` |
-| `antd-img-crop` | `@fabi/ui/img-crop` |
-| `@ant-design/static-style-extract` | `@fabi/ui/static-style-extract` |
-
-Icons are imported by name: `import { SearchOutlined } from '@fabi/ui/icons'`.
-
-## Class prefix and CSS variables
-
-| Before | After |
-| --- | --- |
-| `.ant-btn`, `.ant-table`, … | `.fabi-btn`, `.fabi-table`, … |
-| `.anticon`, `.anticon-search` | `.fabi-icon`, `.fabi-icon-search` |
-| `--ant-color-primary`, … | `--fabi-color-primary`, … |
-
-Existing CSS that targets `.ant-*`, `.anticon` or `--ant-*` must be renamed. Prefer adjusting the theme tokens
-(`theme.token`, `theme.components`) over CSS overrides.
-
-Only the `ant-wave-target` class on Checkbox / Radio inputs keeps the `ant-` prefix: the underlying library sets it as
-a fixed hook for the click wave effect, with no CSS. Do not write CSS that targets this class.
+Component classes use the `fabi-` prefix (`.fabi-btn`, `.fabi-table`, icons `.fabi-icon`), CSS variables the
+`--fabi-` prefix (`--fabi-color-primary`). Prefer adjusting the theme tokens (`theme.token`, `theme.components`) over
+CSS overrides. To change the imports and classes of existing code, see **Migration**.
 
 ## Built-in accessibility
 
