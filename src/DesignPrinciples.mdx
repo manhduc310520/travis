@@ -1,0 +1,141 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { En, Vi } from '../.storybook/locale'
+
+<Meta title="Design Principles" />
+
+{/* Two languages (Language toolbar, .storybook/locale.tsx): only the active one renders. The rules come from the
+    design rules in CLAUDE.md: change both together. */}
+
+<Vi>
+
+# Nguyên tắc thiết kế
+
+Áp dụng cho thiết kế và cho code (token qua `theme.useToken()` hoặc biến `--fabi-*`). Khi phân vân giữa hai phương
+án, chọn phương án làm trạng thái rõ ràng và dễ đọc hơn.
+
+## Màu
+
+- Màu chính chỉ dùng cho hành động quan trọng nhất, link, focus và mục đang chọn. Mỗi màn hình chỉ có một nút primary.
+- Màu success / warning / danger / info chỉ dùng cho trạng thái. Màu palette (blue, purple, cyan…) chỉ dùng cho tag,
+  avatar, biểu đồ và phân loại, không dùng cho nút hay UI chính.
+- Ba lớp nền: trang (Layout) → card, bảng, form (Container) → modal, dropdown, popover (Elevated, tách bằng bóng đổ).
+- Tương phản ở cả chế độ sáng và tối: chữ ≥ 4.5:1; viền control, icon trạng thái, vòng focus ≥ 3:1. Placeholder dùng
+  màu disabled.
+- Vùng tối cố định (menu tối, trình xem ảnh, nút trên header): bật chế độ Dark cho cả vùng, không tự chế màu tối.
+- Không tự chế màu ngoài palette, không dán mã hex.
+
+## Chữ
+
+- Cỡ gốc 14px. Hai độ đậm: 400 cho nội dung, control, menu, tab; 600 cho tiêu đề và header bảng. Riêng tiêu đề Card
+  và StatisticCard dùng 500.
+- Trạng thái đang chọn thể hiện bằng màu, nền hoặc nét (viền, gạch chân, dấu tick), không bằng độ đậm.
+- Giao diện sản phẩm bằng tiếng Việt. Ngày `dd/MM/yyyy`, số và tiền kiểu vi-VN (`12.000 ₫`): dùng `formatMoney`,
+  `formatDate`… (xem **Bắt đầu**).
+
+## Khoảng cách, kích thước, bo góc
+
+- Lưới 4px: 4 / 8 / 12 / 16 / 20 / 24 / 32. Control cao 32px (compact 28px). Không dùng số lẻ như 11 hay 13px.
+- Bo góc: control 6px; card, modal, drawer, popover, dropdown, bảng 8px; tag, tooltip, ô lịch 4px; avatar, badge,
+  chấm trạng thái bo tròn hẳn. Không trộn nhiều bán kính trên các phần tử cạnh nhau.
+- Ưu tiên phẳng: phân cấp bằng viền và tương phản. Bóng đổ chỉ cho bề mặt thật sự nổi (modal, dropdown, popover,
+  drawer, thông báo). Card bấm được có bóng nhẹ (`boxShadowTertiary`) khi rê chuột.
+
+## Khung ứng dụng và trang
+
+- Khung tối giữ menu bên: logo, ô tìm kiếm, menu, nhóm "Mở rộng", tài khoản và thông báo ở cuối. Trang nằm trong tấm
+  bo 16px, cách khung 4px, cuộn bên trong tấm; thanh cuộn nổi 6px, chỉ hiện khi cần; dải mờ ở đáy khi còn nội dung.
+  Trên điện thoại: header tối và menu dạng Drawer.
+- Breadcrumb: mục cha có icon của nhóm (16px) và là link quay lại; không có "Trang chủ", không có nút back hay
+  "Trở lại".
+- Độ rộng nội dung: danh sách, bảng, Dashboard dùng hết chiều ngang; trang tạo, sửa, chi tiết rộng tối đa 1200px, căn
+  giữa.
+- Trang chi tiết dùng lại màn tạo, thông tin điền sẵn.
+- Menu và popup mở từ khung tối theo chế độ của trang (sáng ở Light), không theo màu khung.
+- Bố cục hoàn chỉnh: xem **Mẫu trang**.
+
+## Component
+
+- Dùng lại component có sẵn với đủ trạng thái (default / hover / active / focus / disabled). Thiếu component thì ghép
+  từ cái có sẵn; buộc phải tạo mới thì đề xuất thêm vào `@fabi/ui`.
+- Button primary cao 32px, bo 6px; không đặt hai nút primary cạnh nhau. Button default nền trong suốt, viền control;
+  nút đang mở menu giữ màu chính.
+- Input, Select, Picker cao 32px, viền 1px; khi focus, viền màu chính kèm quầng sáng. Nhãn field màu tiêu đề, dấu `*`
+  đặt sau chữ.
+- Card bo 8px, padding 16px. Modal có bóng đổ, lớp phủ 45%, padding 20 × 24px.
+- Mục menu đang chọn: nền nhạt màu chính và chữ màu chính. Tab đang chọn: chữ màu chính và gạch chân 2px, không có nền.
+- Header bảng có nền riêng, chữ 14px / 600, không kẻ sọc xen kẽ.
+- Tag bo 4px, chữ 12px, nền nhạt; không dùng Tag cho trạng thái quan trọng (dùng Alert hoặc Badge). Tooltip nền tối,
+  chữ trắng.
+- Trạng thái rỗng và đang tải: dùng Empty, Skeleton, Spin có sẵn, không tự vẽ. Trong trang mẫu, trạng thái rỗng kéo
+  card tới đáy màn hình.
+
+</Vi>
+
+<En>
+
+# Design Principles
+
+These apply to design and to code (tokens through `theme.useToken()` or the `--fabi-*` variables). When two options
+seem equal, pick the one that makes the state clearer and easier to read.
+
+## Color
+
+- The primary color is only for the most important action, links, focus and the selected item. One primary button per
+  screen.
+- Success / warning / danger / info colors are for states only. Palette colors (blue, purple, cyan…) are only for tags,
+  avatars, charts and categories, not for buttons or the main UI.
+- Three background layers: page (Layout) → cards, tables, forms (Container) → modals, dropdowns, popovers (Elevated,
+  set apart by a shadow).
+- Contrast in Light and Dark: text ≥ 4.5:1; control borders, status icons and focus rings ≥ 3:1. Placeholders use the
+  disabled color.
+- Fixed dark areas (dark menu, image viewer, header buttons): turn on Dark mode for the whole area instead of making up
+  dark colors.
+- No colors outside the palette, no pasted hex values.
+
+## Type
+
+- Base size 14px. Two weights: 400 for body text, controls, menus and tabs; 600 for headings and table headers. Card
+  and StatisticCard titles are the one exception, at 500.
+- Selected and active states show through color, background or a mark (border, underline, tick), not through weight.
+- The product UI is in Vietnamese. Dates `dd/MM/yyyy`, numbers and money in vi-VN style (`12.000 ₫`): use
+  `formatMoney`, `formatDate`… (see **Getting Started**).
+
+## Spacing, sizes and radius
+
+- 4px grid: 4 / 8 / 12 / 16 / 20 / 24 / 32. Controls are 32px high (28px compact). No odd values such as 11 or 13px.
+- Radius: controls 6px; cards, modals, drawers, popovers, dropdowns and tables 8px; tags, tooltips and calendar cells
+  4px; avatars, badges and status dots fully round. Do not mix radii on neighbouring elements.
+- Flat first: hierarchy comes from borders and contrast. Shadows only for surfaces that really float (modals, dropdowns,
+  popovers, drawers, notifications). A clickable card gets the light shadow (`boxShadowTertiary`) on hover.
+
+## App frame and pages
+
+- A dark frame holds the side menu: logo, search field, menu, the extra-features group, and the account and
+  notifications at the bottom. The page sits in a panel with a 16px radius, 4px from the frame, and scrolls inside the
+  panel; the scrollbar floats, 6px wide, and only shows when needed; a fade at the bottom shows there is more content.
+  On phones: a dark header and the menu in a Drawer.
+- Breadcrumb: parent items carry their group's icon (16px) and link back; no "Home" item, no back button.
+- Content width: lists, tables and the Dashboard use the full width; create, edit and detail pages are at most 1200px
+  wide, centered.
+- The detail page reuses the create screen, with the data filled in.
+- Menus and popups opened from the dark frame follow the page's mode (light in Light), not the frame's color.
+- Complete layouts: see **Template**.
+
+## Components
+
+- Reuse the existing components with all their states (default / hover / active / focus / disabled). If one is
+  missing, compose it from existing ones; if a new one is really needed, propose adding it to `@fabi/ui`.
+- Primary buttons are 32px high with a 6px radius; never two primary buttons side by side. Default buttons have a
+  transparent background and the control border; a button whose menu is open keeps the primary color.
+- Input, Select and Picker are 32px high with a 1px border; on focus, a primary border with a glow. Field labels use
+  the heading color, with the `*` after the text.
+- Cards: 8px radius, 16px padding. Modals: a shadow, a 45% mask, 20 × 24px padding.
+- Selected menu item: light primary background and primary text. Active tab: primary text and a 2px underline, no
+  background.
+- Table headers have their own background, 14px / 600 text, no zebra stripes.
+- Tags: 4px radius, 12px text, light background; not for important states (use Alert or Badge). Tooltips: dark
+  background, white text.
+- Empty and loading states: use the existing Empty, Skeleton and Spin, never hand-drawn ones. In the page templates, an
+  empty state stretches its card to the bottom of the screen.
+
+</En>

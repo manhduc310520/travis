@@ -50,7 +50,7 @@ for (const scope of ['components', 'pages']) {
   }
 }
 // hand-written pages (both languages live in the file)
-const MDX_PAGES = ['src/Introduction.mdx', 'src/GettingStarted.mdx', 'src/Migration.mdx', 'src/template/Overview.mdx']
+const MDX_PAGES = ['src/Introduction.mdx', 'src/GettingStarted.mdx', 'src/Migration.mdx', 'src/DesignPrinciples.mdx', 'src/template/Overview.mdx']
 for (const f of MDX_PAGES) {
   scanText(f, fs.readFileSync(path.join(ROOT, f), 'utf8'), docHits)
 }
