@@ -11,6 +11,7 @@
     "convert:pages": "node scripts/convert-pages.mjs",
     "assets": "node scripts/make-assets.mjs",
     "check:brand": "node scripts/check-brand.mjs",
+    "check:no-ant": "node scripts/check-no-ant.mjs",
     "i18n:check": "node scripts/check-i18n.mjs",
     "test": "vitest run --project storybook",
     "test:a11y": "node scripts/test-a11y.mjs",

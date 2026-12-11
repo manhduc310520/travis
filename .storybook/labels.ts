@@ -20,7 +20,6 @@ export const GROUP_LABELS_VI: Record<string, string> = {
 export const PAGE_TITLES_VI: Record<string, string> = {
   Introduction: 'Giới thiệu',
   'Getting Started': 'Bắt đầu',
-  Migration: 'Chuyển code cũ',
   'Design Principles': 'Nguyên tắc thiết kế',
   'Design Tokens/Customize Theme': 'Tuỳ chỉnh theme',
   'Design Tokens/Colors': 'Màu sắc',

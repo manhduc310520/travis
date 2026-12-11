@@ -33,6 +33,8 @@ export const BRAND_EDITS = [
   ['Ant Design sẽ không còn tạo style', 'thư viện sẽ không còn tạo style'],
   // a version number, not the library ("của button từ antd 4.0"; EN "since version 4.0")
   ['button từ antd 4.0', 'button từ phiên bản 4.0'],
+  // Icon FAQ: the CSS layer is named after the library
+  ['làm giảm ưu tiên của `@layer antd`', 'làm giảm ưu tiên của `@layer` chứa style component'],
 
   // ---- C: Colors
   ['Ant Design chia hệ thống màu thành hai cấp:', 'Hệ thống màu được chia thành hai cấp:'],
@@ -124,6 +126,8 @@ export const BRAND_EDITS_EN = [
   ['Ant Design includes some built-in component interaction animations', 'The library includes some built-in component interaction animations'],
   // English phrasing around "antd" before it becomes "the library" (convert.mjs neutralLibraryName)
   ['buttons after antd 4.0', 'buttons since version 4.0'],
+  // Icon FAQ: the CSS layer is named after the library
+  ['may deprioritize `@layer antd`', "may deprioritize the components' `@layer`"],
   ['Can be any antd Component name', 'Can be any component name of the library'],
   ['use antd `label`', "use the library's `label`"],
   [/\bantd (components?|component)\b/g, "the library's $1"],

@@ -16,7 +16,7 @@ const ICONS = FabiIcons as unknown as Record<string, FabiIcon>
 
 const TEXT = {
   en: {
-    intro: 'The design\'s icon set: a line and a solid version of each icon on a 24 × 24 grid. Icons are sized 1em and take the text colour, so they fit every antd `icon` prop. Use the line icon by default and the solid one for the selected state (e.g. the selected Menu item). Click an icon to copy its import.',
+    intro: 'The design\'s icon set: a line and a solid version of each icon on a 24 × 24 grid. Icons are sized 1em and take the text colour, so they fit the `icon` prop of every component. Use the line icon by default and the solid one for the selected state (e.g. the selected Menu item). Click an icon to copy its import.',
     search: 'Search icons (name or keyword)',
     count: (n: number) => `${n} icons`,
     copied: (name: string) => `Copied: import { ${name} } from '@fabi/ui/fabi-icons'`,
@@ -24,7 +24,7 @@ const TEXT = {
     copyFailed: 'Could not copy. Select the name and copy it by hand.',
   },
   vi: {
-    intro: 'Bộ icon của thiết kế: mỗi icon có bản line và bản solid, lưới 24 × 24. Icon cỡ 1em và theo màu chữ, nên dùng được trong mọi prop `icon` của antd. Mặc định dùng bản line; bản solid cho trạng thái đang chọn (ví dụ mục Menu đang chọn). Bấm vào icon để sao chép lệnh import.',
+    intro: 'Bộ icon của thiết kế: mỗi icon có bản line và bản solid, lưới 24 × 24. Icon cỡ 1em và theo màu chữ, nên dùng được trong mọi prop `icon` của component. Mặc định dùng bản line; bản solid cho trạng thái đang chọn (ví dụ mục Menu đang chọn). Bấm vào icon để sao chép lệnh import.',
     search: 'Tìm icon (tên hoặc từ khoá)',
     count: (n: number) => `${n} icon`,
     copied: (name: string) => `Đã sao chép: import { ${name} } from '@fabi/ui/fabi-icons'`,

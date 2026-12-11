@@ -47,8 +47,21 @@ export function fabiPrefix(s) {
     .replace(/(?<![\w$@/-])ant-(?!design\b)(?=[a-z])/g, 'fabi-')
 }
 
-/** Demo code: specifiers and prefixes. */
-export const fabiCode = (code) => fabiPrefix(fabiImports(code))
+/**
+ * Ant names that are not package names or class prefixes: sample values in examples ("Ant User",
+ * `value="Ant"`) and the default class prefix in the ConfigProvider docs (`ant` → `fabi`, the prefix
+ * FabiProvider sets). Works on plain text and on the escaped strings of the generated stories.
+ */
+export function noAntNames(s) {
+  return s
+    .replace(/\bAnt User\b/g, 'FABi User')
+    .replace(/(\bvalue=\\?")Ant(\\?")/g, '$1FABi$2')
+    .replace(/(\bprefixCls=\\?")ant(\\?")/g, '$1fabi$2')
+    .replace(/(\| prefixCls \|[^\n]*?\| )`ant`(?= \|)/g, '$1`fabi`')
+}
+
+/** Demo code: specifiers, prefixes and Ant sample names. */
+export const fabiCode = (code) => noAntNames(fabiPrefix(fabiImports(code)))
 
 const ICON_INSTALL = {
   vi: 'Icon có sẵn trong `@fabi/ui` (import từ `@fabi/ui/icons`), chỉ cần cài một gói (cấu hình `.npmrc` một lần: xem **Bắt đầu › Cài đặt**):',
@@ -65,7 +78,7 @@ const INSTALL = 'npm install @fabi/ui@npm:@manhduc310520/fabi-ui'
  * `lang`: the language of the text ('vi' | 'en'), for the one sentence written here.
  */
 export function fabiDocs(md, lang = 'vi') {
-  return fabiPrefix(fabiImports(md)
+  return noAntNames(fabiPrefix(fabiImports(md)
     // Icon page: no separate icon package, and no antd / icons version pairing to remember
     .replace(/(?:Before using icons, you need to install the|Trước khi dùng icon, bạn cần cài đặt) (?:package )?@ant-design\/icons(?: package)?:/g, ICON_INSTALL[lang])
     .replace(/^> \*\*[^*\n]+\*\*\n>\n> [^\n]*`@ant-design\/icons@6\.x`[^\n]*\n?/gm, '')
@@ -76,7 +89,7 @@ export function fabiDocs(md, lang = 'vi') {
     .replace(/(?<![\w@/-])antd-style\b/g, '@fabi/ui/style')
     .replace(/(?<![\w@/-])antd-img-crop\b/g, '@fabi/ui/img-crop')
     .replace(/(?<![\w@/-])antd\/(?:es|lib)\/(?=[\w-])/g, '@fabi/ui/es/')
-    .replace(/(?<![\w@/-])antd\/locale\b/g, '@fabi/ui/locale'))
+    .replace(/(?<![\w@/-])antd\/locale\b/g, '@fabi/ui/locale')))
 }
 
 /** Packages outside @fabi/ui (and React) that an example imports: the developer installs them. */
