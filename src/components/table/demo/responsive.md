@@ -1,3 +1,0 @@
-## en-US
-
-Responsive columns.

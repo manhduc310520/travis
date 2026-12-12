@@ -1,7 +1,7 @@
 import React from 'react';
 import { TreeSelect } from '@fabi/ui';
 
-import TreeSelectSemanticTemplate from '../../../_dumi/theme/common/TreeSelectSemanticTemplate';
+import TreeSelectSemanticTemplate from '../../../docs-kit/theme/common/TreeSelectSemanticTemplate';
 
 const App: React.FC = () => {
   const treeData = [

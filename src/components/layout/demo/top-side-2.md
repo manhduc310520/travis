@@ -1,3 +1,0 @@
-## en-US
-
-Both the top navigation and the sidebar, commonly used in application site.

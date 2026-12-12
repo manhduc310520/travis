@@ -1,4 +1,4 @@
-// FABi's own component (not converted from antd): packages/fabi-ui/src/SearchModal.tsx
+// FABi's own component: packages/fabi-ui/src/SearchModal.tsx
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import type { ReactNode } from 'react'

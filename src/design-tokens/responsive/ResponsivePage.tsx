@@ -1,5 +1,4 @@
-// Design Tokens / Responsive. Written by hand, not by scripts/convert-pages.mjs (that script writes only the pages in
-// its PAGES list and never deletes other folders). The breakpoint values, the Viewport toolbar sizes and the spacing
+// Design Tokens / Responsive. The breakpoint values, the Viewport toolbar sizes and the spacing
 // are read live from the theme tokens and .storybook/viewports.ts, so the page follows them. The app-shell rules are
 // those of src/template/shell/AppShell.tsx (+ OverlayScroll.tsx) and packages/fabi-ui/src/SearchModal.tsx: update this
 // page with them.

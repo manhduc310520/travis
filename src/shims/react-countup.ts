@@ -1,5 +1,5 @@
 // react-countup ships CommonJS that sets `exports.default` without the ES-module flag, so
-// `import CountUp from 'react-countup'` (antd's Statistic demo) would receive the whole
+// `import CountUp from 'react-countup'` (the Statistic demo) would receive the whole
 // exports object. This stand-in hands the component back as the default export.
 import * as mod from 'react-countup/build/index.js'
 

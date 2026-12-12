@@ -1,7 +1,7 @@
 import React from 'react';
 import { AutoComplete } from '@fabi/ui';
 
-import SelectSemanticTemplate from '../../../_dumi/theme/common/SelectSemanticTemplate';
+import SelectSemanticTemplate from '../../../docs-kit/theme/common/SelectSemanticTemplate';
 
 const mockVal = (str: string, repeat = 1) => ({
   value: str.repeat(repeat),

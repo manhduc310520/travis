@@ -5,14 +5,14 @@
 //   type="primary": the brand surface for the headline figure ("Doanh thu (Gross)"), like Button type="primary"
 // The category colour only tells cards apart (CLAUDE.md: palette colours are for categories).
 import { presetDarkPalettes, presetPalettes } from '@ant-design/colors'
-import { Button, Card, ConfigProvider, Flex, Skeleton, Statistic, Tag, Typography, theme as antdTheme } from 'antd'
+import { Button, Card, ConfigProvider, Flex, Skeleton, Statistic, Tag, Typography, theme as coreTheme } from 'antd'
 import { useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import { ArrowDownLine, ArrowUpLine, MinusLine, RefreshCw01Line } from './fabi-icons-provider.js'
 import { FONT_WEIGHT_MEDIUM, fabiDarkAlgorithm } from './theme.js'
 import { useFabiLang } from './useFabiLang.js'
 
-/** Category colours: antd's preset palettes */
+/** Category colours: the built-in preset palettes */
 export type StatisticCardColor = 'blue' | 'geekblue' | 'cyan' | 'green' | 'lime' | 'gold' | 'orange' | 'volcano' | 'red' | 'magenta' | 'purple'
 
 export interface StatisticCardProps {
@@ -60,7 +60,7 @@ const TREND = {
 /** "8%", "12,5%": vi-VN decimal comma, like the figures */
 const percent = (n: number) => `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(Math.abs(n))}%`
 
-/** Dark surfaces: antd's dark container is #141414, light is #ffffff */
+/** Dark surfaces: the built-in dark container is #141414, light is #ffffff */
 function isDark(hex: string) {
   const m = /^#([0-9a-f]{6})$/i.exec(hex)
   if (!m) return false
@@ -96,17 +96,17 @@ export function StatisticCard({
   className,
   style,
 }: StatisticCardProps) {
-  const { token } = antdTheme.useToken()
-  // built-in texts: Vietnamese by default, English with an English antd locale
+  const { token } = coreTheme.useToken()
+  // built-in texts: Vietnamese by default, English with an English locale
   const lang = useFabiLang()
   const primary = type === 'primary'
   // primary: white on the brand gradient (two steps below the primary → the primary; light ≥ 4.5:1 on
-  // every brand, dark: antd's dark fills ≥ 6.7:1), darkened 20% more by the dot layer.
+  // every brand, dark: the built-in dark fills ≥ 6.7:1), darkened 20% more by the dot layer.
   // default: the theme's own text colours; title and description in colorTextSecondary, as designed.
   const onSolid = token.colorTextLightSolid
   const textColor = primary ? onSolid : undefined
   const secondary = { style: { color: primary ? onSolid : token.colorTextSecondary } }
-  // default: light palette tint step 1, icon step 7; dark palette (antd's, mixed on #141414) tint 2, icon 8
+  // default: light palette tint step 1, icon step 7; dark palette (built-in, mixed on #141414) tint 2, icon 8
   const dark = isDark(token.colorBgContainer)
   const p = (dark ? presetDarkPalettes : presetPalettes)[color] ?? presetPalettes.blue
   const tint = dark ? p[1] : p[0]
@@ -114,7 +114,7 @@ export function StatisticCard({
   // figure: Heading 3 (24 / 32) on the primary surface, Heading 5 (16 / 24) on a default card
   const valueSize = primary ? token.fontSizeHeading3 : token.fontSizeHeading5
   const valueLineHeight = primary ? token.lineHeightHeading3 : token.lineHeightHeading5
-  // clickable: on hover the light shadow (boxShadowTertiary), not antd's heavier hoverable card shadow
+  // clickable: on hover the light shadow (boxShadowTertiary), not the built-in heavier hoverable card shadow
   const [hover, setHover] = useState(false)
   const keyDown = onClick ? (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } } : undefined
 

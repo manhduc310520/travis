@@ -3,8 +3,8 @@ import { EditOutlined, EllipsisOutlined, SettingOutlined } from '@fabi/ui/icons'
 import { Avatar, Card } from '@fabi/ui';
 import type { CardProps } from '@fabi/ui';
 
-import useLocale from '../../../_dumi/hooks/useLocale';
-import SemanticPreview from '../../../_dumi/theme/common/SemanticPreview';
+import useLocale from '../../../docs-kit/hooks/useLocale';
+import SemanticPreview from '../../../docs-kit/theme/common/SemanticPreview';
 
 const { Meta } = Card;
 

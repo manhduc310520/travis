@@ -5,6 +5,17 @@ components or options, a patch fixes things, a major version can break existing 
 
 ## Unreleased
 
+## 0.4.0 (2026-12-12)
+
+### Removed
+- The `fabi-migrate` command and the import map in the README: `@fabi/ui` is documented on its own terms.
+- `@fabi/ui/icons` no longer has the logos of the component library's own company (8 icons; the list is in
+  `scripts/left-out-icons.json`). The other brand logos stay.
+
+### Changed
+- The README describes the entry points (`@fabi/ui`, `/fabi-icons`, `/icons`, `/charts`, `/locale/*`…) instead of
+  mapping them from other packages.
+
 ## 0.3.0 (2026-12-11)
 
 ### Added
@@ -12,10 +23,7 @@ components or options, a patch fixes things, a major version can break existing 
   takes packages scoped to the repository owner). Apps install it under its usual name with an npm alias,
   `npm install @fabi/ui@npm:@manhduc310520/fabi-ui`, so every import stays `@fabi/ui`. A GitHub Release tagged
   `ui-v<version>` publishes that version.
-- **`fabi-migrate`** command (`npx fabi-migrate src [--write]`): moves an app from antd and the other Ant packages to
-  `@fabi/ui`. It rewrites import paths and the `.ant-*` / `.anticon` / `--ant-*` names in CSS and CSS-in-JS, and lists
-  what needs a hand fix (paths `@fabi/ui` does not have, class names inside strings). Without `--write` it only
-  previews.
+- A command that moved an app's imports and class names to `@fabi/ui` (removed in 0.4.0).
 - **SearchModal** `getAnchor`: the dialog opens over the field that opened it (e.g. the header search), its field
   on the same line, instead of in the middle of the screen.
 
@@ -24,7 +32,7 @@ components or options, a patch fixes things, a major version can break existing 
 - Geek Blue (the default brand) uses step 7 `#1d39c4` instead of 6: darker primary, white text 8.6:1. The app
   header keeps its gradient (Geek Blue 8 → 7): brands now set its step (`header`) on their own.
 - **StatisticCard**: no data yet (`value` null / undefined) shows 0, so `emptyText` is gone; a clickable card
-  lifts with the light shadow (`boxShadowTertiary`) on hover instead of antd's hoverable card shadow.
+  lifts with the light shadow (`boxShadowTertiary`) on hover instead of the default hoverable card shadow.
 
 ## 0.2.0 (2026-10-13)
 
@@ -41,18 +49,18 @@ components or options, a patch fixes things, a major version can break existing 
   settings) and list actions; fields full width on phones.
 - **Formats**: `formatMoney`, `formatNumber`, `formatPercent`, `formatDate`, `formatDateTime`, `DATE_FORMAT`,
   `DATE_TIME_FORMAT` (vi-VN: 9.615.933 ₫, 12,5%, 02/11/2026 14:05).
-- **Charts** `@fabi/ui/charts`: Ant's statistical charts (`@ant-design/plots` 2.6.7).
+- **Charts** `@fabi/ui/charts`: statistical charts (Column, Area, Line, Pie, Tiny…).
 
 ### Changed
-- **Icons inside antd components**: FabiProvider gives antd's `ConfigProvider` FABi icons (Select / Cascader arrow,
+- **Icons inside components**: FabiProvider gives `ConfigProvider` FABi icons (Select / Cascader arrow,
   clear and remove, DatePicker / TimePicker icons, Input.Password eye, Input.Search, Alert and Modal status and close
   icons, Drawer / Notification / Tour / Image close, Collapse and Menu arrows, Tabs add / remove, Breadcrumb,
-  Transfer, Button loading, Form tooltip). App props still win; `componentIcons={false}` keeps antd's icons. The
-  README lists what antd gives no setting for (TreeSelect, Pagination, Table sorter, Upload list…).
+  Transfer, Button loading, Form tooltip). App props still win; `componentIcons={false}` keeps the built-in icons. The
+  README lists what has no setting (TreeSelect, Pagination, Table sorter, Upload list…).
 - SearchModal, StatisticCard, PageHeader and FilterBar draw their own texts ("Quay lại", "Xoá bộ lọc", "Chưa có dữ
-  liệu"…) in Vietnamese by default and in English when the app gives an English antd locale (`locale={enUS}` on
+  liệu"…) in Vietnamese by default and in English when the app gives an English locale (`locale={enUS}` on
   FabiProvider). StatisticCard `emptyText` has no fixed default any more (it follows the language).
-- Theme: Menu icons and icon-only Buttons are 16px (antd 14 / inherit); Menu icon gap 8px.
+- Theme: Menu icons and icon-only Buttons are 16px (default 14 / inherit); Menu icon gap 8px.
 - Theme: every `Layout.Header` uses the brand gradient; Card radius 8px, padding 16px.
 - Form: the required `*` sits right after the label text; vertical forms no longer reserve space for the hidden colon.
 - `theme.defaultAlgorithm` / `theme.darkAlgorithm` are FABi's, so a nested area switching mode keeps FABi's
@@ -65,5 +73,5 @@ components or options, a patch fixes things, a major version can break existing 
 
 ## 0.1.0 (2026-10-01)
 
-- First version: Ant Design 6.6.5 re-exported with the FABi CMS theme (5 brands × Light / Dark), the `fabi-` class
+- First version: the components with the FABi CMS theme (5 brands × Light / Dark), the `fabi-` class
   prefix, `--fabi-*` CSS variables, Vietnamese locale and accessibility patches.

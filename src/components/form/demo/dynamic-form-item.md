@@ -1,3 +1,0 @@
-## en-US
-
-Add or remove form items dynamically. `add` function support config initial value.

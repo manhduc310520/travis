@@ -1,6 +1,6 @@
 /**
- * Local stand-in for the outside servers the antd demos call (user decision 2026-09-30: fixed
- * data on this machine, no network). The converter rewrites those URLs to /mock-api/…; this
+ * Local stand-in for the outside servers the demos call (user decision 2026-09-30: fixed
+ * data on this machine, no network). The examples call /mock-api/…; this
  * module answers them for both fetch() and XMLHttpRequest (Upload uses XHR with progress).
  *
  *   GET  /mock-api/users?page&limit&search&gender&orderby&order   → User[] (was mockapi.io)

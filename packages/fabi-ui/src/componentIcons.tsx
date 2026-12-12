@@ -1,10 +1,10 @@
-// FABi icons inside antd components (user 2026-10-14, "thay icons"). FabiProvider passes these as ConfigProvider
+// FABi icons inside components (user 2026-10-14, "thay icons"). FabiProvider passes these as ConfigProvider
 // component defaults, so Select arrows, picker icons, close buttons, Alert / Modal status icons… use the FABi set.
-// Only what antd's public ConfigProvider API reaches; the README lists what stays antd's and why.
+// Only what the public ConfigProvider API reaches; the README lists which icons stay built-in and why.
 //
-// Sizes: FABi icons sit on a 24 × 24 grid with padding (a chevron is 12 of 24 wide), antd glyphs fill most of
-// the em. The em sizes below keep each glyph at about antd's size in its slot (a 12px Select arrow slot → a 16px
-// chevron) and follow the slot when antd sizes it differently (small / large, Alert with description).
+// Sizes: FABi icons sit on a 24 × 24 grid with padding (a chevron is 12 of 24 wide), built-in glyphs fill most of
+// the em. The em sizes below keep each glyph at about the built-in size in its slot (a 12px Select arrow slot → a 16px
+// chevron) and follow the slot when the component sizes it differently (small / large, Alert with description).
 import { useContext } from 'react'
 import type { ConfigProviderProps } from 'antd'
 import { FormItemInputContext } from 'antd/es/form/context.js'
@@ -31,7 +31,7 @@ import {
   XCloseLine,
 } from './fabi-icons-provider.js'
 
-/** Size props for an icon `em` tall. antd's 1em icons sit at vertical-align -0.125em (centre 0.375em above the
+/** Size props for an icon `em` tall. Built-in 1em icons sit at vertical-align -0.125em (centre 0.375em above the
  *  baseline); a taller icon goes lower by half the extra height so it stays centred on the text. */
 const sized = (em: number) => ({ size: `${em}em`, style: { verticalAlign: `${+(0.375 - em / 2).toFixed(3)}em` } })
 /** chevrons, plus: the stroke spans half the grid */
@@ -41,9 +41,9 @@ const CLOSE = sized(1.25)
 /** calendar, clock, search, align-top, loading: about 0.75 of the grid */
 const MD = sized(1.143)
 
-/** antd's own icons carry a name ("close", "search", "loading", "vertical-align-top") that names the icon-only
+/** Built-in icons carry a name ("close", "search", "loading", "vertical-align-top") that names the icon-only
  *  button around them (Alert close, Input.Search button, a loading icon-only Button, FloatButton.BackTop). FABi icons are decorative unless named,
- *  so these take a name in the app's language; a name antd passes (aria-label "Close" from its locale) wins. */
+ *  so these take a name in the app's language; a name the component passes (aria-label "Close" from its locale) wins. */
 const NAMES = {
   close: { vi: 'Đóng', en: 'Close' },
   search: { vi: 'Tìm kiếm', en: 'Search' },
@@ -55,8 +55,8 @@ function NamedIcon({ icon: Icon, name, ...props }: FabiIconProps & { icon: FabiI
   return <Icon {...props} aria-label={props['aria-label'] ?? NAMES[name][lang]} />
 }
 
-/** Date / time picker suffix. A custom suffix replaces antd's whole suffix, so this one keeps Form.Item's
- *  validation icon (hasFeedback) after it, like antd's default. */
+/** Date / time picker suffix. A custom suffix replaces the whole built-in suffix, so this one keeps Form.Item's
+ *  validation icon (hasFeedback) after it, like the built-in default. */
 function PickerSuffix({ time }: { time?: boolean }) {
   const { hasFeedback, feedbackIcon } = useContext(FormItemInputContext)
   return (
@@ -94,8 +94,8 @@ type ComponentIconConfig = Pick<
 >
 
 /**
- * The ConfigProvider component props that put FABi icons inside antd components. `prefixCls` names the Menu
- * arrow class; in RTL the Collapse and Cascader arrows turn the other way, like antd's.
+ * The ConfigProvider component props that put FABi icons inside components. `prefixCls` names the Menu
+ * arrow class; in RTL the Collapse and Cascader arrows turn the other way, like the built-in ones.
  */
 export function fabiComponentIcons(prefixCls: string, direction?: 'ltr' | 'rtl'): ComponentIconConfig {
   const rtl = direction === 'rtl'
@@ -143,7 +143,7 @@ export function fabiComponentIcons(prefixCls: string, direction?: 'ltr' | 'rtl')
     breadcrumb: { dropdownIcon: <ChevronDownLine {...LG} /> },
     transfer: { selectionsIcon: <ChevronDownLine {...LG} /> },
     collapse: {
-      // antd's arrow turns 90° when the panel opens and carries its state when the icon is the toggle
+      // The built-in arrow turns 90° when the panel opens and carries its state when the icon is the toggle
       expandIcon: ({ isActive, collapsible }) => (
         <ChevronRightLine
           size={LG.size}
@@ -153,7 +153,7 @@ export function fabiComponentIcons(prefixCls: string, direction?: 'ltr' | 'rtl')
       ),
     },
     menu: {
-      // a function keeps antd from cloning it, so it carries antd's class itself; '@fabi/ui/styles.css' turns it
+      // a function keeps the component from cloning it, so it carries the built-in class itself; '@fabi/ui/styles.css' turns it
       // per mode (down in inline menus, up when open; right in pop-up submenus)
       expandIcon: () => <ChevronDownLine className={`${prefixCls}-menu-submenu-expand-icon`} {...MD} />,
     },

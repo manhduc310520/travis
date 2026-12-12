@@ -17,7 +17,7 @@ type DocsStory = {
 }
 
 /**
- * Docs page of FABi's own components (src/fabi, autodocs), laid out like the generated component pages
+ * Docs page of FABi's own components (src/fabi, autodocs), laid out like the other component pages
  * (user 2026-10-17): title and description, the first story as the Playground with its Controls, then every
  * other story in the library site's code box (.storybook/DemoBox.tsx) with its description and code.
  */

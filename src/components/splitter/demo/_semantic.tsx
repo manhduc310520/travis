@@ -2,8 +2,8 @@ import React from 'react';
 import { Splitter } from '@fabi/ui';
 import type { SplitterProps } from '@fabi/ui';
 
-import SemanticPreview from '../../../_dumi/theme/common/SemanticPreview';
-import useLocale from '../../../_dumi/hooks/useLocale';
+import SemanticPreview from '../../../docs-kit/theme/common/SemanticPreview';
+import useLocale from '../../../docs-kit/hooks/useLocale';
 import { Desc } from './size';
 
 const locales = {

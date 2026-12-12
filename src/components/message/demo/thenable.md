@@ -1,3 +1,0 @@
-## en-US
-
-`message` provides a promise interface for `onClose`. The above example will display a new message when the old message is about to close.

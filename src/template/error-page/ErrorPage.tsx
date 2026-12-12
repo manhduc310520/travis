@@ -1,4 +1,4 @@
-// Error pages (403 / 404 / 500) inside the AppShell: antd Result with Vietnamese text and the way out
+// Error pages (403 / 404 / 500) inside the AppShell: Result with Vietnamese text and the way out
 // (one primary action back to "Trang chủ", a secondary one where it helps).
 import React from 'react';
 import { Button, Layout, Result, theme } from '@fabi/ui';

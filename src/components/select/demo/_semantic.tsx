@@ -1,7 +1,7 @@
 import React from 'react';
 import { Select } from '@fabi/ui';
 
-import SelectSemanticTemplate from '../../../_dumi/theme/common/SelectSemanticTemplate';
+import SelectSemanticTemplate from '../../../docs-kit/theme/common/SelectSemanticTemplate';
 
 const App: React.FC = () => {
   return (

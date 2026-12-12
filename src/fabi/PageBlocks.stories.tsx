@@ -1,4 +1,4 @@
-// FABi's own components (not converted from antd): packages/fabi-ui/src/PageHeader.tsx and FilterBar.tsx
+// FABi's own components: packages/fabi-ui/src/PageHeader.tsx and FilterBar.tsx
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Badge, Button, DatePicker, FilterBar, Input, PageHeader, Select, Tabs } from '@fabi/ui'

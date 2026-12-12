@@ -1,5 +1,5 @@
 import { cyan, geekblue, generate, green, magenta, orange, purple, red, volcano } from '@ant-design/colors'
-import { theme as antdTheme } from 'antd'
+import { theme as coreTheme } from 'antd'
 import type { ThemeConfig } from 'antd'
 
 /**
@@ -7,9 +7,9 @@ import type { ThemeConfig } from 'antd'
  *
  * - Primary: per brand (BRANDS). colorInfo follows it, so links and info states match.
  * - Font: Be Vietnam Pro (import '@fabi/ui/font.css', weights 400 / 500 / 600 / 700).
- * - Weights: antd has Regular 400 and Strong 600 (fontWeightStrong, used for headings). The brand adds
+ * - Weights: the built-in scale has Regular 400 and Strong 600 (fontWeightStrong, used for headings). The brand adds
  *   Medium 500 (FONT_WEIGHT_MEDIUM) for secondary titles; Card titles use it.
- * - Radius: antd's scale (XS 2, SM 4, base 6, LG 8); cards and other surfaces use LG 8 (CLAUDE.md, 2026-10-13:
+ * - Radius: the built-in scale (XS 2, SM 4, base 6, LG 8); cards and other surfaces use LG 8 (CLAUDE.md, 2026-10-13:
  *   the earlier 16px card radius was dropped).
  * - Mode: Light (default) or Dark (`fabiTheme(brand, 'dark')`, see darkTheme). Font, radius and weights
  *   are the same in both.
@@ -24,8 +24,8 @@ export const FABI_PREFIX = 'fabi'
 export const FABI_ICON_PREFIX = 'fabi-icon'
 
 /*
- * Accessibility (WCAG AA): antd's defaults fail 4.5:1 for text in several places. Every value below
- * is an antd palette step (no invented colours):
+ * Accessibility (WCAG AA): the built-in defaults fail 4.5:1 for text in several places. Every value below
+ * is a palette step (no invented colours):
  *   secondary text / description #8c8c8c (3.4:1) → rgba(0,0,0,.6) #666 (5.7:1)
  *   placeholder #bfbfbf (1.6:1) → rgba(0,0,0,.56) #707070 (5.0:1)
  *   error red-6 → red-7 (5.6:1) · success green-6 → green-8 (5.6:1) · warning gold-6 → orange-8 (5.4:1)
@@ -55,8 +55,8 @@ type Algorithm = Extract<NonNullable<ThemeConfig['algorithm']>, (...args: never[
 type Seed = Parameters<Algorithm>[0]
 
 /**
- * Palette and primary step for a primary seed: the FABi brand whose primary it is, else antd's own
- * palette of that colour with the seed at step 6 (what antd itself would derive).
+ * Palette and primary step for a primary seed: the FABi brand whose primary it is, else the built-in
+ * palette of that colour with the seed at step 6 (what the default algorithm would derive).
  */
 function brandOf(colorPrimary: string): { p: readonly string[]; step: number } {
   const c = colorPrimary.toLowerCase()
@@ -64,13 +64,13 @@ function brandOf(colorPrimary: string): { p: readonly string[]; step: number } {
   return { p: generate(colorPrimary), step: 6 }
 }
 
-/** A seed the developer left at antd's default gets FABi's value instead; one they set stays. */
+/** A seed the developer left at the built-in default gets FABi's value instead; one they set stays. */
 const seedOr = (seed: Seed, key: 'colorError' | 'colorSuccess' | 'colorWarning' | 'colorLink', fabi: string) =>
-  seed[key] === antdTheme.defaultSeed[key] ? fabi : seed[key]
+  seed[key] === coreTheme.defaultSeed[key] ? fabi : seed[key]
 
 /*
  * The mode-specific colours are applied by FABi's own algorithms (light and dark), not as theme tokens.
- * antd merges a nested ConfigProvider's tokens over its parent's but REPLACES the algorithm. As tokens,
+ * A nested ConfigProvider's tokens merge over its parent's, but its algorithm REPLACES the parent's. As tokens,
  * Light's pinned colours (placeholder black .56, light tints) leaked into a nested dark area
  * (theme.algorithm = darkAlgorithm): black placeholder on #141414 (2026-10-13). As algorithms they go
  * with their mode. Only mode-free values stay tokens: the brand seed (colorPrimary / colorInfo, read back
@@ -78,11 +78,11 @@ const seedOr = (seed: Seed, key: 'colorError' | 'colorSuccess' | 'colorWarning' 
  * are these two, so `algorithm: theme.darkAlgorithm` from @fabi/ui gives FABi's accessible dark.
  */
 const lightPins = (p: readonly string[], step: number) => {
-  // antd derives the light tints (selected menu item, Calendar today, Tag / Alert info backgrounds) and
+  // The default algorithm derives the light tints (selected menu item, Calendar today, Tag / Alert info backgrounds) and
   // the text shades from colorPrimary as if it were step 6. For a darker primary (Cyan 8, Volcano 8,
   // Magenta 7) that gives greyish tints (Cyan: #a3b5b3, 2.8:1 under primary text) and near-black text,
   // so they are pinned to the brand palette's own steps: tints 1–4, text 8–10. For a step-6 brand
-  // these are exactly antd's values.
+  // these are exactly the built-in values.
   const tints = { Bg: p[0], BgHover: p[1], Border: p[2], BorderHover: p[3] }
   const text = { TextHover: p[7], Text: p[8], TextActive: p[9] }
   const scale = (name: 'Primary' | 'Info') => Object.fromEntries(Object.entries({ ...tints, ...text }).map(([k, v]) => [`color${name}${k}`, v]))
@@ -91,13 +91,13 @@ const lightPins = (p: readonly string[], step: number) => {
     ...scale('Info'),
     colorPrimaryHover: p[step],
     colorPrimaryActive: p[step + 1],
-    colorInfoHover: p[3], // antd: info step 4
+    colorInfoHover: p[3], // default: info step 4
     colorInfoActive: p[step],
     colorLinkHover: p[step],
     colorLinkActive: p[step + 1],
     colorErrorHover: red[7],
     colorErrorActive: red[8],
-    // status backgrounds / borders stay the light steps (antd would derive greyish tints from the
+    // status backgrounds / borders stay the light steps (the default algorithm would derive greyish tints from the
     // darker status colours)
     colorSuccessBg: green[0],
     colorSuccessBorder: green[2],
@@ -105,14 +105,14 @@ const lightPins = (p: readonly string[], step: number) => {
     colorWarningBorder: orange[2],
     colorErrorBg: red[0],
     colorErrorBorder: red[2],
-    // tertiary → description, quaternary → placeholder and disabled (antd's alias layer derives them)
+    // tertiary → description, quaternary → placeholder and disabled (the built-in alias layer derives them)
     colorTextTertiary: 'rgba(0, 0, 0, 0.6)',
     // quaternary text (step subtitles, picker suffixes, Empty text, disabled text) was #bfbfbf (1.6:1)
     colorTextQuaternary: 'rgba(0, 0, 0, 0.56)',
   }
 }
 
-/** FABi Light: antd's default algorithm with the accessible status seeds, brand tints and text shades. */
+/** FABi Light: the built-in default algorithm with the accessible status seeds, brand tints and text shades. */
 export const fabiLightAlgorithm: Algorithm = (seed, map) => {
   const s = {
     ...seed,
@@ -121,17 +121,17 @@ export const fabiLightAlgorithm: Algorithm = (seed, map) => {
     colorWarning: seedOr(seed, 'colorWarning', orange[7]),
   }
   const { p, step } = brandOf(seed.colorPrimary)
-  return { ...(map ?? antdTheme.defaultAlgorithm(s)), ...lightPins(p, step) }
+  return { ...(map ?? coreTheme.defaultAlgorithm(s)), ...lightPins(p, step) }
 }
 
 const baseTheme: ThemeConfig = {
   token: { fontFamily: FONT_FAMILY },
   components: {
     // Card: Medium titles (Card's title and Card.Meta title read fontWeightStrong); corners stay borderRadiusLG 8;
-    // padding 16 (= the padding token) in the body and the header: CLAUDE.md "Card: padding 16px" (antd: 24)
+    // padding 16 (= the padding token) in the body and the header: CLAUDE.md "Card: padding 16px" (default: 24)
     Card: { fontWeightStrong: FONT_WEIGHT_MEDIUM, bodyPadding: 16, headerPadding: 16 },
-    // icons as in the design's Menu item and icon-only Button: 16px (antd: 14 / inherit). Menu gap 8 so
-    // icon + gap = inlineIndent 24 and submenu labels line up with their children (antd: 24 - 14 = 10)
+    // icons as in the design's Menu item and icon-only Button: 16px (default: 14 / inherit). Menu gap 8 so
+    // icon + gap = inlineIndent 24 and submenu labels line up with their children (default: 24 - 14 = 10)
     Menu: { iconSize: 16, iconMarginInlineEnd: 8 },
     Button: { onlyIconSize: 16 },
     // a11y: dates outside the current month and the "off" Switch track used #bfbfbf (1.6:1)
@@ -140,12 +140,12 @@ const baseTheme: ThemeConfig = {
   },
 }
 
-/** Colour modes. Light is the brand as designed; Dark is antd's dark algorithm driven by the same brand. */
+/** Colour modes. Light is the brand as designed; Dark is the built-in dark algorithm driven by the same brand. */
 export const MODES = { light: { name: 'Light' }, dark: { name: 'Dark' } } as const
 export type FabiMode = keyof typeof MODES
 export const DEFAULT_MODE: FabiMode = 'light'
 
-/** The FABi CMS antd theme for one brand and mode (unknown keys fall back to DEFAULT_BRAND / light). */
+/** The FABi CMS theme for one brand and mode (unknown keys fall back to DEFAULT_BRAND / light). */
 export function fabiTheme(brand: BrandKey | (string & {}) = DEFAULT_BRAND, mode: FabiMode | (string & {}) = DEFAULT_MODE): ThemeConfig {
   return mode === 'dark' ? darkTheme(brand) : lightTheme(brand)
 }
@@ -167,18 +167,18 @@ function lightTheme(brand: BrandKey | (string & {})): ThemeConfig {
 }
 
 /*
- * Dark: antd's darkAlgorithm with the same brand seed as Light (colorPrimary / colorInfo = the brand
- * step), so colorPrimary and its hover / active are antd's own dark fills for that seed (white text on
- * colorPrimary ≥ 6.7:1). Where white text on antd's hover (one step lighter) is under 4.5:1 (Geek Blue
+ * Dark: the built-in darkAlgorithm with the same brand seed as Light (colorPrimary / colorInfo = the brand
+ * step), so colorPrimary and its hover / active are the built-in dark fills for that seed (white text on
+ * colorPrimary ≥ 6.7:1). Where white text on the built-in hover (one step lighter) is under 4.5:1 (Geek Blue
  * #5273e0, 4.3:1), hover / active go one / two steps darker instead, Light's rule. The primary / info tints are pinned for the same reason as in Light: the dark algorithm
  * derives them from the seed as if it were step 6, and a darker seed (Cyan 8, Volcano 8, Magenta 7) gives
- * murky tints. They come from antd's dark palette of the brand hue (generate(step 6, dark) =
+ * murky tints. They come from the built-in dark palette of the brand hue (generate(step 6, dark) =
  * presetDarkPalettes) at the positions the dark algorithm uses.
  *
- * Accessibility (WCAG AA, 2026-10-01). On antd's dark surfaces (#000 page, #141414 container, #1f1f1f
+ * Accessibility (WCAG AA, 2026-10-01). On the built-in dark surfaces (#000 page, #141414 container, #1f1f1f
  * popups, #272727 filled inputs) no single colour carries both white text at 4.5:1 and text of its own at
- * 4.5:1, so antd's dark fill colours fail as text (Geek Blue #2b4acb 2.6:1, error #dc4446 4.3:1). Fills
- * keep antd's value; text roles move up the same dark palette:
+ * 4.5:1, so the built-in dark fill colours fail as text (Geek Blue #2b4acb 2.6:1, error #dc4446 4.3:1). Fills
+ * keep the built-in value; text roles move up the same dark palette:
  *   brand text: step 8 (≥ 4.7:1 on every surface and on the selected tint, all five brands); hover
  *     step 9; pressed stays on step 8 (step 7 is under 4.5:1). On the selected tint's hover (Dropdown,
  *     Table) step 8 and the link colour drop to 3.5:1, so the Dropdown's selected text is step 9 (≥ 4.7:1)
@@ -186,20 +186,20 @@ function lightTheme(brand: BrandKey | (string & {})): ThemeConfig {
  *   components that colour text with colorPrimary (Tabs, Menu, Anchor, Pagination, Spin, Dropdown) get
  *     the text step as their own token; Buttons, Steps, Tags and the Calendar in styles.css
  *   colorLink and colorError are seeds: the algorithm turns a seed into its dark step 6 (85% seed over
- *     the background), so they are given a lighter palette seed and the result is antd's own output.
+ *     the background), so they are given a lighter palette seed and the result is the built-in output.
  *     Link seed = dark step 9 → Geek Blue #92a7d6 (≥ 5.0:1 all brands); a muted shade, not the brand
  *     text step, because colorLink cannot be set directly. Error seed red-4 instead of
- *     antd's red-5 → #dc6966 (≥ 4.8:1 on #000–#1f1f1f and the error tint); where error is a fill under
- *     white text (Badge count, danger Button, solid Tag, danger menu items) antd's error step 5 #ad393a
+ *     the built-in red-5 → #dc6966 (≥ 4.8:1 on #000–#1f1f1f and the error tint); where error is a fill under
+ *     white text (Badge count, danger Button, solid Tag, danger menu items) the built-in error step 5 #ad393a
  *     (6.1:1)
  *   success / warning text pass; as fills under white text: green step 5 #3c8618 (4.6:1), gold step 4
  *     #7c5914 (6.4:1)
- *   tertiary / description / placeholder / quaternary text: not antd values but Light's opacities on
- *     white (.6 / .56); antd's .45 and .25 are 4.4:1 and 2.2:1. colorTextDisabled follows quaternary. Switch and Avatar keep antd's .25 / .45: there
+ *   tertiary / description / placeholder / quaternary text: not built-in values but Light's opacities on
+ *     white (.6 / .56); the built-in .45 and .25 are 4.4:1 and 2.2:1. colorTextDisabled follows quaternary. Switch and Avatar keep the built-in .25 / .45: there
  *     they are backgrounds under white text.
  */
-const DARK_ERROR = generate(antdTheme.defaultSeed.colorError, { theme: 'dark' })
-const DARK_SUCCESS = generate(antdTheme.defaultSeed.colorSuccess, { theme: 'dark' })
+const DARK_ERROR = generate(coreTheme.defaultSeed.colorError, { theme: 'dark' })
+const DARK_SUCCESS = generate(coreTheme.defaultSeed.colorSuccess, { theme: 'dark' })
 const DARK_FILLS = { error: DARK_ERROR[4], success: DARK_SUCCESS[4] }
 const DARK_ERROR_SEED = red[3]
 const DARK_ERROR_TEXT = generate(DARK_ERROR_SEED, { theme: 'dark' })[5]
@@ -213,18 +213,18 @@ function whiteContrast(hex: string) {
   return 1.05 / (0.2126 * lin(1) + 0.7152 * lin(3) + 0.0722 * lin(5) + 0.05)
 }
 
-/** FABi Dark: antd's dark algorithm with lighter link / error seeds, brand tints and accessible text shades. */
+/** FABi Dark: the built-in dark algorithm with lighter link / error seeds, brand tints and accessible text shades. */
 export const fabiDarkAlgorithm: Algorithm = (seed, map) => {
   const { p } = brandOf(seed.colorPrimary)
   const d = generate(p[5], { theme: 'dark' }) // dark palette of the brand hue, d[0] darkest … d[9] lightest
-  const sd = generate(seed.colorPrimary, { theme: 'dark' }) // antd's dark palette of the seed: sd[5] = colorPrimary, sd[6] its hover
+  const sd = generate(seed.colorPrimary, { theme: 'dark' }) // the built-in dark palette of the seed: sd[5] = colorPrimary, sd[6] its hover
   const textColor = d[7]
   const text = { TextHover: d[8], Text: textColor, TextActive: textColor }
   const pin = (name: 'Primary' | 'Info', tokens: Record<string, string>) =>
     Object.fromEntries(Object.entries(tokens).map(([k, v]) => [`color${name}${k}`, v]))
   const s = { ...seed, colorLink: seedOr(seed, 'colorLink', d[8]), colorError: seedOr(seed, 'colorError', DARK_ERROR_SEED) }
   return {
-    ...antdTheme.darkAlgorithm(s, map),
+    ...coreTheme.darkAlgorithm(s, map),
     // the dark algorithm sets the primary's Bg / BgHover to its Border / BorderHover steps
     ...pin('Primary', { Bg: d[2], BgHover: d[3], Border: d[2], BorderHover: d[3], ...text }),
     ...pin('Info', { Bg: d[0], BgHover: d[1], Border: d[2], BorderHover: d[3], Hover: d[3], Active: d[4], ...text }),
@@ -233,7 +233,7 @@ export const fabiDarkAlgorithm: Algorithm = (seed, map) => {
     colorLinkActive: textColor,
     colorErrorActive: DARK_ERROR_TEXT,
     colorErrorTextActive: DARK_ERROR_TEXT,
-    // tertiary → description, quaternary → placeholder and disabled (antd's alias layer derives them)
+    // tertiary → description, quaternary → placeholder and disabled (the built-in alias layer derives them)
     colorTextTertiary: 'rgba(255, 255, 255, 0.6)',
     colorTextQuaternary: 'rgba(255, 255, 255, 0.56)',
   }
@@ -246,7 +246,7 @@ function darkTheme(brand: BrandKey | (string & {})): ThemeConfig {
   const textColor = d[7]
   // components whose own styles use colorPrimary as text colour (never as a fill under white text)
   const brandText = { colorPrimary: textColor, colorPrimaryHover: d[8], colorPrimaryActive: textColor }
-  const antdDark = { quaternary: 'rgba(255, 255, 255, 0.25)', tertiary: 'rgba(255, 255, 255, 0.45)' }
+  const baseDark = { quaternary: 'rgba(255, 255, 255, 0.25)', tertiary: 'rgba(255, 255, 255, 0.45)' }
   return {
     algorithm: fabiDarkAlgorithm,
     token: { colorPrimary: base, colorInfo: base, fontFamily: FONT_FAMILY },
@@ -270,7 +270,7 @@ function darkTheme(brand: BrandKey | (string & {})): ThemeConfig {
       // links in a hovered selected row: on step 4 they are 3.5:1 (Cyan), on step 3 ≥ 5.0:1
       Table: { rowSelectedBg: d[1], rowSelectedHoverBg: d[2] },
       // default Buttons turn to the brand on hover / press: text there too
-      // ghost Buttons sit on a coloured backdrop: antd gives them colorBgContainer text, near black in Dark
+      // ghost Buttons sit on a coloured backdrop: the default gives them colorBgContainer text, near black in Dark
       Button: {
         onlyIconSize: 16,
         defaultHoverColor: d[8], defaultHoverBorderColor: d[8], defaultActiveColor: textColor, defaultActiveBorderColor: textColor,
@@ -280,8 +280,8 @@ function darkTheme(brand: BrandKey | (string & {})): ThemeConfig {
       Select: { colorTextDisabled: 'rgba(255, 255, 255, 0.6)' },
       Badge: { colorError: DARK_FILLS.error },
       Progress: { colorSuccess: DARK_FILLS.success },
-      Switch: { colorTextQuaternary: antdDark.quaternary, colorTextTertiary: antdDark.tertiary },
-      Avatar: { colorTextPlaceholder: antdDark.quaternary },
+      Switch: { colorTextQuaternary: baseDark.quaternary, colorTextTertiary: baseDark.tertiary },
+      Avatar: { colorTextPlaceholder: baseDark.quaternary },
     },
   }
 }
@@ -307,8 +307,8 @@ export function mergeTheme(base: ThemeConfig, extra?: ThemeConfig): ThemeConfig 
 }
 
 /**
- * antd's `theme` with FABi's algorithms as `defaultAlgorithm` / `darkAlgorithm` (re-exported by the '@fabi/ui'
- * entry in place of antd's), so a nested area that switches mode with them gets FABi's accessible colours instead
+ * the built-in `theme` with FABi's algorithms as `defaultAlgorithm` / `darkAlgorithm` (re-exported by the '@fabi/ui'
+ * entry in place of the built-in one), so a nested area that switches mode with them gets FABi's accessible colours instead
  * of the other mode's pinned ones. Defined here, not in index.ts, so the entry stays a pure list of re-exports.
  */
-export const theme: typeof antdTheme = { ...antdTheme, defaultAlgorithm: fabiLightAlgorithm, darkAlgorithm: fabiDarkAlgorithm }
+export const theme: typeof coreTheme = { ...coreTheme, defaultAlgorithm: fabiLightAlgorithm, darkAlgorithm: fabiDarkAlgorithm }

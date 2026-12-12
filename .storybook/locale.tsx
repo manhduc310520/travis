@@ -1,7 +1,7 @@
 // Docs language (Language toolbar: VN / EN). The preview decorator and BrandDocsContainer wrap stories and
-// docs pages in LocaleProvider; generated pages, the site widgets (src/_dumi) and the hand-written MDX
+// docs pages in LocaleProvider; generated pages, the site widgets (src/docs-kit) and the hand-written MDX
 // pages read it with useDocsLocale() or the <Vi> / <En> / <Lang> helpers. Only the active language is
-// rendered. Text drawn by the components themselves (OK / Cancel, month names) follows the antd locale,
+// rendered. Text drawn by the components themselves (OK / Cancel, month names) follows the locale,
 // not this one.
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 

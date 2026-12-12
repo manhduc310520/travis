@@ -1,20 +1,20 @@
 /*
- * @fabi/ui accessibility CSS: contrast fixes that antd's theme tokens cannot express (WCAG AA, 2026-09-30).
+ * @fabi/ui accessibility CSS: contrast fixes that the built-in theme tokens cannot express (WCAG AA, 2026-09-30).
  * Selectors use the FABi class prefix (fabi-). The Storybook imports this file.
- * antd injects its CSS-in-JS after this file, so selectors repeat a class to win on specificity.
- * All colours are antd palette steps.
+ * The components inject their CSS-in-JS after this file, so selectors repeat a class to win on specificity.
+ * All colours are palette steps.
  */
 
 /*
  * Light only: the rules below that colour text on a light surface (preset Tags, outlined / text / link
  * Buttons) skip [data-fabi-mode="dark"] (set on <html> by FabiProvider mode="dark") and everything inside
- * it; antd's dark palette colours them there. Rules for white text on a colour (solid Tags, Ribbons,
+ * it; the built-in dark palette colours them there. Rules for white text on a colour (solid Tags, Ribbons,
  * solid Buttons) hold in both modes. :where() keeps the specificity of the Light rules unchanged.
  */
 
 /* Hovered danger menu items (Dropdown): white text on colorError is 3.4:1 → error step 5 */
 :where([data-fabi-mode='dark']) .fabi-dropdown-menu .fabi-dropdown-menu-item.fabi-dropdown-menu-item.fabi-dropdown-menu-item-danger:not(.fabi-dropdown-menu-item-disabled):hover { background-color: #ad393a; }
-/* Checked Radio.Button (outline style): antd writes the label in colorPrimary, the dark fill → brand text */
+/* Checked Radio.Button (outline style): the component writes the label in colorPrimary, the dark fill → brand text */
 :where([data-fabi-mode='dark']) .fabi-radio-group:not(.fabi-radio-group-solid) .fabi-radio-button-wrapper.fabi-radio-button-wrapper-checked:not(.fabi-radio-button-wrapper-disabled) { color: var(--fabi-color-primary-text); }
 :where([data-fabi-mode='dark']) .fabi-radio-group:not(.fabi-radio-group-solid) .fabi-radio-button-wrapper.fabi-radio-button-wrapper-checked:not(.fabi-radio-button-wrapper-disabled):hover { color: var(--fabi-color-primary-text-hover); }
 :where([data-fabi-mode='dark']) .fabi-radio-group:not(.fabi-radio-group-solid) .fabi-radio-button-wrapper.fabi-radio-button-wrapper-checked:not(.fabi-radio-button-wrapper-disabled):active { color: var(--fabi-color-primary-text-active); }
@@ -80,9 +80,9 @@
 .fabi-btn.fabi-btn.fabi-btn-color-pink.fabi-btn-variant-solid { background: #c41d7f; }
 
 /*
- * Dark only (FabiProvider mode="dark"): antd's dark fills (brand, preset hues, error) are under 4.5:1 as
+ * Dark only (FabiProvider mode="dark"): the built-in dark fills (brand, preset hues, error) are under 4.5:1 as
  * text on the dark surfaces, and some are under 4.5:1 under white text. Where a component has no token
- * that separates the two roles, text moves up the hue's dark palette (antd's --fabi-<hue>-<step> and
+ * that separates the two roles, text moves up the hue's dark palette (the built-in --fabi-<hue>-<step> and
  * --fabi-color-*-text variables, so they follow the brand) and white-text fills move down. See
  * theme.ts darkTheme for the steps and ratios.
  */
@@ -114,7 +114,7 @@
 /* Preset Tags: step-7 text on step-1 background is under 4.5:1 for these two hues → step 8 */
 :where([data-fabi-mode='dark']) .fabi-tag.fabi-tag.fabi-tag-geekblue:not(.fabi-tag-solid):not(.fabi-tag-disabled) { color: var(--fabi-geekblue-8); }
 :where([data-fabi-mode='dark']) .fabi-tag.fabi-tag.fabi-tag-purple:not(.fabi-tag-solid):not(.fabi-tag-disabled) { color: var(--fabi-purple-8); }
-/* Buttons in preset colours, not solid: antd's step-6 fill as text → step 8 (step 7 for the light hues
+/* Buttons in preset colours, not solid: the built-in step-6 fill as text → step 8 (step 7 for the light hues
    orange / yellow / gold / lime), hover one step lighter */
 :where([data-fabi-mode='dark']) .fabi-btn.fabi-btn.fabi-btn-color-blue:not(.fabi-btn-variant-solid) { --fabi-btn-color-base: var(--fabi-blue-8); --fabi-btn-color-hover: var(--fabi-blue-9); --fabi-btn-color-active: var(--fabi-blue-8); }
 :where([data-fabi-mode='dark']) .fabi-btn.fabi-btn.fabi-btn-color-geekblue:not(.fabi-btn-variant-solid) { --fabi-btn-color-base: var(--fabi-geekblue-8); --fabi-btn-color-hover: var(--fabi-geekblue-9); --fabi-btn-color-active: var(--fabi-geekblue-8); }
@@ -130,7 +130,7 @@
 :where([data-fabi-mode='dark']) .fabi-btn.fabi-btn.fabi-btn-color-gold:not(.fabi-btn-variant-solid) { --fabi-btn-color-base: var(--fabi-gold-7); --fabi-btn-color-hover: var(--fabi-gold-8); --fabi-btn-color-active: var(--fabi-gold-7); }
 :where([data-fabi-mode='dark']) .fabi-btn.fabi-btn.fabi-btn-color-lime:not(.fabi-btn-variant-solid) { --fabi-btn-color-base: var(--fabi-lime-7); --fabi-btn-color-hover: var(--fabi-lime-8); --fabi-btn-color-active: var(--fabi-lime-7); }
 
-/* Loading buttons are faded to 65% by antd, which drops white text under 4.5:1 */
+/* Loading buttons are faded to 65% by default, which drops white text under 4.5:1 */
 .fabi-btn.fabi-btn.fabi-btn-loading { opacity: 1; }
 
 /* Links inside running text must not rely on colour alone */
@@ -154,22 +154,22 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Required fields read "Tên điểm *": antd's star moves after the label text (CLAUDE.md "dấu * sau chữ").
+/* Required fields read "Tên điểm *": the built-in star moves after the label text (CLAUDE.md "dấu * sau chữ").
    The label is an inline-flex box, so the ::before star only needs a later order (the colon ::after stays first). */
 .fabi-form-item-label > label.fabi-form-item-required:not(.fabi-form-item-required-mark-optional)::before {
   order: 2;
   margin-inline-end: 0;
   margin-inline-start: 4px;
 }
-/* vertical forms show no colon, but antd keeps a hidden one that would push the star away */
+/* vertical forms show no colon, but the component keeps a hidden one that would push the star away */
 .fabi-form-vertical .fabi-form-item-label > label::after,
 .fabi-form-item-vertical .fabi-form-item-label > label::after {
   display: none;
 }
 
-/* FABi submenu arrow (FabiProvider componentIcons): a chevron-down icon in antd's arrow slot. antd's slot is a
+/* FABi submenu arrow (FabiProvider componentIcons): a chevron-down icon in the built-in arrow slot. That slot is a
    10px box for its CSS arrow, so the icon keeps its own width; it points down in inline menus (up when open)
-   and right in pop-up submenus (left in RTL), like antd's arrow. */
+   and right in pop-up submenus (left in RTL), like the built-in arrow. */
 .fabi-menu-submenu-title > .fabi-menu-submenu-expand-icon.fabi-icon { width: auto; }
 .fabi-menu-inline .fabi-menu-submenu-open > .fabi-menu-submenu-title > .fabi-menu-submenu-expand-icon.fabi-icon { transform: translateY(-50%) rotate(180deg); }
 .fabi-menu-vertical .fabi-menu-submenu-title > .fabi-menu-submenu-expand-icon.fabi-icon { transform: translateY(-50%) rotate(-90deg); }

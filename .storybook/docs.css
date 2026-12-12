@@ -168,7 +168,7 @@
 #storybook-docs .toc-wrapper .is-active-link { font-weight: 400; color: var(--fabi-color-primary); }
 
 /* ---------- Dark mode (Mode toolbar) ----------
- * FabiProvider sets html[data-fabi-mode]; the variables are antd's dark tokens (preview.tsx). The story
+ * FabiProvider sets html[data-fabi-mode]; the variables are the built-in dark tokens (preview.tsx). The story
  * canvas, docs page and example boxes take the dark container surface and text colour, so demos sit on
  * the surface they are designed for and axe measures them there. */
 html[data-fabi-mode='dark'] { color-scheme: dark; }

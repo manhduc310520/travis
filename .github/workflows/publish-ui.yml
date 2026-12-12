@@ -1,6 +1,6 @@
 name: Publish @fabi/ui to GitHub Packages
 
-# A GitHub Release with the tag ui-v<version> (e.g. ui-v0.3.0) publishes that version; "Run workflow" on the
+# A GitHub Release with the tag ui-v<version> (e.g. ui-v0.4.0) publishes that version; "Run workflow" on the
 # Actions tab publishes the version in packages/fabi-ui/package.json.
 # GitHub Packages only takes packages scoped to the repository owner, so the package is published as
 # @<owner>/fabi-ui. Apps install it under its usual name with an npm alias, so every import stays @fabi/ui:

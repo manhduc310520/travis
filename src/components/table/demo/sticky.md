@@ -1,3 +1,0 @@
-## en-US
-
-For long table, need to scroll to view the header and scroll bar, then you can now set the fixed header and scroll bar to follow the page.
