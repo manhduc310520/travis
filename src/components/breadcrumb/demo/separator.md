@@ -1,3 +1,0 @@
-## en-US
-
-The separator can be customized by setting the separator property: `separator=">"`.

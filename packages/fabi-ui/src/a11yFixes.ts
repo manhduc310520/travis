@@ -1,10 +1,10 @@
 import { FABI_ICON_PREFIX, FABI_PREFIX } from './theme.js'
 
 /**
- * Runtime accessibility fixes for markup that antd 6.6.5 renders itself, found by axe (2026-09-30).
- * They patch the DOM after antd renders. Ported from the Storybook's former .storybook/a11yFixes.ts with
+ * Runtime accessibility fixes for markup the components render themselves, found by axe (2026-09-30).
+ * They patch the DOM after the components render. Ported from the Storybook's former .storybook/a11yFixes.ts with
  * selectors built from the class prefixes; behaviour is identical. Each patch is listed in README.md
- * and should be removed once antd fixes it upstream.
+ * and should be removed once the component markup is fixed.
  *
  *  - Transfer: list checkboxes and the search box get names (label rule)
  *  - Calendar header year / month selects get names (label rule)
@@ -13,7 +13,7 @@ import { FABI_ICON_PREFIX, FABI_PREFIX } from './theme.js'
  *  - empty header cells of expand / drag columns get a hidden name (empty-table-header)
  *  - Tabs: role="tablist" moves from the nav bar to the list that only holds tabs (aria-required-children)
  *  - ColorPicker trigger drops Form.Item's aria-required, not allowed on a plain div (aria-allowed-attr)
- *  - progress bars antd renders inside other components (Upload list) get a name
+ *  - progress bars rendered inside other components (Upload list) get a name
  *  - scroll containers with no focusable content become focusable (scrollable-region-focusable)
  *  - custom icons with role="img" and no name are named after their class, else hidden (role-img-alt)
  *  - last resort: inputs with no accessible name are named from placeholder / name / role (label)
@@ -39,7 +39,7 @@ function fix(root: ParentNode, p: string, icon: string) {
     s.textContent = text
     cell.appendChild(s)
   }
-  // Transfer (antd 6: each side is .<p>-transfer-section)
+  // Transfer (each side is .<p>-transfer-section)
   root.querySelectorAll(`.${p}-transfer-section, .${p}-transfer-list`).forEach((list, i) => {
     const title = list.querySelector('[class*="header-title"]')?.textContent?.trim() || (i % 2 ? 'Target' : 'Source')
     list.querySelectorAll('[class*="list-header"] input[type=checkbox]').forEach((c) => setIfMissing(c, 'aria-label', `Select all: ${title}`))
@@ -50,7 +50,7 @@ function fix(root: ParentNode, p: string, icon: string) {
       setIfMissing(c, 'aria-label', text)
     })
   })
-  // unnamed progress bars that antd renders itself (e.g. the Upload list)
+  // unnamed progress bars the components render themselves (e.g. the Upload list)
   root.querySelectorAll(`.${p}-progress[role=progressbar]:not([aria-label]):not([aria-labelledby])`).forEach((el) => el.setAttribute('aria-label', 'Progress'))
   // Calendar header selects
   root.querySelectorAll(`.${p}-picker-calendar-header`).forEach((h) => {

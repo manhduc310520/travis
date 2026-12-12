@@ -1,6 +1,6 @@
 // Vietnamese names of the sidebar groups and docs pages, shown when the Language toolbar is VN
 // (manager.ts). Component names and story names stay English in both languages. The page titles are
-// also the H1 of the generated Design Tokens pages (scripts/convert-pages.mjs) and of the MDX pages.
+// also the H1 of the Design Tokens pages and of the MDX pages.
 
 /** Sidebar roots and groups, by their English name. */
 export const GROUP_LABELS_VI: Record<string, string> = {

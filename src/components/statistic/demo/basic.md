@@ -1,3 +1,0 @@
-## en-US
-
-Simplest Usage.

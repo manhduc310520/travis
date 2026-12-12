@@ -55,7 +55,7 @@ export function CodeBox({ id, title, demo, code, children }: { id?: string; titl
 }
 
 /**
- * One example of a generated component page (scripts/convert.mjs): the story rendered live in a CodeBox. The
+ * One example of a component page: the story rendered live in a CodeBox. The
  * title keeps the anchor id the docs text and the table of contents link to.
  */
 export default function DemoBox({ id, title, of, code, children }: { id: string; title: string; of: unknown; code: string; children?: ReactNode }) {

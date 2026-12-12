@@ -35,7 +35,7 @@ const INITIAL_MODE = ENV_MODE && ENV_MODE in MODES ? ENV_MODE : DEFAULT_MODE
 const ENV_LOCALE = import.meta.env.VITE_LOCALE as string | undefined
 const INITIAL_LOCALE = isLocale(ENV_LOCALE) ? ENV_LOCALE : DEFAULT_LOCALE
 
-// Dark mode: the canvas, the docs pages and the example boxes take antd's dark surface and text colours
+// Dark mode: the canvas, the docs pages and the example boxes take the built-in dark surface and text colours
 // (docs.css reads these variables under html[data-fabi-mode=dark], which FabiProvider sets), so demos sit on
 // the surface they are designed for and axe measures them there. Brand-independent values.
 const DARK = theme.getDesignToken(brandThemeFor(DEFAULT_BRAND, 'dark'))
@@ -50,7 +50,7 @@ darkVars.textContent = `:root {
   --fabi-sb-dark-link-code: ${DARK['geekblue-9']};
 }`
 document.head.appendChild(darkVars)
-// Storybook's own docs chrome in dark; links in geekblue-8 of antd's dark palette (7.1:1 on the surface).
+// Storybook's own docs chrome in dark; links in geekblue-8 of the built-in dark palette (7.1:1 on the surface).
 const DOCS_THEME_DARK = create({
   base: 'dark', fontBase: FONT_FAMILY, colorPrimary: DARK['geekblue-8'], colorSecondary: DARK['geekblue-8'],
   appContentBg: DARK.colorBgContainer, appPreviewBg: DARK.colorBgContainer,
@@ -169,8 +169,8 @@ const preview: Preview = {
   // Stories (on their own and inside docs pages) render inside FabiProvider, as an app does: the selected
   // brand theme and mode, fabi- class names, --fabi-* CSS variables and the accessibility patches.
   // LocaleProvider: examples that show site text (Semantic DOM labels) follow the Language toolbar. In EN the
-  // components get antd's English locale, so the texts FABi's own components draw ("Quay lại", "Xoá bộ lọc"…)
-  // are English too; antd's own texts are English either way (no locale = antd's default).
+  // components get the built-in English locale, so the texts FABi's own components draw ("Quay lại", "Xoá bộ lọc"…)
+  // are English too; the built-in texts are English either way (no locale = the built-in default).
   decorators: [(Story, ctx) => (
     <LocaleProvider locale={ctx.globals.locale} documentLang={ctx.viewMode !== 'docs'}>
       <FabiProvider brand={ctx.globals.brand} mode={ctx.globals.mode} locale={ctx.globals.locale === 'en' ? enUS : undefined}><Story /></FabiProvider>
@@ -185,7 +185,7 @@ const preview: Preview = {
       toc: { headingSelector: 'h2, h3' },
       // Docs-page widgets outside stories (token tables, palettes, examples) get it too.
       container: BrandDocsContainer,
-      // autodocs pages (FABi's own components) laid out like the generated component pages (FabiDocsPage.tsx)
+      // autodocs pages (FABi's own components) laid out like the other component pages (FabiDocsPage.tsx)
       page: FabiDocsPage,
       // toolbar changes re-render a docs page in place instead of reloading it (docsRenderer.tsx)
       renderer: async () => new FabiDocsRenderer(),
@@ -197,7 +197,7 @@ const preview: Preview = {
       },
     },
 
-    // Screen sizes for the Viewport toolbar, on antd's breakpoints (viewports.ts; listed on Design Tokens / Responsive).
+    // Screen sizes for the Viewport toolbar, on the built-in breakpoints (viewports.ts; listed on Design Tokens / Responsive).
     viewport: { options: VIEWPORTS },
 
     a11y: {

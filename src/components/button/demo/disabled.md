@@ -1,3 +1,0 @@
-## en-US
-
-To mark a button as disabled, add the `disabled` property to the `Button`.

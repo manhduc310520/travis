@@ -1,6 +1,6 @@
 # Đóng góp vào FABi CMS Design System
 
-Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng cấp thư viện gốc. Quy tắc code chi tiết nằm trong
+Quy trình cho người thêm component, sửa tài liệu, phát hành gói `@fabi/ui` và nâng cấp các gói phụ thuộc. Quy tắc code chi tiết nằm trong
 `CLAUDE.md`; quy tắc thiết kế nằm ở trang **Nguyên tắc thiết kế** (`src/DesignPrinciples.mdx`).
 
 ## Thêm hoặc sửa một component FABi
@@ -14,17 +14,27 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
 4. **Build gói:** `cd packages/fabi-ui && npm run build` (Storybook đọc một số đường dẫn từ `dist`).
 5. **Kiểm tra** trước khi mở PR:
    - `npm run test:a11y -- all` và `npm run test:a11y -- all dark`: cả 5 brand, Light và Dark, phải đạt.
-   - `npm run check:no-ant`, `npm run check:brand` và `npm run i18n:check`.
+   - `npm run check:names` và `npm test`.
    - Xem trên trình duyệt ở 375 / 768 / 1366px, Light và Dark.
-6. **Mở PR vào `main`.** CI build gói, chạy test a11y Light + Dark và build Storybook. Merge xong, GitHub Pages tự cập
+6. **Mở PR vào `main`.** CI chạy `check:names`, build gói, chạy test a11y Light + Dark và build Storybook. Merge xong, GitHub Pages tự cập
    nhật.
 
 ## Thêm một trang tài liệu viết tay
 
 - File `src/<Tên>.mdx`, có cả hai khối `<Vi>` và `<En>` (bản tiếng Anh không có chữ Việt).
 - Tên tiếng Việt trên sidebar: `.storybook/labels.ts`. Thứ tự: `storySort` trong `.storybook/preview.tsx`.
-- Thêm file vào danh sách `MDX_PAGES` của `scripts/check-brand.mjs`.
-- Trang docs là của riêng FABi: không nêu tên Ant ở đâu cả, kể cả trong code ví dụ (`npm run check:no-ant`).
+- Repo là của riêng FABi: không nêu tên thư viện nền hay công ty làm ra nó ở bất cứ đâu (trang docs, code ví dụ, chú
+  thích, README), `npm run check:names` chặn điều đó. Chỉ `NOTICE.md` (giấy phép MIT bắt buộc) và tên gói trong dấu nháy
+  ở code / JSON được phép.
+
+## Sửa tài liệu một component
+
+Trang của mỗi component đã cố định trong repo và được sửa tay, không sinh lại:
+
+- Nội dung trang (cả hai ngôn ngữ): `src/components/<tên>/<Tên>.stories.tsx`. Ví dụ: `src/components/<tên>/demo/*.tsx`,
+  hiện nguyên văn trong khung code, nên import từ `@fabi/ui` và dùng class `fabi-`.
+- Mô tả token: `src/docs-kit/locales/token-docs.json` (`vi` cho mọi token, `en` chỉ khi khác mô tả gốc của gói).
+- Nhãn và thông báo của các widget (bảng token, bảng màu, tìm icon…): `src/docs-kit/locales/vi-ui.json`.
 
 ## Phát hành phiên bản
 
@@ -33,27 +43,25 @@ Quy trình cho người thêm component, phát hành gói `@fabi/ui` và nâng c
 - Trong PR: đổi mục **Unreleased** trong `packages/fabi-ui/CHANGELOG.md` thành số phiên bản và ngày, tăng `version`
   trong `packages/fabi-ui/package.json` và `package-lock.json` cạnh nó, sửa số phiên bản trong lệnh `.tgz` của
   `packages/fabi-ui/README.md`.
-- Merge PR vào `main`, rồi tạo **GitHub Release** từ `main` với tag `ui-v<phiên bản>` (ví dụ `ui-v0.3.0`). Workflow
+- Merge PR vào `main`, rồi tạo **GitHub Release** từ `main` với tag `ui-v<phiên bản>` (ví dụ `ui-v0.4.0`). Workflow
   `.github/workflows/publish-ui.yml` build gói và đăng lên GitHub Packages. Tag không khớp số phiên bản thì workflow
   dừng và báo lỗi. Một số phiên bản chỉ đăng được một lần.
 - Gói được đăng dưới tên `@<chủ repo>/fabi-ui`, vì GitHub Packages bắt tên gói theo chủ repo (tên `fabi` trên GitHub
   thuộc một tài khoản khác). Ứng dụng cài bằng alias `npm install @fabi/ui@npm:@manhduc310520/fabi-ui` nên import vẫn
   là `@fabi/ui`. Nếu repo chuyển sang một tổ chức GitHub, gói sẽ đăng dưới tên tổ chức đó: đổi tên trong `.npmrc` và
-  lệnh cài ở `src/GettingStarted.mdx`, `packages/fabi-ui/README.md` và hằng `INSTALL` trong `scripts/fabi-names.mjs`
-  (trang Icon).
+  lệnh cài ở `src/GettingStarted.mdx`, `packages/fabi-ui/README.md` và `src/components/icon/Icon.stories.tsx` (trang Icon).
 - Không hướng dẫn `npm install @fabi/ui` trần: lệnh đó hỏi npm công khai, nơi tên này không phải của FABi.
 
-## Nâng cấp thư viện gốc (antd)
+## Nâng cấp các gói phụ thuộc
 
-`@fabi/ui` ghim đúng một phiên bản antd (`"antd": "6.6.5"` trong `packages/fabi-ui/package.json`). Ở gốc repo,
-`package.json` khai `^6.6.5` nhưng `package-lock.json` giữ đúng 6.6.5. Nâng cấp theo đợt, không lẻ tẻ:
+`@fabi/ui` ghim đúng phiên bản mọi gói trong `dependencies` của `packages/fabi-ui/package.json`; `package-lock.json` ở
+gốc repo giữ cùng các phiên bản đó. Nâng cấp theo đợt, không lẻ tẻ:
 
-1. Tải mã nguồn antd đúng tag mới vào `../antd-src/ant-design-<phiên bản>/` và đổi hằng `ANTD` trong
-   `scripts/convert.mjs`.
-2. Đổi phiên bản antd ở cả `packages/fabi-ui/package.json` và `package.json` gốc, cài lại
-   (`npm install --legacy-peer-deps` ở gốc, `npm install` trong `packages/fabi-ui`).
-3. Sinh lại tài liệu: `npm run convert` và `npm run convert:pages`, rồi đọc diff.
-4. Build gói và chạy đủ phần **Kiểm tra** ở trên.
-5. Đối chiếu các nơi giữ bảng đổi import: `ES_PATHS` trong `packages/fabi-ui/scripts/gen-stubs.mjs`, bảng trong
-   `packages/fabi-ui/README.md` và `PACKAGES` trong `packages/fabi-ui/bin/fabi-migrate.mjs`.
-6. Ghi vào `CHANGELOG.md`; nếu antd đổi API, ghi rõ code nào phải sửa.
+1. Đổi phiên bản ở cả `packages/fabi-ui/package.json` và `package.json` gốc, cài lại (`npm install --legacy-peer-deps`
+   ở gốc, `npm install` trong `packages/fabi-ui`).
+2. Build gói. `gen-stubs.mjs` báo lỗi nếu một đường dẫn trong `ES_PATHS` hay một icon trong
+   `scripts/left-out-icons.json` không còn.
+3. Chạy đủ phần **Kiểm tra** ở trên, rồi xem lại trang docs của các component có thay đổi: tài liệu đã cố định, nên
+   prop, token hay ví dụ mới phải thêm tay (mô tả token ở `src/docs-kit/locales/token-docs.json`).
+4. Xem lại các bản vá a11y (`packages/fabi-ui/src/a11yFixes.ts`, `styles.css`): bỏ bản vá nào không còn cần.
+5. Ghi vào `CHANGELOG.md`; nếu API đổi, ghi rõ code nào phải sửa.

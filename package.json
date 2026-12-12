@@ -1,18 +1,13 @@
 {
-  "name": "antd-storybook",
+  "name": "fabi-design-system",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Ant Design 6.6.5 component docs (dumi) converted to Storybook. Source: github.com/ant-design/ant-design (MIT).",
+  "description": "FABi CMS Design System: the @fabi/ui package and its Storybook docs site.",
   "scripts": {
-    "convert": "node scripts/convert.mjs",
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build",
-    "convert:pages": "node scripts/convert-pages.mjs",
-    "assets": "node scripts/make-assets.mjs",
-    "check:brand": "node scripts/check-brand.mjs",
-    "check:no-ant": "node scripts/check-no-ant.mjs",
-    "i18n:check": "node scripts/check-i18n.mjs",
+    "check:names": "node scripts/check-names.mjs",
     "test": "vitest run --project storybook",
     "test:a11y": "node scripts/test-a11y.mjs",
     "test:coverage": "vitest run --project storybook --coverage --coverage.include=src/**"

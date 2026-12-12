@@ -1,0 +1,15 @@
+{
+  "app.docs.color.pick-primary": "Pick your primary color",
+  "app.docs.color.pick-background": "Pick your background color",
+  "app.docs.components.icon.search.placeholder": "Search {total} icons here, click icon to copy code",
+  "app.docs.components.icon.all": "All",
+  "app.docs.components.icon.outlined": "Outlined",
+  "app.docs.components.icon.filled": "Filled",
+  "app.docs.components.icon.two-tone": "Two Tone",
+  "app.docs.components.icon.category.direction": "Directional Icons",
+  "app.docs.components.icon.category.suggestion": "Suggested Icons",
+  "app.docs.components.icon.category.editor": "Editor Icons",
+  "app.docs.components.icon.category.data": "Data Icons",
+  "app.docs.components.icon.category.other": "Application Icons",
+  "app.docs.components.icon.category.logo": "Brand and Logos"
+}

@@ -1,9 +1,9 @@
 // PageHeader: the top of every CMS page: breadcrumb, back, title (h1), tags, description and the page actions
-// (user 2026-10-13: list / form / detail templates). antd 5 removed its PageHeader; this one is built from
+// (user 2026-10-13: list / form / detail templates). the component set has no PageHeader; this one is built from
 // Breadcrumb + Typography + Flex + Button. Actions wrap under the title on narrow screens.
 // Without `title` (the FABi list / form pages): breadcrumb and actions share one row, and the last breadcrumb
 // item is the page's h1 for screen readers.
-import { Breadcrumb, Button, Flex, Typography, theme as antdTheme } from 'antd'
+import { Breadcrumb, Button, Flex, Typography, theme as coreTheme } from 'antd'
 import type { BreadcrumbProps } from 'antd'
 import type { CSSProperties, ReactNode } from 'react'
 import { ChevronLeftLine } from './fabi-icons-provider.js'
@@ -30,7 +30,7 @@ export interface PageHeaderProps {
 }
 
 export function PageHeader({ title, breadcrumb, onBack, tags, description, extra, footer, className, style }: PageHeaderProps) {
-  const { token } = antdTheme.useToken()
+  const { token } = coreTheme.useToken()
   const en = useFabiLang() === 'en'
   const crumbs = breadcrumb && breadcrumb.length > 0 ? <Breadcrumb items={breadcrumb} /> : null
   const last = breadcrumb?.[breadcrumb.length - 1]?.title

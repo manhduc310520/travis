@@ -1,3 +1,0 @@
-## en-US
-
-You can hide the arrow icon by passing `showArrow={false}` to `CollapsePanel` component.

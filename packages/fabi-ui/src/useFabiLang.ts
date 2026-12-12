@@ -1,6 +1,6 @@
 // Language of the texts the FABi components draw themselves ("Quay lại", "Xoá bộ lọc", "Chưa có dữ liệu"…).
 // FABi CMS is Vietnamese, so Vietnamese by default; English when the app gives FabiProvider / ConfigProvider an
-// English antd locale (the English Storybook docs do).
+// English locale (the English Storybook docs do).
 import { ConfigProvider } from 'antd'
 import { useContext } from 'react'
 

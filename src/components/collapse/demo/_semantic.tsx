@@ -2,8 +2,8 @@ import React from 'react';
 import type { CollapseProps } from '@fabi/ui';
 import { Collapse } from '@fabi/ui';
 
-import useLocale from '../../../_dumi/hooks/useLocale';
-import SemanticPreview from '../../../_dumi/theme/common/SemanticPreview';
+import useLocale from '../../../docs-kit/hooks/useLocale';
+import SemanticPreview from '../../../docs-kit/theme/common/SemanticPreview';
 import { useToken } from '../../theme/internal';
 
 const locales = {

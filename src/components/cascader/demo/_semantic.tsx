@@ -1,7 +1,7 @@
 import React from 'react';
 import { Cascader } from '@fabi/ui';
 
-import TemplateSemanticPreview from '../../../_dumi/theme/common/SelectSemanticTemplate';
+import TemplateSemanticPreview from '../../../docs-kit/theme/common/SelectSemanticTemplate';
 
 interface Option {
   value: string;

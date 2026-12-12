@@ -5,7 +5,7 @@
 // Keyboard: ↑ / ↓ move, Enter chooses, Esc closes. Screen readers get a combobox + listbox. With getAnchor the
 // dialog opens over the field that opened it (user 2026-10-16: like the header search itself, not mid-screen).
 // SearchModal.Panel is the same content without the Modal (docs, or an inline search page).
-import { Button, Flex, Grid, Input, Modal, Result, Spin, Typography, theme as antdTheme } from 'antd'
+import { Button, Flex, Grid, Input, Modal, Result, Spin, Typography, theme as coreTheme } from 'antd'
 import type { InputRef } from 'antd'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
@@ -70,7 +70,7 @@ export interface SearchModalProps extends SearchModalPanelProps {
   getAnchor?: () => HTMLElement | null
 }
 
-// built-in texts: Vietnamese by default, English with an English antd locale (useFabiLang)
+// built-in texts: Vietnamese by default, English with an English locale (useFabiLang)
 const TEXTS = {
   vi: {
     placeholder: 'Tìm kiếm',
@@ -141,7 +141,7 @@ function SearchPanel({
   style,
 }: SearchModalPanelProps) {
   const TEXT = TEXTS[useFabiLang()]
-  const { token } = antdTheme.useToken()
+  const { token } = coreTheme.useToken()
   const screens = Grid.useBreakpoint()
   const id = useId()
   const inputRef = useRef<InputRef>(null)
@@ -377,7 +377,7 @@ function SearchPanel({
 
 /** Where the dialog goes over its anchor: its field (large, padding from the top) on the anchor's line, centred on it, inside the screen, at least marginXS below the top edge */
 function useAnchoredPlace(open: boolean, width: number, getAnchor?: () => HTMLElement | null) {
-  const { token } = antdTheme.useToken()
+  const { token } = coreTheme.useToken()
   const [place, setPlace] = useState<{ top: number; left: number; width: number } | null>(null)
   useLayoutEffect(() => {
     if (!open || !getAnchor) return setPlace(null)
@@ -399,7 +399,7 @@ function useAnchoredPlace(open: boolean, width: number, getAnchor?: () => HTMLEl
 
 function SearchModalRoot({ open, onClose, width = 650, getAnchor, onSelect, ...panel }: SearchModalProps) {
   const TEXT = TEXTS[useFabiLang()]
-  const { token } = antdTheme.useToken()
+  const { token } = coreTheme.useToken()
   const place = useAnchoredPlace(open, width, getAnchor)
   return (
     <Modal

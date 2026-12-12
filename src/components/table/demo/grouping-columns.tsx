@@ -4,13 +4,13 @@ import type { TableColumnsType } from '@fabi/ui';
 import { createStyles } from '@fabi/ui/style';
 
 const useStyle = createStyles(({ css, prefixCls }) => {
-  const antCls = `.${prefixCls}`;
+  const clsPrefix = `.${prefixCls}`;
   return {
     customTable: css`
-      ${antCls}-table {
-        ${antCls}-table-container {
-          ${antCls}-table-body,
-          ${antCls}-table-content {
+      ${clsPrefix}-table {
+        ${clsPrefix}-table-container {
+          ${clsPrefix}-table-body,
+          ${clsPrefix}-table-content {
             scrollbar-width: thin;
             scrollbar-color: #eaeaea transparent;
           }

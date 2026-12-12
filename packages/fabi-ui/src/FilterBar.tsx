@@ -1,7 +1,7 @@
 // FilterBar: the filter row above a list (search, selects, date range) with "Xoá bộ lọc" and the list actions
-// (user 2026-10-13). A layout, not a form engine: pass your own antd fields as children. Phones (< md): each
+// (user 2026-10-13). A layout, not a form engine: pass your own fields as children. Phones (< md): each
 // field takes the full width; from md the fields sit in one wrapping row and the actions go to the end.
-import { Button, Flex, Grid, theme as antdTheme } from 'antd'
+import { Button, Flex, Grid, theme as coreTheme } from 'antd'
 import { Children, cloneElement, isValidElement } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { FilterLinesLine } from './fabi-icons-provider.js'
@@ -25,7 +25,7 @@ export interface FilterBarProps {
 }
 
 export function FilterBar({ children, onReset, active = false, tools, extra, fieldWidth = 240, className, style }: FilterBarProps) {
-  const { token } = antdTheme.useToken()
+  const { token } = coreTheme.useToken()
   const screens = Grid.useBreakpoint()
   const phone = screens.md === false
   const en = useFabiLang() === 'en'

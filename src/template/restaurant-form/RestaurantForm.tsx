@@ -77,7 +77,7 @@ const ImageDrop: React.FC<{ label: string; ratio: string; value?: UploadFile[]; 
   );
 };
 
-// widest the content of a form / detail page gets on large screens (user 2026-10-21, Ant Design Pro's fixed content
+// widest the content of a form / detail page gets on large screens (user 2026-10-21, a fixed content
 // width); list pages and the dashboard keep the full width
 const FORM_MAX_WIDTH = 1200;
 

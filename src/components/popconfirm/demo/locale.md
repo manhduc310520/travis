@@ -1,3 +1,0 @@
-## en-US
-
-Set `okText` and `cancelText` props to customize the button's labels.

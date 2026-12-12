@@ -5,8 +5,8 @@ import type { ImageProps } from '@fabi/ui';
 import { createStaticStyles } from '@fabi/ui/style';
 import { clsx } from 'clsx';
 
-import useLocale from '../../../_dumi/hooks/useLocale';
-import SemanticPreview from '../../../_dumi/theme/common/SemanticPreview';
+import useLocale from '../../../docs-kit/hooks/useLocale';
+import SemanticPreview from '../../../docs-kit/theme/common/SemanticPreview';
 
 const styles = createStaticStyles(({ css }) => ({
   cover: css`

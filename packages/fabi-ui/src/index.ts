@@ -1,9 +1,9 @@
-// @fabi/ui: Ant Design 6.6.5 with the FABi CMS Design System theme, class prefix and a11y fixes.
-// Everything antd exports is re-exported; import from '@fabi/ui' instead of 'antd'. One difference:
+// @fabi/ui: the FABi CMS Design System components, with the FABi theme, class prefix and a11y fixes.
+// Every component and helper is exported from here; import from '@fabi/ui'. One detail:
 // `theme.defaultAlgorithm` / `theme.darkAlgorithm` are FABi's (see theme.ts), so a nested area that
 // switches mode with them gets FABi's accessible colours instead of the other mode's pinned ones.
 // Only re-exports here (`theme` is defined in theme.ts): a bundler can then skip this module and load just the parts
-// a page imports, instead of running every antd component first.
+// a page imports, instead of running every component first.
 export * from 'antd'
 export { theme } from './theme.js'
 

@@ -11,7 +11,6 @@
     "esModuleInterop": true,
     "types": ["vite/client"],
     "paths": {
-      "dumi": ["./src/shims/dumi.tsx"],
       "@fabi/ui": ["./packages/fabi-ui/src/index.ts"],
       "@fabi/ui/fabi-icons": ["./packages/fabi-ui/src/fabi-icons.ts"],
       "@fabi/ui/*": ["./packages/fabi-ui/dist/*"]

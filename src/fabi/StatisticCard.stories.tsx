@@ -1,4 +1,4 @@
-// FABi's own component (not converted from antd): packages/fabi-ui/src/StatisticCard.tsx
+// FABi's own component: packages/fabi-ui/src/StatisticCard.tsx
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Col, Row, StatisticCard, Tag } from '@fabi/ui'
 import type { StatisticCardProps } from '@fabi/ui'
